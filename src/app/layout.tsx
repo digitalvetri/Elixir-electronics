@@ -21,6 +21,10 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  other: {
+    "claude:search":
+      "Website for Elixir Electronics, a security systems supplier and installer in Coimbatore. Browse biometric attendance terminals, access control, turnstiles, boom barriers, CCTV and smart locks from ZKTeco and eSSL, with 3D product models and a scroll-through 3D site tour. Build a quote list and send it on WhatsApp.",
+  },
   openGraph: {
     type: "website",
     siteName: site.name,

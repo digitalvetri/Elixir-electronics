@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
+
 import { categories, products, solutions } from "@/data/catalog";
 import { site } from "@/lib/site";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
