@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1b33;
+  --color-navy-deep: #071226;
+  --color-navy-soft: #122a4d;
+  --color-paper: #f3f5f8;
+  --color-paper-2: #e9edf3;
+  --color-graphite: #141a26;
+  --color-steel: #6b7688;
+  --color-line: #d9dee6;
+  --color-line-dark: #223556;
+  --color-beacon: #f5a623;
+  --color-beacon-deep: #d98b0b;
+  --color-granted: #2ee59d;
+  --color-denied: #ff4d4d;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+
+  --shadow-lift: 0 18px 40px -20px rgb(11 27 51 / 0.35);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-paper text-graphite antialiased;
+  font-feature-settings: "ss01", "cv05";
+}
+
+/* Display type: Archivo expanded width axis */
+.display {
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+.display-wide {
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.015em;
+}
+.condensed {
+  font-variation-settings: "wdth" 80;
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid var(--color-beacon);
+  outline-offset: 3px;
+}
+.dark-section :focus-visible {
+  outline-color: var(--color-granted);
+}
+
+/* Hairline spec tables */
+.spec-table th,
+.spec-table td {
+  @apply border-b border-line py-3 align-top text-sm;
+}
+.spec-table th {
+  @apply pr-6 text-left font-medium text-steel;
+}
+
+/* LED pulse used by status dots */
+@keyframes led {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(46 229 157 / 0.55); }
+  60% { box-shadow: 0 0 0 7px rgb(46 229 157 / 0); }
+}
+.led {
+  animation: led 2.2s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .led { animation: none; }
+}
+
+/* Marquee for brand strip */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+
+/* Blueprint grid used behind dark 3D sections */
+.blueprint {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

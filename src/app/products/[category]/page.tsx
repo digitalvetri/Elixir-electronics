@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Button, WhatsAppIcon } from "@/components/site/Buttons";
+import { ProductCard } from "@/components/site/ProductCard";
+import { Section } from "@/components/site/Section";
+import { LazyProductViewer } from "@/components/three/lazy";
+import { categories, getCategory, productsIn, type CategorySlug } from "@/data/catalog";
+import { site, whatsappLink } from "@/lib/site";
+
+type Props = { params: Promise<{ category: string }> };
+
+export function generateStaticParams() {
+  return categories.map((c) => ({ category: c.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const c = getCategory((await params).category);
+  if (!c) return {};
+  return { title: c.name, description: c.description };
+}
+
+export default async function CategoryPage({ params }: Props) {
+  const { category } = await params;
+  const c = getCategory(category);
+  if (!c) notFound();
+  const list = productsIn(c.slug as CategorySlug);
+  const brands = Array.from(new Set(list.map((p) => p.brand)));
+
+  return (
+    <>
+      <section className="dark-section relative overflow-hidden bg-navy text-white">
+        <div className="blueprint absolute inset-0 opacity-50" aria-hidden />
+        <div className="container-x relative grid items-center gap-8 pb-12 pt-28 lg:grid-cols-12 lg:pb-16 lg:pt-32">
+          <div className="lg:col-span-6">
+            <nav className="text-sm text-white/60" aria-label="Breadcrumb">
+              <Link href="/products" className="hover:text-white">
+                Products
+              </Link>
+              <span className="mx-2">/</span>
+              <span className="text-white">{c.name}</span>
+            </nav>
+            <h1 className="display mt-4 text-4xl font-semibold sm:text-5xl lg:text-6xl">{c.name}</h1>
+            <p className="mt-5 max-w-lg text-white/75 sm:text-lg">{c.description}</p>
+            <p className="mt-4 text-sm text-white/60">
+              {list.length} {list.length === 1 ? "model" : "models"} from {brands.join(" and ")}
+            </p>
+            <div className="mt-8">
+              <Button href={whatsappLink(`Hello ${site.name}, I need help choosing a ${c.name.toLowerCase()} system for my site.`)} external>
+                <WhatsAppIcon /> Ask which model fits
+              </Button>
+            </div>
+          </div>
+          <div className="relative h-[60vw] min-h-[300px] lg:col-span-6 lg:h-[460px]">
+            <LazyProductViewer model={c.model} className="absolute inset-0" />
+          </div>
+        </div>
+      </section>
+      <Section className="!pt-14">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((p) => (
+            <li key={p.slug}>
+              <ProductCard p={p} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
+  );
+}
