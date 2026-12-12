@@ -17,7 +17,7 @@ export function EnterPreview() {
       onPointerEnter={warm}
       onFocus={warm}
       onTouchStart={warm}
-      className="group relative block overflow-hidden rounded-[22px] border border-line bg-[#e6e1d7]"
+      className="lift-shadow group relative block overflow-hidden rounded-[22px] border border-line bg-[#e6e1d7]"
       aria-label="Walk through a connected office"
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- static poster, already sized */}

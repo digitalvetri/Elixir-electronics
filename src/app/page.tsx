@@ -18,6 +18,7 @@ export default function Home() {
       {/* Landing: who we are, and the way into the walk-through */}
       <section className="relative overflow-hidden">
         <div className="beam absolute inset-0 opacity-60" aria-hidden />
+        <div className="blueprint absolute inset-0" aria-hidden />
         <div className="container-x relative grid items-center gap-12 pb-20 pt-28 sm:pt-32 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-10 lg:pb-24">
           <div className="lg:col-span-5">
             <Reveal as="p" className="text-sm font-medium text-mist-2">
@@ -43,11 +44,13 @@ export default function Home() {
       {/* What we install */}
       <Section id="ranges" className="border-t border-line">
         <SectionHeading title="What we install." lead="Every range is on our shelf in Coimbatore. Pick one to see the models and their specifications." />
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="tiles mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c) => (
             <li key={c.slug} className="bg-ink">
               <Link href={`/products/${c.slug}`} className="group flex h-full flex-col gap-3 p-6 transition-colors hover:bg-ink-2">
-                <DeviceGlyph model={c.model} className="size-10 text-mist-2 transition-colors group-hover:text-beacon" />
+                <span className="chip">
+                  <DeviceGlyph model={c.model} className="size-7" />
+                </span>
                 <h3 className="text-lg font-semibold tracking-tight">{c.name}</h3>
                 <p className="text-sm leading-relaxed text-mist-2">{c.description}</p>
                 <span className="mt-auto pt-2 text-xs text-mist-2">{productsIn(c.slug).length} models</span>
@@ -63,7 +66,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section id="sites" className="border-t border-line">
+      <Section id="sites" className="wash border-t border-line">
         <SectionHeading center title="Built for your kind of site." lead="Start from the place, not the product. Each site type has a usual set of devices, and we size it on a visit." />
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {solutions.map((s, i) => {
@@ -95,7 +98,7 @@ export default function Home() {
       </Section>
 
       {/* Chapter 7: featured models */}
-      <Section id="models" className="border-t border-line">
+      <Section id="models" className="band border-t border-line">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading title="The models we install most." lead="Every one is on our shelf in Coimbatore, ready to demo. Open a model for the manufacturer's photos and specification." />
           <Reveal delay={200}>
@@ -133,8 +136,9 @@ export default function Home() {
       </Section>
 
       {/* Why an installer */}
-      <section className="border-t border-line bg-ink-2">
-        <div className="container-x grid gap-12 py-24 lg:grid-cols-12 lg:py-32">
+      <section className="dark-island relative overflow-hidden border-t border-line bg-ink-2">
+        <div className="blueprint absolute inset-0" aria-hidden />
+        <div className="container-x relative grid gap-12 py-24 lg:grid-cols-12 lg:py-32">
           <div className="lg:col-span-5">
             <Reveal>
               <Kicker>Why buy from an installer</Kicker>
@@ -165,7 +169,7 @@ export default function Home() {
       </section>
 
       {/* Process */}
-      <Section className="border-t border-line">
+      <Section className="wash border-t border-line">
         <SectionHeading title="From first call to first punch." lead="Most office installations are live within a week of the site visit." />
         <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -176,7 +180,7 @@ export default function Home() {
           ].map(([t, d], i) => (
             <Reveal as="li" key={t} delay={i * 110} className="relative border-t border-line pt-6">
               <span className="absolute -top-px left-0 h-px w-12 bg-beacon" aria-hidden />
-              <span className="display text-4xl font-semibold text-white/30">{String(i + 1).padStart(2, "0")}</span>
+              <span className="display grad-text text-4xl font-semibold">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-lg font-semibold">{t}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist-2">{d}</p>
             </Reveal>

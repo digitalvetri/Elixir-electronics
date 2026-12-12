@@ -35,6 +35,7 @@ export default async function CategoryPage({ params }: Props) {
     <>
       <section className="relative overflow-hidden border-b border-line text-mist">
         <div className="beam absolute inset-0" aria-hidden />
+        <div className="blueprint absolute inset-0" aria-hidden />
         <div className="container-x relative grid items-center gap-8 pb-12 pt-28 lg:grid-cols-12 lg:pb-16 lg:pt-32">
           <div className="lg:col-span-6">
             <nav className="text-sm text-mist-2" aria-label="Breadcrumb">

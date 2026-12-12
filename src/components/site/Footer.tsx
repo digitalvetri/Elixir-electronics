@@ -5,7 +5,7 @@ import { Logo } from "./Header";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line bg-ink-2 text-mist">
+    <footer className="dark-island mt-24 border-t border-line bg-ink-2 text-mist">
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="flex items-center gap-2.5">
