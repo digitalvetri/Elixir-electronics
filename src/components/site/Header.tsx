@@ -23,58 +23,57 @@ export function Header() {
     setSeenPath(path);
     setOpen(false);
   }
-  const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 24, () => false);
+  const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 8, () => false);
   const { items, ready, whatsappUrl } = useEnquiry();
+  const count = ready ? items.length : 0;
 
-
-  const shell = scrolled || open ? "glass border-b border-line" : "bg-transparent border-b border-transparent";
+  const shell = open ? "bg-ink border-b border-line" : scrolled ? "glass border-b border-line" : "bg-transparent border-b border-transparent";
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${shell}`}>
-      <div className="container-x flex h-16 items-center justify-between gap-6 text-mist">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Elixir Electronics home">
-          <Logo className="size-7" />
-          <span className="display text-[17px] font-semibold tracking-tight">Elixir Electronics</span>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${shell}`}>
+      <div className="container-x grid h-[60px] grid-cols-[1fr_auto_1fr] items-center text-mist">
+        <Link href="/" className="flex items-center gap-2.5 justify-self-start" aria-label="Elixir Electronics home">
+          <Logo className="size-6" />
+          <span className="text-[15px] font-semibold tracking-[-0.01em] text-white">Elixir Electronics</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
             return (
               <Link
                 key={n.href}
                 href={n.href}
-                className={`relative text-sm transition-colors ${active ? "text-white" : "text-mist-2 hover:text-white"}`}
+                aria-current={active ? "page" : undefined}
+                className={`text-[14px] font-medium tracking-[-0.005em] transition-colors duration-200 ${active ? "text-white" : "text-mist-2 hover:text-white"}`}
               >
                 {n.label}
-                {active && <span className="absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-beacon" aria-hidden />}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 justify-self-end">
           <Link
             href="/quote"
-            className="relative hidden h-10 items-center gap-2 rounded-full border border-line-strong px-3.5 text-sm font-medium transition-colors hover:border-white sm:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-full px-3 text-[14px] font-medium text-mist-2 transition-colors hover:text-white md:inline-flex"
           >
+            <QuoteIcon />
             Quote list
-            <span
-              className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold ${
-                ready && items.length ? "bg-beacon text-ink" : "bg-white/12 text-mist-2"
-              }`}
-            >
-              {ready ? items.length : 0}
-            </span>
+            {count > 0 && (
+              <span className="inline-flex min-w-[18px] items-center justify-center rounded-full bg-beacon px-1.5 text-[11px] font-semibold leading-[18px] text-ink">
+                {count}
+              </span>
+            )}
           </Link>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-beacon px-4 text-sm font-semibold text-ink transition-colors hover:bg-beacon-deep"
+            className="hidden h-9 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-medium text-ink transition-colors hover:bg-mist md:inline-flex"
           >
-            <WhatsAppIcon />
-            <span className="hidden sm:inline">WhatsApp us</span>
+            <WhatsAppIcon className="size-4" />
+            Get a quote
           </a>
           <button
             type="button"
@@ -84,30 +83,46 @@ export function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
           >
-            <span className="relative block h-3.5 w-5">
-              <span className={`absolute left-0 top-0 h-0.5 w-5 bg-current transition-transform ${open ? "translate-y-1.5 rotate-45" : ""}`} />
-              <span className={`absolute left-0 top-1.5 h-0.5 w-5 bg-current transition-opacity ${open ? "opacity-0" : ""}`} />
-              <span className={`absolute left-0 top-3 h-0.5 w-5 bg-current transition-transform ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
+            <span className="relative block h-3 w-[18px]">
+              <span className={`absolute left-0 top-0 h-px w-full bg-current transition-transform duration-300 ${open ? "translate-y-[5.5px] rotate-45" : ""}`} />
+              <span className={`absolute left-0 top-[11px] h-px w-full bg-current transition-transform duration-300 ${open ? "-translate-y-[5.5px] -rotate-45" : ""}`} />
             </span>
           </button>
         </div>
       </div>
+
       {open && (
-        <nav id="mobile-nav" className="container-x border-t border-line pb-6 pt-3 md:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[60px] flex flex-col bg-ink px-5 pb-8 pt-4 md:hidden" aria-label="Mobile">
           <ul className="flex flex-col">
-            {nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="block border-b border-line py-3.5 text-base font-medium">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
+            {nav.map((n) => {
+              const active = path === n.href || path.startsWith(n.href + "/");
+              return (
+                <li key={n.href}>
+                  <Link
+                    href={n.href}
+                    className={`display block border-b border-line py-4 text-[32px] ${active ? "text-white" : "text-mist"}`}
+                  >
+                    {n.label}
+                  </Link>
+                </li>
+              );
+            })}
             <li>
-              <Link href="/quote" className="block py-3.5 text-base font-medium">
-                Quote list ({ready ? items.length : 0})
+              <Link href="/quote" className="flex items-center justify-between py-4 text-[17px] font-medium">
+                Quote list
+                <span className="text-mist-2">{count}</span>
               </Link>
             </li>
           </ul>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white text-[15px] font-medium text-ink"
+          >
+            <WhatsAppIcon className="size-4" />
+            Get a quote on WhatsApp
+          </a>
         </nav>
       )}
     </header>
@@ -117,6 +132,15 @@ export function Header() {
 function subscribeScroll(cb: () => void) {
   window.addEventListener("scroll", cb, { passive: true });
   return () => window.removeEventListener("scroll", cb);
+}
+
+function QuoteIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M5.5 2.5h5M4 4h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" />
+      <path d="M5.5 7.5h5M5.5 10.5h3" />
+    </svg>
+  );
 }
 
 export function Logo({ className = "size-8" }: { className?: string }) {

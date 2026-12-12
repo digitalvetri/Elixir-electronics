@@ -28,7 +28,7 @@
   --color-granted: #2ee59d;
   --color-denied: #ff4d4d;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -49,25 +49,19 @@ html {
 
 body {
   @apply bg-ink text-mist antialiased;
-  font-feature-settings: "ss01", "cv05";
+  font-feature-settings: "ss01", "cv11", "calt";
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
   background: rgb(245 166 35 / 0.35);
 }
 
-/* Display type: Archivo expanded width axis */
+/* Display type: Geist at semibold, tight tracking, tight leading */
 .display {
-  font-variation-settings: "wdth" 112;
-  letter-spacing: -0.025em;
-  line-height: 0.96;
-}
-.display-wide {
-  font-variation-settings: "wdth" 125;
-  letter-spacing: -0.015em;
-}
-.condensed {
-  font-variation-settings: "wdth" 80;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 /* Hero and chapter headlines */
 .h-hero {
@@ -79,14 +73,14 @@ body {
 .h-stat {
   font-size: clamp(26px, 2.9vw, 44px);
   white-space: nowrap;
-  font-variation-settings: "wdth" 100;
   letter-spacing: -0.03em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Sections that the chapter navigator jumps to sit below the two sticky bars */
 [data-chapter] {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 6.75rem;
 }
 
 .container-x {
@@ -223,4 +217,12 @@ body {
 /* Thin, dark scrollbars on desktop */
 @media (pointer: fine) {
   * { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+}
+
+/* Horizontal rows that scroll without a visible bar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

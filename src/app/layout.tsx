@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
@@ -7,13 +7,6 @@ import { EnquiryProvider } from "@/components/site/enquiry";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -58,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     brand: site.brands.map((b) => ({ "@type": "Brand", name: b })),
   };
   return (
-    <html lang="en-IN" className={archivo.variable}>
+    <html lang="en-IN" className={GeistSans.variable}>
       <body className="font-sans">
         <SmoothScroll />
         <EnquiryProvider>
