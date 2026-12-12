@@ -21,11 +21,11 @@ export function ProductMediaGallery({ media, model, name }: { media?: Media; mod
 
   return (
     <div className="lg:sticky lg:top-24">
-      <div className="relative h-[70vw] min-h-[320px] overflow-hidden rounded-xl border border-line bg-white lg:h-[560px]">
+      <div className={`relative h-[70vw] min-h-[320px] overflow-hidden rounded-xl border border-line lg:h-[560px] ${current.id === "3d" ? "bg-ink-2" : "bg-photo"}`}>
         {current.id === "3d" ? (
           <>
             <LazyProductViewer model={model} className="absolute inset-0" />
-            <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-paper/90 px-3 py-1 text-xs text-steel">
+            <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-ink/70 px-3 py-1 text-xs text-mist-2 backdrop-blur">
               Drag to rotate. Illustrative model, not to scale.
             </p>
           </>
@@ -41,15 +41,15 @@ export function ProductMediaGallery({ media, model, name }: { media?: Media; mod
               role="tab"
               aria-selected={v.id === active}
               onClick={() => setActive(v.id)}
-              className={`relative size-16 overflow-hidden rounded-lg border bg-white text-[11px] font-medium transition-colors ${
-                v.id === active ? "border-navy" : "border-line hover:border-steel"
+              className={`relative size-16 overflow-hidden rounded-lg border text-[11px] font-medium transition-colors ${v.src ? "bg-photo" : "bg-ink-2"} ${
+                v.id === active ? "border-beacon" : "border-line hover:border-line-strong"
               }`}
             >
               {v.src ? (
                 // eslint-disable-next-line @next/next/no-img-element -- static export thumbnail
                 <img src={assetPath(v.src)} alt="" className="h-full w-full object-contain p-1.5" loading="lazy" />
               ) : (
-                <span className="flex h-full w-full items-center justify-center text-navy">{v.label}</span>
+                <span className="flex h-full w-full items-center justify-center text-mist">{v.label}</span>
               )}
             </button>
           ))}

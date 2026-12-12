@@ -21,7 +21,7 @@ export function ProductPhoto({
   if (!media.image) return null;
   const pos = /\babsolute\b/.test(className) ? "" : "relative";
   return (
-    <div className={`${pos} overflow-hidden bg-white ${className}`}>
+    <div className={`${pos} overflow-hidden bg-photo ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img keeps the base path logic in one place */}
       <img
         src={assetPath(media.image)}
@@ -31,7 +31,7 @@ export function ProductPhoto({
         sizes={sizes}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
-        className="absolute inset-0 h-full w-full object-contain p-[8%]"
+        className="absolute inset-0 h-full w-full object-contain p-[8%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
     </div>
   );

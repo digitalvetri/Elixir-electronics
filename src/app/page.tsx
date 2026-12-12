@@ -1,303 +1,273 @@
 import Link from "next/link";
-import { Button, WhatsAppIcon } from "@/components/site/Buttons";
+import { ChapterNav } from "@/components/motion/ChapterNav";
+import { Reveal, RevealText } from "@/components/motion/Reveal";
+import { Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
-import { Section, SectionHeading } from "@/components/site/Section";
+import { FeatureChapter } from "@/components/site/FeatureChapter";
+import { ProductPhoto } from "@/components/site/ProductPhoto";
+import { Kicker, Section, SectionHeading } from "@/components/site/Section";
 import { SecureBuilding } from "@/components/site/SecureBuilding";
 import { LazyHeroScene, LazyProductViewer } from "@/components/three/lazy";
-import { categories, products, productsIn, solutions } from "@/data/catalog";
+import { getProduct, products, solutions } from "@/data/catalog";
 import { getMedia } from "@/data/media";
-import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { site, whatsappLink } from "@/lib/site";
+
+const chapterLinks = [
+  { id: "tour", label: "The site" },
+  { id: "attendance", label: "Attendance" },
+  { id: "access", label: "Access" },
+  { id: "entrances", label: "Entrances" },
+  { id: "cameras", label: "Cameras" },
+  { id: "sites", label: "Your site" },
+  { id: "models", label: "Models" },
+];
+
+const href = (slug: string) => {
+  const p = getProduct(slug)!;
+  return `/products/${p.category}/${p.slug}`;
+};
 
 export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
   return (
     <>
       {/* Hero */}
-      <section className="dark-section relative overflow-hidden bg-navy text-white">
-        <div className="blueprint absolute inset-0 opacity-60" aria-hidden />
-        <div
-          className="absolute inset-0 bg-[radial-gradient(70%_60%_at_70%_40%,rgba(46,229,157,0.10),transparent_65%)]"
-          aria-hidden
-        />
-        <div className="container-x relative grid min-h-[100svh] items-center gap-10 pb-16 pt-28 lg:grid-cols-12 lg:pb-20">
-          <div className="lg:col-span-6">
-            <p className="text-sm text-white/65">
-              Authorised ZKTeco and eSSL partner, Coimbatore, since{" "}
-              {site.foundedYear}
-            </p>
-            <h1 className="display mt-5 text-[44px] font-semibold leading-[0.95] sm:text-6xl lg:text-7xl">
-              The door opens
-              <br />
-              for the right person.
-            </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
-              Biometric attendance, access control, turnstiles, boom barriers
-              and CCTV, supplied and installed by one team and run from one
-              software. For factories, offices, campuses and apartments across
-              Tamil Nadu.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button
-                href={whatsappLink(
-                  `Hello ${site.name}, I would like to discuss a security system for my site.`,
-                )}
-                external
-              >
-                <WhatsAppIcon /> Talk to us on WhatsApp
-              </Button>
-              <Button href="/products" variant="ghostDark">
-                Browse the catalogue
-              </Button>
-            </div>
-            <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-white/12 pt-6 text-sm">
-              <div>
-                <dt className="text-white/55">Sites installed</dt>
-                <dd className="mt-1 font-semibold">1,200 and counting</dd>
-              </div>
-              <div>
-                <dt className="text-white/55">Response</dt>
-                <dd className="mt-1 font-semibold">Same-day in Coimbatore</dd>
-              </div>
-              <div>
-                <dt className="text-white/55">Support</dt>
-                <dd className="mt-1 font-semibold">AMC with on-site visits</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="relative h-[52vw] min-h-[340px] lg:col-span-6 lg:h-[640px]">
-            <LazyHeroScene />
-          </div>
+      <section className="relative min-h-[100svh] overflow-hidden">
+        <div className="beam absolute inset-0" aria-hidden />
+        <div className="absolute inset-y-0 right-0 w-full lg:left-[34%] lg:w-auto">
+          <LazyHeroScene />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/10 lg:bg-gradient-to-r lg:from-ink lg:via-ink/55 lg:to-transparent" aria-hidden />
+        <div className="container-x relative flex min-h-[100svh] flex-col justify-end pb-24 pt-32 lg:justify-center lg:pb-32">
+          <Reveal as="p" className="text-sm font-medium text-mist-2">
+            Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}
+          </Reveal>
+          <RevealText as="h1" text={"The door opens\nfor the right person."} className="display h-hero mt-5 max-w-5xl font-semibold text-white" delay={120} />
+          <Reveal as="p" delay={420} className="mt-7 max-w-lg text-base leading-relaxed text-mist-2 sm:text-lg">
+            Biometric attendance, access control, turnstiles, boom barriers and CCTV. Supplied and installed by one team, run from one software, for factories, offices, campuses and apartments across Tamil Nadu.
+          </Reveal>
+          <Reveal delay={560} className="mt-9 flex flex-wrap gap-3">
+            <Button href={whatsappLink(`Hello ${site.name}, I would like to discuss a security system for my site.`)} external>
+              <WhatsAppIcon /> Talk to us on WhatsApp
+            </Button>
+            <Button href="/products" variant="ghost">
+              Browse the catalogue
+            </Button>
+          </Reveal>
+        </div>
+        <div className="pointer-events-none absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-medium tracking-wide text-mist-2" aria-hidden>
+          Scroll
+          <span className="block h-10 w-px bg-white/40">
+            <span className="cue block h-full w-px bg-beacon" />
+          </span>
         </div>
       </section>
 
-      {/* Scroll tour */}
-      <SecureBuilding />
+      <ChapterNav chapters={chapterLinks} />
 
-      {/* Categories */}
-      <Section>
-        <SectionHeading
-          title="Everything between the gate and the server room"
-          lead="Two manufacturers, one catalogue. Pick by what you need to secure and we will match the model, or ask us and we will come and look."
-        />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c) => {
-            const n = productsIn(c.slug).length;
+      {/* Chapter 1: the site tour */}
+      <SecureBuilding id="tour" />
+
+      {/* Chapters 2 to 5: one device family each */}
+      <FeatureChapter
+        id="attendance"
+        number={2}
+        kicker="Time and attendance"
+        title={"Recognised before\nthey reach the door."}
+        lead="A face terminal at the entrance records who came in and when, and pushes it straight into payroll. No cards to lose, no punching for a friend."
+        second="Face, fingerprint, card or PIN on the same terminal, so a floor with dusty hands and an office with visitors run on one system. Records stay on the device when the network drops and sync when it returns."
+        stats={[
+          { value: 0.5, decimals: 1, prefix: "≤ ", suffix: " s", label: "to recognise a face" },
+          { value: 10000, label: "faces on one terminal" },
+          { value: 200000, label: "records held on the device" },
+        ]}
+        model="face-terminal"
+        product={{ name: "SpeedFace V5L", href: href("zkteco-speedface-v5l") }}
+      />
+      <FeatureChapter
+        id="access"
+        number={3}
+        kicker="Access control"
+        title={"Each door knows\nwho may open it."}
+        lead="Controllers in the rack decide who opens which door and when. The reader on the wall only asks the question. Lose a card and it is dead in a minute, from your desk."
+        second="Time zones, anti-passback, interlocks and fire release are rules in the software, not wiring jobs. One controller runs four doors; the software runs the building."
+        stats={[
+          { value: 4, label: "doors per controller" },
+          { value: 100000, label: "users on one controller" },
+          { value: 500000, label: "events kept offline" },
+        ]}
+        model="controller"
+        product={{ name: "InBio 460 Pro", href: href("zkteco-inbio-460-pro") }}
+        flip
+      />
+      <FeatureChapter
+        id="entrances"
+        number={4}
+        kicker="Entrance control"
+        title={"Nothing gets\npast the gate."}
+        lead="Flap barriers in the lobby open for a recognised face and close behind it. At the car park, a number-plate camera lifts the boom for residents and staff and logs everyone else."
+        second="Stainless steel cabinets, brushless motors rated for millions of cycles, and an emergency mode that drops every lane open when the fire alarm sounds."
+        stats={[
+          { value: 0.8, decimals: 1, suffix: " s", label: "flap opening time" },
+          { value: 30, label: "people a minute, per lane" },
+          { value: 6, suffix: " m", label: "boom length at the car park" },
+        ]}
+        model="flap-barrier"
+        product={{ name: "FBL5000 flap barrier", href: href("zkteco-fbl5000") }}
+      />
+      <FeatureChapter
+        id="cameras"
+        number={5}
+        kicker="Video surveillance"
+        title={"Every corner,\nrecorded."}
+        lead="IP domes indoors, bullets on the perimeter, all on one recorder you can open from a phone. Footage that is actually there when something happens."
+        second="Starlight sensors keep colour late into the evening, infrared takes over after that, and motorised zoom means the installer frames the shot from the ladder, not the ceiling."
+        stats={[
+          { value: 4, suffix: " MP", label: "resolution per camera" },
+          { value: 30, suffix: " m", label: "night vision range" },
+          { value: 3, suffix: "×", label: "motorised optical zoom" },
+        ]}
+        model="dome-camera"
+        product={{ name: "4 MP IP dome camera", href: href("zkteco-dome-4mp") }}
+        flip
+      />
+
+      {/* Chapter 6: solutions by site */}
+      <Section id="sites" className="border-t border-line">
+        <SectionHeading center title="Built for your kind of site." lead="Start from the place, not the product. Each site type has a usual set of devices, and we size it on a visit." />
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {solutions.map((s, i) => {
+            const first = getProduct(s.recommended[0] ?? "");
             return (
-              <li key={c.slug}>
-                <Link
-                  href={`/products/${c.slug}`}
-                  className="group flex h-full flex-col rounded-lg border border-line bg-white p-6 transition-colors hover:border-navy"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="text-navy">
-                      <DeviceGlyph model={c.model} className="size-12" />
-                    </span>
-                    <span className="text-sm text-steel">
-                      {n} {n === 1 ? "product" : "products"}
-                    </span>
+              <Reveal as="li" key={s.slug} delay={(i % 3) * 90}>
+                <Link href={`/solutions/${s.slug}`} className="card group relative flex h-72 flex-col overflow-hidden p-6">
+                  <div className="absolute -bottom-6 -right-6 text-white/[0.06] transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-105" aria-hidden>
+                    {first && <DeviceGlyph model={first.model} className="size-52" />}
                   </div>
-                  <h3 className="mt-6 text-xl font-semibold tracking-tight">
-                    {c.name}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-steel">
-                    {c.description}
-                  </p>
-                  <span className="mt-5 text-sm font-medium text-navy group-hover:underline">
-                    See{" "}
-                    {c.short === c.short.toUpperCase()
-                      ? c.short
-                      : c.short.toLowerCase()}
-                  </span>
+                  <h3 className="display relative text-2xl font-semibold">{s.name}</h3>
+                  <p className="relative mt-2 max-w-xs text-sm leading-relaxed text-mist-2">{s.headline}</p>
+                  <ul className="relative mt-auto flex flex-wrap gap-1.5 text-xs text-mist-2">
+                    {s.recommended.slice(0, 3).map((slug) => {
+                      const p = getProduct(slug);
+                      return p ? (
+                        <li key={slug} className="rounded-full border border-line px-2.5 py-1">
+                          {p.name}
+                        </li>
+                      ) : null;
+                    })}
+                  </ul>
+                  <PlusDot className="absolute bottom-5 right-5" />
                 </Link>
-              </li>
+              </Reveal>
             );
           })}
         </ul>
       </Section>
 
-      {/* Featured */}
-      <Section className="bg-white">
+      {/* Chapter 7: featured models */}
+      <Section id="models" className="border-t border-line">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            title="The models we install most"
-            lead="Drag to turn them. Every one is on our shelf in Coimbatore, ready to demo."
-          />
-          <Button href="/products" variant="ghost" className="shrink-0">
-            All products
-          </Button>
+          <SectionHeading title="The models we install most." lead="Every one is on our shelf in Coimbatore, ready to demo. Open a model for the manufacturer's photos and specification." />
+          <Reveal delay={200}>
+            <Button href="/products" variant="ghost" className="shrink-0">
+              All 30 products
+            </Button>
+          </Reveal>
         </div>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((p) => (
-            <li
-              key={p.slug}
-              className="flex flex-col rounded-lg border border-line bg-paper"
-            >
-              <div className="relative h-64 overflow-hidden rounded-t-lg border-b border-line">
-                {getMedia(p.slug) ? (
-                  <ProductPhoto
-                    media={getMedia(p.slug)!}
-                    alt={`${p.brand} ${p.name}`}
-                    className="absolute inset-0"
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  />
-                ) : (
-                  <LazyProductViewer
-                    model={p.model}
-                    className="absolute inset-0"
-                  />
-                )}
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <span className="text-xs text-steel">{p.brand}</span>
-                <h3 className="mt-1 text-lg font-semibold tracking-tight">
-                  {p.name}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-steel">
-                  {p.highlights[0]}
-                </p>
-                <Link
-                  href={`/products/${p.category}/${p.slug}`}
-                  className="mt-4 text-sm font-medium text-navy hover:underline"
-                >
-                  View and request a quote
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((p, i) => {
+            const media = getMedia(p.slug);
+            return (
+              <Reveal as="li" key={p.slug} delay={i * 90}>
+                <Link href={`/products/${p.category}/${p.slug}`} className="card group flex h-full flex-col overflow-hidden">
+                  <div className="relative h-64 overflow-hidden rounded-t-lg">
+                    {media ? (
+                      <ProductPhoto media={media} alt={`${p.brand} ${p.name}`} className="absolute inset-0" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                    ) : (
+                      <LazyProductViewer model={p.model} className="absolute inset-0" />
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <span className="text-xs text-mist-2">{p.brand}</span>
+                    <h3 className="mt-1 text-lg font-semibold tracking-tight">{p.name}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-2">{p.highlights[0]}</p>
+                    <span className="mt-4 text-sm font-medium text-beacon">View and request a quote</span>
+                  </div>
                 </Link>
-              </div>
-            </li>
-          ))}
+              </Reveal>
+            );
+          })}
         </ul>
       </Section>
 
-      {/* Solutions */}
-      <Section>
-        <SectionHeading
-          title="Start from the place, not the product"
-          lead="Tell us what kind of site you run and we will show the set of devices that usually goes in."
-        />
-        <ul className="mt-12 divide-y divide-line border-y border-line">
-          {solutions.map((s) => (
-            <li key={s.slug}>
-              <Link
-                href={`/solutions/${s.slug}`}
-                className="group grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-              >
-                <h3 className="text-xl font-semibold tracking-tight sm:col-span-4">
-                  {s.name}
-                </h3>
-                <p className="text-steel sm:col-span-6">{s.headline}</p>
-                <span className="text-sm font-medium text-navy group-hover:underline sm:col-span-2 sm:text-right">
-                  What goes in
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* Why Elixir */}
-      <Section className="dark-section bg-navy text-white">
-        <div className="grid gap-12 lg:grid-cols-12">
+      {/* Why an installer */}
+      <section className="border-t border-line bg-ink-2">
+        <div className="container-x grid gap-12 py-24 lg:grid-cols-12 lg:py-32">
           <div className="lg:col-span-5">
-            <h2 className="display text-3xl font-semibold sm:text-4xl lg:text-[44px]">
-              Why buy from an installer, not a marketplace
-            </h2>
-            <p className="mt-5 text-white/75">
-              A fingerprint terminal is only as good as the wiring behind it,
-              the software on the HR desk and the person who answers when it
-              stops punching. We do all three, and we have done so since{" "}
-              {site.foundedYear}.
-            </p>
-            <div className="mt-8">
-              <Button href="/about" variant="ghostDark">
+            <Reveal>
+              <Kicker>Why buy from an installer</Kicker>
+            </Reveal>
+            <RevealText as="h2" text={"Supplied, installed,\nsupported. One team."} className="display h-chapter mt-4 font-semibold" delay={80} />
+            <Reveal as="p" delay={240} className="mt-6 max-w-md text-mist-2 sm:text-lg">
+              A fingerprint terminal is only as good as the wiring behind it, the software on the HR desk and the person who answers when it stops punching. We do all three, and have done since {site.foundedYear}.
+            </Reveal>
+            <Reveal delay={320} className="mt-8">
+              <Button href="/about" variant="ghost">
                 About Elixir Electronics
               </Button>
-            </div>
+            </Reveal>
           </div>
-          <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1 lg:gap-6">
+          <dl className="grid gap-8 self-center sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1 lg:gap-7">
             {[
-              [
-                "Supply",
-                "Genuine ZKTeco and eSSL stock, with manufacturer warranty, and the accessories that datasheets forget: locks, power supplies, cabling.",
-              ],
-              [
-                "Install",
-                "Our own technicians survey the site, run the wiring, mount the devices and configure the software with your shifts and holidays.",
-              ],
-              [
-                "Support",
-                "Annual maintenance with on-site visits, remote software help and replacement units so attendance never stops.",
-              ],
-            ].map(([t, d]) => (
-              <div key={t} className="border-l-2 border-beacon pl-5">
-                <dt className="text-lg font-semibold">{t}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-white/75">
-                  {d}
-                </dd>
-              </div>
+              ["Supply", "Genuine ZKTeco and eSSL stock with manufacturer warranty, and the accessories that datasheets forget: locks, power supplies, cabling."],
+              ["Install", "Our own technicians survey the site, run the wiring, mount the devices and configure the software with your shifts and holidays."],
+              ["Support", "Annual maintenance with on-site visits, remote software help and replacement units so attendance never stops."],
+            ].map(([t, d], i) => (
+              <Reveal key={t} delay={120 + i * 120} className="border-l-2 border-beacon pl-5">
+                <dt className="text-xl font-semibold">{t}</dt>
+                <dd className="mt-2 max-w-lg text-[15px] leading-relaxed text-mist-2">{d}</dd>
+              </Reveal>
             ))}
           </dl>
         </div>
-      </Section>
+      </section>
 
       {/* Process */}
-      <Section>
-        <SectionHeading
-          title="From first call to first punch"
-          lead="Most office installations are live within a week of the site visit."
-        />
-        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <Section className="border-t border-line">
+        <SectionHeading title="From first call to first punch." lead="Most office installations are live within a week of the site visit." />
+        <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [
-              "Site visit",
-              "We walk the site with you, count doors, lanes and people, and check power and network points.",
-            ],
-            [
-              "Proposal",
-              "A clear bill of materials with models, quantities, installation and AMC, usually within two working days.",
-            ],
-            [
-              "Installation",
-              "Devices mounted, wired and enrolled. Software configured with your shifts, grace periods and holidays.",
-            ],
-            [
-              "Training and support",
-              "Your HR and security staff trained on the software. Then we stay on call.",
-            ],
+            ["Site visit", "We walk the site with you, count doors, lanes and people, and check power and network points."],
+            ["Proposal", "A clear bill of materials with models, quantities, installation and AMC, usually within two working days."],
+            ["Installation", "Devices mounted, wired and enrolled. Software configured with your shifts, grace periods and holidays."],
+            ["Training and support", "Your HR and security staff trained on the software. Then we stay on call."],
           ].map(([t, d], i) => (
-            <li key={t} className="relative border-t-2 border-navy pt-5">
-              <span className="text-sm text-steel">Step {i + 1}</span>
-              <h3 className="mt-1 text-lg font-semibold">{t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-steel">{d}</p>
-            </li>
+            <Reveal as="li" key={t} delay={i * 110} className="relative border-t border-line pt-6">
+              <span className="absolute -top-px left-0 h-px w-12 bg-beacon" aria-hidden />
+              <span className="display text-4xl font-semibold text-white/30">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-4 text-lg font-semibold">{t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-mist-2">{d}</p>
+            </Reveal>
           ))}
         </ol>
       </Section>
 
-      {/* CTA */}
-      <section className="container-x">
-        <div className="rounded-xl border border-line bg-white p-8 sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12">
-          <div className="max-w-xl">
-            <h2 className="display text-3xl font-semibold sm:text-4xl">
-              Tell us about your site. We will tell you what it needs.
-            </h2>
-            <p className="mt-4 text-steel">
-              Send a message with the type of site and roughly how many people
-              or doors. You will hear back the same working day.
-            </p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-            <Button
-              href={whatsappLink(
-                `Hello ${site.name}, I would like a site visit. My site is a: `,
-              )}
-              external
-            >
+      {/* Closing call */}
+      <section className="relative overflow-hidden border-t border-line">
+        <div className="beam absolute inset-0 opacity-70" aria-hidden />
+        <div className="container-x relative py-28 text-center lg:py-40">
+          <RevealText as="h2" text={"Tell us about your site.\nWe will tell you what it needs."} className="display h-chapter mx-auto max-w-4xl font-semibold text-balance" />
+          <Reveal as="p" delay={240} className="mx-auto mt-6 max-w-xl text-mist-2 sm:text-lg">
+            Send a message with the type of site and roughly how many people or doors. You will hear back the same working day.
+          </Reveal>
+          <Reveal delay={360} className="mt-10 flex flex-wrap justify-center gap-3">
+            <Button href={whatsappLink(`Hello ${site.name}, I would like a site visit. My site is a: `)} external>
               <WhatsAppIcon /> Message on WhatsApp
             </Button>
             <Button href="/contact" variant="ghost">
               Other ways to reach us
             </Button>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

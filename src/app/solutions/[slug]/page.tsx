@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { RevealText } from "@/components/motion/Reveal";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Section } from "@/components/site/Section";
@@ -25,17 +26,17 @@ export default async function SolutionPage({ params }: Props) {
   return (
     <>
       <section className="container-x pt-28 sm:pt-32">
-        <nav className="text-sm text-steel" aria-label="Breadcrumb">
-          <Link href="/solutions" className="hover:text-navy">
+        <nav className="text-sm text-mist-2" aria-label="Breadcrumb">
+          <Link href="/solutions" className="hover:text-white">
             Solutions
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-graphite">{s.name}</span>
+          <span className="text-mist">{s.name}</span>
         </nav>
         <div className="mt-4 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h1 className="display text-4xl font-semibold sm:text-5xl lg:text-6xl">{s.headline}</h1>
-            <p className="mt-6 text-lg leading-relaxed text-steel">{s.description}</p>
+            <RevealText as="h1" text={s.headline} className="display h-chapter font-semibold text-white" />
+            <p className="mt-6 text-lg leading-relaxed text-mist-2">{s.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={whatsappLink(`Hello ${site.name}, I run a ${s.name.toLowerCase()} site and would like a site visit.`)} external>
                 <WhatsAppIcon /> Book a site visit
@@ -46,7 +47,7 @@ export default async function SolutionPage({ params }: Props) {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <h2 className="text-sm font-semibold text-steel">What this usually solves</h2>
+            <h2 className="text-sm font-semibold text-mist-2">What this usually solves</h2>
             <ul className="mt-3 divide-y divide-line border-y border-line">
               {s.problems.map((p) => (
                 <li key={p} className="flex items-center gap-3 py-3">
@@ -60,7 +61,7 @@ export default async function SolutionPage({ params }: Props) {
       </section>
       <Section>
         <h2 className="text-2xl font-semibold tracking-tight">The usual set</h2>
-        <p className="mt-2 text-steel">Quantities depend on doors, lanes and headcount. We size it during the site visit.</p>
+        <p className="mt-2 text-mist-2">Quantities depend on doors, lanes and headcount. We size it during the site visit.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => (
             <li key={p.slug}>

@@ -4,6 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { EnquiryProvider } from "@/components/site/enquiry";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={archivo.variable}>
       <body className="font-sans">
+        <SmoothScroll />
         <EnquiryProvider>
           <Header />
           <main>{children}</main>

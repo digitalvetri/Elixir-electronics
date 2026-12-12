@@ -16,7 +16,6 @@ const nav = [
 
 export function Header() {
   const path = usePathname();
-  const dark = path === "/" || /^\/products\/[^/]+$/.test(path);
   const [open, setOpen] = useState(false);
   // Close the mobile menu whenever the route changes (state adjusted during render, not in an effect).
   const [seenPath, setSeenPath] = useState(path);
@@ -28,13 +27,11 @@ export function Header() {
   const { items, ready, whatsappUrl } = useEnquiry();
 
 
-  const onDark = dark && !scrolled && !open;
-  const text = onDark ? "text-white" : "text-graphite";
-  const shell = scrolled || open ? "bg-paper/90 backdrop-blur border-b border-line" : "bg-transparent border-b border-transparent";
+  const shell = scrolled || open ? "glass border-b border-line" : "bg-transparent border-b border-transparent";
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${shell}`}>
-      <div className={`container-x flex h-16 items-center justify-between gap-6 ${text}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${shell}`}>
+      <div className="container-x flex h-16 items-center justify-between gap-6 text-mist">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Elixir Electronics home">
           <Logo className="size-7" />
           <span className="display text-[17px] font-semibold tracking-tight">Elixir Electronics</span>
@@ -47,7 +44,7 @@ export function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`relative text-sm transition-opacity hover:opacity-100 ${active ? "font-semibold" : "opacity-80"}`}
+                className={`relative text-sm transition-colors ${active ? "text-white" : "text-mist-2 hover:text-white"}`}
               >
                 {n.label}
                 {active && <span className="absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-beacon" aria-hidden />}
@@ -59,14 +56,12 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/quote"
-            className={`relative hidden h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-medium sm:inline-flex ${
-              onDark ? "border-white/25 hover:border-white/60" : "border-line bg-white hover:border-navy"
-            }`}
+            className="relative hidden h-10 items-center gap-2 rounded-full border border-line-strong px-3.5 text-sm font-medium transition-colors hover:border-white sm:inline-flex"
           >
             Quote list
             <span
               className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold ${
-                ready && items.length ? "bg-beacon text-navy" : onDark ? "bg-white/15" : "bg-paper-2 text-steel"
+                ready && items.length ? "bg-beacon text-ink" : "bg-white/12 text-mist-2"
               }`}
             >
               {ready ? items.length : 0}
@@ -76,14 +71,14 @@ export function Header() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-beacon px-3.5 text-sm font-medium text-navy hover:bg-beacon-deep"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-beacon px-4 text-sm font-semibold text-ink transition-colors hover:bg-beacon-deep"
           >
             <WhatsAppIcon />
             <span className="hidden sm:inline">WhatsApp us</span>
           </a>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-md md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -98,7 +93,7 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" className="container-x border-t border-line bg-paper pb-6 pt-3 md:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="container-x border-t border-line pb-6 pt-3 md:hidden" aria-label="Mobile">
           <ul className="flex flex-col">
             {nav.map((n) => (
               <li key={n.href}>
@@ -128,7 +123,7 @@ export function Logo({ className = "size-8" }: { className?: string }) {
   // Shield with an open lock: the "E" is implied by the three bars.
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden fill="none">
-      <path d="M16 2 4 6.5v9C4 23.5 9.5 28.6 16 30c6.5-1.4 12-6.5 12-14.5v-9L16 2Z" fill="#0b1b33" />
+      <path d="M16 2 4 6.5v9C4 23.5 9.5 28.6 16 30c6.5-1.4 12-6.5 12-14.5v-9L16 2Z" fill="#eef1f5" />
       <path d="M10 11h12M10 16h9M10 21h12" stroke="#f5a623" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );

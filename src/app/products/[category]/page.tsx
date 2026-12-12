@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { RevealText } from "@/components/motion/Reveal";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Section } from "@/components/site/Section";
@@ -29,20 +30,20 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <section className="dark-section relative overflow-hidden bg-navy text-white">
-        <div className="blueprint absolute inset-0 opacity-50" aria-hidden />
+      <section className="relative overflow-hidden border-b border-line text-mist">
+        <div className="beam absolute inset-0" aria-hidden />
         <div className="container-x relative grid items-center gap-8 pb-12 pt-28 lg:grid-cols-12 lg:pb-16 lg:pt-32">
           <div className="lg:col-span-6">
-            <nav className="text-sm text-white/60" aria-label="Breadcrumb">
+            <nav className="text-sm text-mist-2" aria-label="Breadcrumb">
               <Link href="/products" className="hover:text-white">
                 Products
               </Link>
               <span className="mx-2">/</span>
               <span className="text-white">{c.name}</span>
             </nav>
-            <h1 className="display mt-4 text-4xl font-semibold sm:text-5xl lg:text-6xl">{c.name}</h1>
-            <p className="mt-5 max-w-lg text-white/75 sm:text-lg">{c.description}</p>
-            <p className="mt-4 text-sm text-white/60">
+            <RevealText as="h1" text={c.name} className="display h-chapter mt-4 font-semibold text-white" />
+            <p className="mt-5 max-w-lg text-mist-2 sm:text-lg">{c.description}</p>
+            <p className="mt-4 text-sm text-mist-2">
               {list.length} {list.length === 1 ? "model" : "models"} from {brands.join(" and ")}
             </p>
             <div className="mt-8">
@@ -51,7 +52,7 @@ export default async function CategoryPage({ params }: Props) {
               </Button>
             </div>
           </div>
-          <div className="relative h-[60vw] min-h-[300px] lg:col-span-6 lg:h-[460px]">
+          <div className="relative h-[60vw] min-h-[300px] overflow-hidden rounded-2xl border border-line bg-ink-2 lg:col-span-6 lg:h-[520px]">
             <LazyProductViewer model={c.model} className="absolute inset-0" />
           </div>
         </div>

@@ -19,23 +19,23 @@ export default function ContactPage() {
         <aside className="lg:col-span-5">
           <dl className="divide-y divide-line border-y border-line">
             <div className="py-4">
-              <dt className="text-sm text-steel">Phone and WhatsApp</dt>
+              <dt className="text-sm text-mist-2">Phone and WhatsApp</dt>
               <dd className="mt-1 font-semibold">
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-navy">
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">
                   {site.phone}
                 </a>
               </dd>
             </div>
             <div className="py-4">
-              <dt className="text-sm text-steel">Email</dt>
+              <dt className="text-sm text-mist-2">Email</dt>
               <dd className="mt-1 font-semibold">
-                <a href={`mailto:${site.email}`} className="hover:text-navy">
+                <a href={`mailto:${site.email}`} className="hover:text-white">
                   {site.email}
                 </a>
               </dd>
             </div>
             <div className="py-4">
-              <dt className="text-sm text-steel">Office and demo room</dt>
+              <dt className="text-sm text-mist-2">Office and demo room</dt>
               <dd className="mt-1 font-semibold">
                 {site.address.line1}
                 <br />
@@ -43,11 +43,11 @@ export default function ContactPage() {
               </dd>
             </div>
             <div className="py-4">
-              <dt className="text-sm text-steel">Hours</dt>
+              <dt className="text-sm text-mist-2">Hours</dt>
               <dd className="mt-1 font-semibold">{site.hours}</dd>
             </div>
           </dl>
-          <p className="mt-6 text-sm leading-relaxed text-steel">
+          <p className="mt-6 text-sm leading-relaxed text-mist-2">
             Bring your current attendance register or payroll format when you visit. Seeing how you pay people is the fastest
             way for us to configure the software right.
           </p>

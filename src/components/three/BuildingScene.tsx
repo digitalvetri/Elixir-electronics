@@ -752,7 +752,7 @@ export function BuildingScene({ progress }: { progress: MutableRefObject<number>
       dpr={[1, 1.4]}
       effects={{ ao: true, bloom: 0.3, vignette: 0.4 }}
       exposure={1.05}
-      poster={<div className="absolute inset-0 blueprint" />}
+      poster={<div className="absolute inset-0 bg-ink" />}
     >
       <fog attach="fog" args={["#d7d0ca", 30, 115]} />
       <Daylight />

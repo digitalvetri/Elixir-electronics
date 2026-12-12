@@ -4,9 +4,13 @@ Marketing and catalogue site for Elixir Electronics, Coimbatore: authorised
 partner for ZKTeco and eSSL biometric attendance, access control, entrance
 control, CCTV, smart locks and security inspection systems.
 
-Built with Next.js 16, React Three Fiber and GSAP. Every product line has a
-procedural 3D model, the home page has a scroll-driven 3D tour of a secured
-site, and every page leads to a WhatsApp enquiry or the quote list.
+Built with Next.js 16, React Three Fiber, GSAP and Lenis. The site is a dark
+product theatre: the home page opens on a 3D entrance, runs through a
+scroll-driven tour of a secured site and four pinned feature chapters with the
+manufacturers' headline figures, and every page leads to a WhatsApp enquiry or
+the quote list. Design tokens and the motion system (smooth scroll, reveals,
+counters, page entrance) live in `src/app/globals.css` and
+`src/components/motion`; the design brief is in `docs/superpowers/specs`.
 
 ## Run locally
 
@@ -50,7 +54,8 @@ Confirm photo usage rights with the suppliers before launch.
 
 - `src/app` pages and routes
 - `src/components/three` 3D scenes and device models
-- `src/components/site` header, footer, cards, enquiry list
+- `src/components/site` header, footer, cards, chapters, enquiry list
+- `src/components/motion` smooth scroll, reveals, counters, chapter navigator
 - `src/data/catalog.ts` categories, products and solutions
 - `src/data/product-media.json` official photos, specs and source links per product
 - `docs/research.md` the research brief this build follows

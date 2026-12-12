@@ -1,17 +1,30 @@
 @import "tailwindcss";
 
 @theme {
+  /* Canvas and surfaces */
+  --color-ink: #07090d;
+  --color-ink-2: #0e1218;
+  --color-ink-3: #151a22;
+  --color-ink-4: #1d232d;
+  /* Text */
+  --color-mist: #eef1f5;
+  --color-mist-2: #9aa5b4;
+  /* Legacy names kept so existing classes resolve to the dark palette */
+  --color-paper: #07090d;
+  --color-paper-2: #0e1218;
+  --color-graphite: #eef1f5;
+  --color-steel: #9aa5b4;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.2);
+  --color-line-dark: rgb(255 255 255 / 0.09);
   --color-navy: #0b1b33;
   --color-navy-deep: #071226;
   --color-navy-soft: #122a4d;
-  --color-paper: #f3f5f8;
-  --color-paper-2: #e9edf3;
-  --color-graphite: #141a26;
-  --color-steel: #6b7688;
-  --color-line: #d9dee6;
-  --color-line-dark: #223556;
+  /* Photo panel: supplier cutouts come on white */
+  --color-photo: #f4f5f7;
+  /* Accent */
   --color-beacon: #f5a623;
-  --color-beacon-deep: #d98b0b;
+  --color-beacon-deep: #ffbf4d;
   --color-granted: #2ee59d;
   --color-denied: #ff4d4d;
 
@@ -22,33 +35,32 @@
   --radius-lg: 14px;
   --radius-xl: 22px;
 
-  --shadow-lift: 0 18px 40px -20px rgb(11 27 51 / 0.35);
+  --shadow-lift: 0 24px 60px -24px rgb(0 0 0 / 0.7);
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  background: var(--color-ink);
 }
 
 body {
-  @apply bg-paper text-graphite antialiased;
+  @apply bg-ink text-mist antialiased;
   font-feature-settings: "ss01", "cv05";
+}
+
+::selection {
+  background: rgb(245 166 35 / 0.35);
 }
 
 /* Display type: Archivo expanded width axis */
 .display {
   font-variation-settings: "wdth" 112;
-  letter-spacing: -0.02em;
-  line-height: 0.98;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
 }
 .display-wide {
   font-variation-settings: "wdth" 125;
@@ -56,6 +68,25 @@ body {
 }
 .condensed {
   font-variation-settings: "wdth" 80;
+}
+/* Hero and chapter headlines */
+.h-hero {
+  font-size: clamp(44px, 7.4vw, 112px);
+}
+.h-chapter {
+  font-size: clamp(36px, 5.2vw, 76px);
+}
+.h-stat {
+  font-size: clamp(26px, 2.9vw, 44px);
+  white-space: nowrap;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Sections that the chapter navigator jumps to sit below the two sticky bars */
+[data-chapter] {
+  scroll-margin-top: 7rem;
 }
 
 .container-x {
@@ -67,9 +98,6 @@ body {
   outline: 2px solid var(--color-beacon);
   outline-offset: 3px;
 }
-.dark-section :focus-visible {
-  outline-color: var(--color-granted);
-}
 
 /* Hairline spec tables */
 .spec-table th,
@@ -77,7 +105,39 @@ body {
   @apply border-b border-line py-3 align-top text-sm;
 }
 .spec-table th {
-  @apply pr-6 text-left font-medium text-steel;
+  @apply pr-6 text-left font-medium text-mist-2;
+}
+
+/* Surfaces */
+.card {
+  @apply rounded-lg border border-line bg-ink-2;
+  transition:
+    border-color 0.4s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    background-color 0.4s var(--ease-out);
+}
+.card:hover {
+  @apply border-line-strong bg-ink-3;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.card:hover,
+  .card-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Glass bar used by the header and chapter navigator */
+.glass {
+  background: rgb(7 9 13 / 0.86);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Light beam behind the hero, the one decorative element */
+.beam {
+  background:
+    radial-gradient(60% 55% at 72% 38%, rgb(255 255 255 / 0.1), transparent 70%),
+    conic-gradient(from 200deg at 78% 20%, transparent 0deg, rgb(245 166 35 / 0.08) 18deg, transparent 46deg);
 }
 
 /* LED pulse used by status dots */
@@ -88,26 +148,79 @@ body {
 .led {
   animation: led 2.2s ease-out infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-  .led { animation: none; }
+
+/* Scroll cue line */
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.cue {
+  animation: cue 2.2s var(--ease-out) infinite;
 }
 
-/* Marquee for brand strip */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Reveals: elements fade and rise once they enter the viewport */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
 }
-.marquee {
-  animation: marquee 38s linear infinite;
+[data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
+/* Word-by-word headline reveal */
+.rt {
+  display: inline;
+}
+.rt-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.rt-i {
+  display: inline-block;
+  transform: translateY(112%);
+  transition: transform 1s var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--i) * 45ms);
+}
+[data-in] .rt-i {
+  transform: none;
 }
 
-/* Blueprint grid used behind dark 3D sections */
-.blueprint {
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Page transition: template.tsx remounts this on every route change */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.page-in {
+  animation: page-in 0.7s var(--ease-out) both;
+}
+
+/* Chapter caption swap in the tour */
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in {
+  animation: fade 0.6s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .rt-i { transform: none; transition: none; }
+  .page-in, .fade-in, .led, .cue { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Thin, dark scrollbars on desktop */
+@media (pointer: fine) {
+  * { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
 }

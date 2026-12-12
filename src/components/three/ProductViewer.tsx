@@ -27,10 +27,10 @@ export function ProductViewer({ model, className, idle = true }: { model: Device
       className={className}
       camera={{ position: [0, 1.3, wide ? 6.4 : 5.2], fov: 32 }}
       effects={{ ao: true, bloom: 0.45, vignette: 0.2 }}
-      poster={<div className="h-full w-full bg-[radial-gradient(50%_50%_at_50%_55%,rgba(11,27,51,0.08),transparent_70%)]" />}
+      poster={<div className="h-full w-full bg-[radial-gradient(50%_50%_at_50%_55%,rgba(255,255,255,0.06),transparent_70%)]" />}
     >
-      <fog attach="fog" args={["#ffffff", 7, 26]} />
-      <Studio shadowY={-0.9} shadowScale={9} shadowOpacity={0.5} floor floorColor="#f1f3f6" />
+      <fog attach="fog" args={["#07090d", 8, 24]} />
+      <Studio shadowY={-0.9} shadowScale={9} shadowOpacity={0.7} floor floorColor="#0c1016" />
       <PresentationControls global snap={false} speed={1.2} zoom={1} polar={[-0.2, Math.PI / 4]} azimuth={[-Infinity, Infinity]} cursor>
         <group position={[0, -0.9, 0]}>
           <Shadowed>

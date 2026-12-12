@@ -50,19 +50,19 @@ export function ContactForm() {
         <textarea id="needs" rows={4} value={form.needs} onChange={set("needs")} className={input} placeholder="For example: attendance for 120 staff across two shifts, and cameras for the loading bay." />
       </Field>
       <div className="flex flex-wrap gap-3">
-        <button type="submit" className="inline-flex h-11 items-center gap-2 rounded-md bg-beacon px-5 text-sm font-medium text-navy hover:bg-beacon-deep">
+        <button type="submit" className="inline-flex h-11 items-center gap-2 rounded-full bg-beacon px-5 text-sm font-medium text-ink hover:bg-beacon-deep">
           <WhatsAppIcon /> Send on WhatsApp
         </button>
-        <a href={mailto} className="inline-flex h-11 items-center rounded-md border border-line bg-white px-5 text-sm font-medium hover:border-navy">
+        <a href={mailto} className="inline-flex h-11 items-center rounded-full border border-line-strong px-5 text-sm font-medium hover:border-white">
           Send by email instead
         </a>
       </div>
-      <p className="text-xs text-steel">Sending opens WhatsApp or your email app with the message filled in. Nothing is stored on this site.</p>
+      <p className="text-xs text-mist-2">Sending opens WhatsApp or your email app with the message filled in. Nothing is stored on this site.</p>
     </form>
   );
 }
 
-const input = "h-11 w-full rounded-md border border-line bg-white px-3.5 text-[15px] outline-none focus:border-navy [&[rows]]:h-auto [&[rows]]:py-3";
+const input = "h-11 w-full rounded-md border border-line bg-ink-2 px-3.5 text-[15px] outline-none focus:border-beacon [&[rows]]:h-auto [&[rows]]:py-3";
 
 function Field({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
   return (

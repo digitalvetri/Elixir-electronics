@@ -98,8 +98,8 @@ export function AddToEnquiry({ slug, className = "" }: { slug: string; className
       type="button"
       onClick={() => (inList ? remove(slug) : add(slug))}
       aria-pressed={inList}
-      className={`inline-flex h-11 items-center justify-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors ${
-        inList ? "border-navy bg-navy text-white hover:bg-navy-soft" : "border-line bg-white text-graphite hover:border-navy"
+      className={`inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
+        inList ? "border-mist bg-mist text-ink hover:bg-white" : "border-line-strong text-mist hover:border-white hover:bg-white/5"
       } ${className}`}
     >
       {inList ? (

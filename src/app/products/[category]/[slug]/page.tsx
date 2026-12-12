@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { RevealText } from "@/components/motion/Reveal";
 import { AddToEnquiry } from "@/components/site/enquiry";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -67,16 +68,16 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <div className="container-x pt-24 sm:pt-28">
-        <nav className="text-sm text-steel" aria-label="Breadcrumb">
-          <Link href="/products" className="hover:text-navy">
+        <nav className="text-sm text-mist-2" aria-label="Breadcrumb">
+          <Link href="/products" className="hover:text-white">
             Products
           </Link>
           <span className="mx-2">/</span>
-          <Link href={`/products/${c.slug}`} className="hover:text-navy">
+          <Link href={`/products/${c.slug}`} className="hover:text-white">
             {c.name}
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-graphite">{p.name}</span>
+          <span className="text-mist">{p.name}</span>
         </nav>
       </div>
 
@@ -89,16 +90,14 @@ export default async function ProductPage({ params }: Props) {
           />
         </div>
         <div className="lg:col-span-5">
-          <p className="text-sm text-steel">{p.brand}</p>
-          <h1 className="display mt-2 text-4xl font-semibold sm:text-5xl">
-            {p.name}
-          </h1>
+          <p className="text-sm text-mist-2">{p.brand}</p>
+          <RevealText as="h1" text={p.name} className="display mt-2 text-4xl font-semibold text-white sm:text-5xl" />
           {media?.officialName && media.substitute && (
-            <p className="mt-3 inline-block rounded-md bg-beacon/15 px-2.5 py-1 text-sm text-graphite">
+            <p className="mt-3 inline-block rounded-full bg-beacon/15 px-2.5 py-1 text-sm text-beacon">
               Current model supplied: {media.officialName}
             </p>
           )}
-          <p className="mt-5 text-lg leading-relaxed text-steel">{p.summary}</p>
+          <p className="mt-5 text-lg leading-relaxed text-mist-2">{p.summary}</p>
           <ul className="mt-6 space-y-2.5">
             {p.highlights.map((h) => (
               <li key={h} className="flex gap-3 text-[15px]">
@@ -116,7 +115,7 @@ export default async function ProductPage({ params }: Props) {
             </Button>
             <AddToEnquiry slug={p.slug} />
           </div>
-          <p className="mt-4 text-sm text-steel">
+          <p className="mt-4 text-sm text-mist-2">
             Price on request. Includes installation and software setup options.
           </p>
 
@@ -134,11 +133,11 @@ export default async function ProductPage({ params }: Props) {
             </tbody>
           </table>
           {official && media?.sourcePage ? (
-            <p className="mt-3 text-xs text-steel">
+            <p className="mt-3 text-xs text-mist-2">
               Specification and photo from the manufacturer&apos;s{" "}
               <a
                 href={media.sourcePage}
-                className="underline hover:text-navy"
+                className="underline hover:text-white"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -147,7 +146,7 @@ export default async function ProductPage({ params }: Props) {
               . We confirm the exact variant when quoting.
             </p>
           ) : (
-            <p className="mt-3 text-xs text-steel">
+            <p className="mt-3 text-xs text-mist-2">
               Indicative specification from public manufacturer material. We
               confirm the exact variant when quoting.
             </p>
@@ -162,7 +161,7 @@ export default async function ProductPage({ params }: Props) {
                 {features.map((f) => (
                   <li key={f} className="flex gap-3">
                     <span
-                      className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-navy"
+                      className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-ink-2"
                       aria-hidden
                     />
                     {f}
@@ -182,7 +181,7 @@ export default async function ProductPage({ params }: Props) {
                   <li key={s.slug}>
                     <Link
                       href={`/solutions/${s.slug}`}
-                      className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm hover:border-navy"
+                      className="rounded-full border border-line bg-ink-2 px-3.5 py-1.5 text-sm hover:border-line-strong"
                     >
                       {s.name}
                     </Link>

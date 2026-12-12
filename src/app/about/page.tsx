@@ -17,7 +17,7 @@ export default function AboutPage() {
           lead="Elixir Electronics started as a CCTV installer for factories around Avarampalayam. Twenty years on, we supply and install the full ZKTeco and eSSL ranges for sites across Tamil Nadu, and still answer the phone ourselves."
         />
         <div className="mt-14 grid gap-12 lg:grid-cols-12">
-          <div className="space-y-5 leading-relaxed text-graphite lg:col-span-7">
+          <div className="space-y-5 leading-relaxed text-mist lg:col-span-7">
             <p>
               Most of our customers are factory owners, facility managers, college administrators and apartment associations.
               They do not want to become experts in biometric devices. They want attendance that matches the salary sheet,
@@ -34,22 +34,22 @@ export default function AboutPage() {
             </p>
           </div>
           <dl className="grid gap-6 self-start sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            <div className="rounded-lg border border-line bg-white p-5">
-              <dt className="text-sm text-steel">Based in</dt>
+            <div className="rounded-lg border border-line bg-ink-2 p-5">
+              <dt className="text-sm text-mist-2">Based in</dt>
               <dd className="mt-1 font-semibold">
                 {site.address.line1}, {site.address.line2}
               </dd>
             </div>
-            <div className="rounded-lg border border-line bg-white p-5">
-              <dt className="text-sm text-steel">Brands</dt>
+            <div className="rounded-lg border border-line bg-ink-2 p-5">
+              <dt className="text-sm text-mist-2">Brands</dt>
               <dd className="mt-1 font-semibold">Authorised partner for ZKTeco and eSSL</dd>
             </div>
-            <div className="rounded-lg border border-line bg-white p-5">
-              <dt className="text-sm text-steel">We install in</dt>
+            <div className="rounded-lg border border-line bg-ink-2 p-5">
+              <dt className="text-sm text-mist-2">We install in</dt>
               <dd className="mt-1 font-semibold">{site.serviceAreas.join(", ")}</dd>
             </div>
-            <div className="rounded-lg border border-line bg-white p-5">
-              <dt className="text-sm text-steel">Hours</dt>
+            <div className="rounded-lg border border-line bg-ink-2 p-5">
+              <dt className="text-sm text-mist-2">Hours</dt>
               <dd className="mt-1 font-semibold">{site.hours}</dd>
             </div>
           </dl>
