@@ -5,8 +5,15 @@ import { AddToEnquiry } from "@/components/site/enquiry";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Section } from "@/components/site/Section";
-import { LazyProductViewer } from "@/components/three/lazy";
-import { getCategory, getProduct, products, relatedProducts, solutions } from "@/data/catalog";
+import { ProductMediaGallery } from "@/components/site/ProductMedia";
+import {
+  getCategory,
+  getProduct,
+  products,
+  relatedProducts,
+  solutions,
+} from "@/data/catalog";
+import { assetPath, getMedia, tidySpecs } from "@/data/media";
 import { site, whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
@@ -28,7 +35,17 @@ export default async function ProductPage({ params }: Props) {
   const c = getCategory(p.category)!;
   const related = relatedProducts(p);
   const fits = solutions.filter((s) => p.useCases.includes(s.slug));
-  const wa = whatsappLink(`Hello ${site.name}, I would like a quote for the ${p.brand} ${p.name}.\nSite type: \nQuantity: \nLocation: `);
+  const media = getMedia(p.slug);
+  const officialSpecs = tidySpecs(media?.specs);
+  const specRows =
+    officialSpecs.length >= 4 ? officialSpecs : Object.entries(p.specs);
+  const official = officialSpecs.length >= 4;
+  const features = (media?.features ?? [])
+    .filter((f) => f.length <= 140)
+    .slice(0, 6);
+  const wa = whatsappLink(
+    `Hello ${site.name}, I would like a quote for the ${p.brand} ${p.name}.\nSite type: \nQuantity: \nLocation: `,
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -37,7 +54,14 @@ export default async function ProductPage({ params }: Props) {
     brand: { "@type": "Brand", name: p.brand },
     description: p.summary,
     category: c.name,
-    offers: { "@type": "Offer", availability: "https://schema.org/InStock", priceCurrency: "INR", price: "0", description: "Price on request" },
+    ...(media?.image ? { image: assetPath(media.image) } : {}),
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "INR",
+      price: "0",
+      description: "Price on request",
+    },
   };
 
   return (
@@ -58,21 +82,30 @@ export default async function ProductPage({ params }: Props) {
 
       <section className="container-x mt-6 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <div className="relative h-[70vw] min-h-[320px] overflow-hidden rounded-xl border border-line bg-white lg:sticky lg:top-24 lg:h-[560px]">
-            <LazyProductViewer model={p.model} className="absolute inset-0" />
-            <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-paper/90 px-3 py-1 text-xs text-steel">
-              Drag to rotate. Illustrative model, not to scale.
-            </p>
-          </div>
+          <ProductMediaGallery
+            media={media}
+            model={p.model}
+            name={`${p.brand} ${p.name}`}
+          />
         </div>
         <div className="lg:col-span-5">
           <p className="text-sm text-steel">{p.brand}</p>
-          <h1 className="display mt-2 text-4xl font-semibold sm:text-5xl">{p.name}</h1>
+          <h1 className="display mt-2 text-4xl font-semibold sm:text-5xl">
+            {p.name}
+          </h1>
+          {media?.officialName && media.substitute && (
+            <p className="mt-3 inline-block rounded-md bg-beacon/15 px-2.5 py-1 text-sm text-graphite">
+              Current model supplied: {media.officialName}
+            </p>
+          )}
           <p className="mt-5 text-lg leading-relaxed text-steel">{p.summary}</p>
           <ul className="mt-6 space-y-2.5">
             {p.highlights.map((h) => (
               <li key={h} className="flex gap-3 text-[15px]">
-                <span className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-beacon" aria-hidden />
+                <span
+                  className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-beacon"
+                  aria-hidden
+                />
                 {h}
               </li>
             ))}
@@ -83,12 +116,14 @@ export default async function ProductPage({ params }: Props) {
             </Button>
             <AddToEnquiry slug={p.slug} />
           </div>
-          <p className="mt-4 text-sm text-steel">Price on request. Includes installation and software setup options.</p>
+          <p className="mt-4 text-sm text-steel">
+            Price on request. Includes installation and software setup options.
+          </p>
 
           <h2 className="mt-12 text-xl font-semibold">Specifications</h2>
           <table className="spec-table mt-4 w-full">
             <tbody>
-              {Object.entries(p.specs).map(([k, v]) => (
+              {specRows.map(([k, v]) => (
                 <tr key={k}>
                   <th scope="row" className="w-2/5">
                     {k}
@@ -98,15 +133,57 @@ export default async function ProductPage({ params }: Props) {
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-xs text-steel">Indicative specification from public manufacturer material. We confirm the exact variant when quoting.</p>
+          {official && media?.sourcePage ? (
+            <p className="mt-3 text-xs text-steel">
+              Specification and photo from the manufacturer&apos;s{" "}
+              <a
+                href={media.sourcePage}
+                className="underline hover:text-navy"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                product page
+              </a>
+              . We confirm the exact variant when quoting.
+            </p>
+          ) : (
+            <p className="mt-3 text-xs text-steel">
+              Indicative specification from public manufacturer material. We
+              confirm the exact variant when quoting.
+            </p>
+          )}
+
+          {features.length > 0 && (
+            <>
+              <h2 className="mt-10 text-xl font-semibold">
+                Manufacturer highlights
+              </h2>
+              <ul className="mt-3 space-y-2 text-[15px]">
+                {features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span
+                      className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-navy"
+                      aria-hidden
+                    />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           {fits.length > 0 && (
             <>
-              <h2 className="mt-10 text-xl font-semibold">Usually installed in</h2>
+              <h2 className="mt-10 text-xl font-semibold">
+                Usually installed in
+              </h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {fits.map((s) => (
                   <li key={s.slug}>
-                    <Link href={`/solutions/${s.slug}`} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm hover:border-navy">
+                    <Link
+                      href={`/solutions/${s.slug}`}
+                      className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm hover:border-navy"
+                    >
                       {s.name}
                     </Link>
                   </li>
@@ -118,7 +195,9 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       <Section>
-        <h2 className="text-2xl font-semibold tracking-tight">Often quoted together</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Often quoted together
+        </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((r) => (
             <li key={r.slug}>
@@ -127,7 +206,10 @@ export default async function ProductPage({ params }: Props) {
           ))}
         </ul>
       </Section>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   );
 }

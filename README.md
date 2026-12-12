@@ -38,9 +38,13 @@ beyond the repository. Static hosts take the `pnpm export` output.
 ## Before launch
 
 Placeholders live in `src/lib/site.ts`: WhatsApp number, phone, email and
-domain. Product specifications in `src/data/catalog.ts` are indicative and
-must be confirmed against the current ZKTeco and eSSL catalogues. The 3D
-models are stylised illustrations, not manufacturer CAD.
+domain. Product pages show the manufacturer's own photos and specifications
+from `src/data/product-media.json` (collected from zkteco.in and
+esslsecurity.com, images in `public/products`). Where a catalogue model has
+been superseded, the page names the current model supplied; the eSSL 16-channel
+NVR has no supplier photo yet. Fallback specifications in `src/data/catalog.ts`
+are indicative. The 3D models are stylised illustrations, not manufacturer CAD.
+Confirm photo usage rights with the suppliers before launch.
 
 ## Where things are
 
@@ -48,4 +52,5 @@ models are stylised illustrations, not manufacturer CAD.
 - `src/components/three` 3D scenes and device models
 - `src/components/site` header, footer, cards, enquiry list
 - `src/data/catalog.ts` categories, products and solutions
+- `src/data/product-media.json` official photos, specs and source links per product
 - `docs/research.md` the research brief this build follows

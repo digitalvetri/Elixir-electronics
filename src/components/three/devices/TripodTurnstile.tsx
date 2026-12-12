@@ -2,8 +2,9 @@
 
 import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import * as THREE from "three";
+import { motorMove, Spring } from "../motion";
 import { P } from "../palette";
 import { useReducedMotion } from "../SceneCanvas";
 
@@ -11,14 +12,16 @@ import { useReducedMotion } from "../SceneCanvas";
 export function TripodTurnstile({ animate = true, scale = 1 }: { animate?: boolean; scale?: number }) {
   const reduced = useReducedMotion();
   const hub = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => {
+  const spring = useMemo(() => new Spring(0, 120, 9), []);
+  useFrame(({ clock }, dt) => {
     if (!hub.current) return;
     const t = clock.getElapsedTime();
-    // rotate one third of a turn every 3 seconds with easing
+    // a person pushes one third of a turn every 3 s; the hub coasts and
+    // drops into its detent with a small clack
     const seg = Math.floor(t / 3);
-    const local = (t % 3) / 3;
-    const eased = THREE.MathUtils.smoothstep(local, 0.1, 0.5);
-    hub.current.rotation.x = animate && !reduced ? -(seg + eased) * ((Math.PI * 2) / 3) : 0;
+    const target = seg + motorMove(t, seg * 3 + 0.4, 0.8, 0.2);
+    const x = spring.step(animate && !reduced ? target : 0, dt);
+    hub.current.rotation.x = -x * ((Math.PI * 2) / 3);
   });
   return (
     <group scale={scale}>

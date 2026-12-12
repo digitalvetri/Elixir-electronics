@@ -1,0 +1,60 @@
+"use client";
+
+import { useState } from "react";
+import type { DeviceModel } from "@/data/catalog";
+import type { ProductMedia as Media } from "@/data/media";
+import { assetPath } from "@/data/media";
+import { LazyProductViewer } from "@/components/three/lazy";
+import { ProductPhoto } from "./ProductPhoto";
+
+/**
+ * Product hero media: the official photo first, the interactive 3D model as a
+ * second view. Thumbnails switch between photo angles and the model.
+ */
+export function ProductMediaGallery({ media, model, name }: { media?: Media; model: DeviceModel; name: string }) {
+  const views: { id: string; label: string; src?: string }[] = [];
+  if (media?.image) views.push({ id: "photo", label: "Photo", src: media.image });
+  if (media?.image2) views.push({ id: "photo2", label: "Second angle", src: media.image2 });
+  views.push({ id: "3d", label: "3D view" });
+  const [active, setActive] = useState(views[0]!.id);
+  const current = views.find((v) => v.id === active) ?? views[0]!;
+
+  return (
+    <div className="lg:sticky lg:top-24">
+      <div className="relative h-[70vw] min-h-[320px] overflow-hidden rounded-xl border border-line bg-white lg:h-[560px]">
+        {current.id === "3d" ? (
+          <>
+            <LazyProductViewer model={model} className="absolute inset-0" />
+            <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-paper/90 px-3 py-1 text-xs text-steel">
+              Drag to rotate. Illustrative model, not to scale.
+            </p>
+          </>
+        ) : (
+          <ProductPhoto media={{ ...media!, image: current.src ?? media!.image }} alt={`${name}, manufacturer photo`} className="absolute inset-0" sizes="(min-width: 1024px) 58vw, 100vw" priority />
+        )}
+      </div>
+      {views.length > 1 && (
+        <div className="mt-3 flex gap-2" role="tablist" aria-label="Product views">
+          {views.map((v) => (
+            <button
+              key={v.id}
+              role="tab"
+              aria-selected={v.id === active}
+              onClick={() => setActive(v.id)}
+              className={`relative size-16 overflow-hidden rounded-lg border bg-white text-[11px] font-medium transition-colors ${
+                v.id === active ? "border-navy" : "border-line hover:border-steel"
+              }`}
+            >
+              {v.src ? (
+                // eslint-disable-next-line @next/next/no-img-element -- static export thumbnail
+                <img src={assetPath(v.src)} alt="" className="h-full w-full object-contain p-1.5" loading="lazy" />
+              ) : (
+                <span className="flex h-full w-full items-center justify-center text-navy">{v.label}</span>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

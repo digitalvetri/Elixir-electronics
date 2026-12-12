@@ -2,6 +2,8 @@
 
 import { Canvas, type CanvasProps } from "@react-three/fiber";
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import * as THREE from "three";
+import { Effects } from "./Effects";
 
 /** True when the user asked for reduced motion; devices stop idling animations. */
 export const MotionContext = createContext<{ reduced: boolean }>({ reduced: false });
@@ -33,14 +35,19 @@ interface SceneCanvasProps extends Omit<CanvasProps, "children" | "frameloop"> {
   className?: string;
   /** Mount even before the element scrolls near the viewport. Use for the hero. */
   eager?: boolean;
+  /** Post-processing (ambient occlusion, bloom, anti-aliasing). Pass false for the cheapest scenes. */
+  effects?: boolean | { ao?: boolean; bloom?: number; vignette?: number };
+  /** Exposure for the ACES tone mapper. */
+  exposure?: number;
 }
 
 /**
  * Canvas that only mounts when near the viewport, pauses its render loop when
  * off-screen, caps pixel ratio on phones and falls back to a poster when
- * WebGL is missing. Every 3D scene on the site goes through this.
+ * WebGL is missing. Every 3D scene on the site goes through this, so every
+ * scene gets soft shadow maps, filmic tone mapping and the same post stack.
  */
-export function SceneCanvas({ children, poster, className, eager = false, dpr, ...rest }: SceneCanvasProps) {
+export function SceneCanvas({ children, poster, className, eager = false, dpr, effects = true, exposure = 1, ...rest }: SceneCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(eager);
   const [visible, setVisible] = useState(eager);
@@ -71,6 +78,7 @@ export function SceneCanvas({ children, poster, className, eager = false, dpr, .
   }, []);
 
   const showCanvas = webgl === true && near;
+  const fx = effects === false ? null : effects === true ? {} : effects;
 
   return (
     <div ref={hostRef} className={className} aria-hidden="true">
@@ -80,10 +88,18 @@ export function SceneCanvas({ children, poster, className, eager = false, dpr, .
           <Canvas
             dpr={dpr ?? [1, 1.5]}
             frameloop={visible ? "always" : "never"}
-            gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+            shadows="soft"
+            gl={{
+              antialias: fx === null,
+              alpha: true,
+              powerPreference: "high-performance",
+              toneMapping: THREE.ACESFilmicToneMapping,
+              toneMappingExposure: exposure,
+            }}
             {...rest}
           >
             {children}
+            {fx && <Effects {...fx} />}
           </Canvas>
         </MotionContext.Provider>
       )}

@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["three"],
   turbopack: { root },
+  // Plain <img> tags need the base path too; expose it to the client bundle.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath ?? "" },
+  images: { unoptimized: true },
   ...(staticExport ? { output: "export" as const, trailingSlash: true } : {}),
   ...(basePath ? { basePath } : {}),
 };

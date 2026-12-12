@@ -1,52 +1,81 @@
 "use client";
 
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial } from "@react-three/drei";
 
 /**
- * Procedural studio lighting. No HDR download: the environment is built from
- * light-former rectangles so the scene works offline and loads instantly.
+ * Product-photography lighting: one large soft key from above-left, a cool
+ * fill, a warm rim, and a reflective floor. The environment is built from
+ * light-former panels, so nothing is downloaded and reflections on glass and
+ * steel look like a real softbox set-up.
  */
 export function Studio({
   shadowY = -1,
   shadowScale = 6,
   shadowOpacity = 0.5,
   warm = true,
+  floor = false,
+  floorColor = "#0b1b33",
 }: {
   shadowY?: number;
   shadowScale?: number;
   shadowOpacity?: number;
   warm?: boolean;
+  /** Add a reflective studio floor at shadowY. */
+  floor?: boolean;
+  floorColor?: string;
 }) {
   return (
     <>
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[4, 7, 5]} intensity={1.2} />
-      <Environment resolution={256} frames={1}>
-        {/* soft top light */}
-        <Lightformer form="rect" intensity={3.2} position={[0, 6, -1]} scale={[9, 5, 1]} rotation-x={Math.PI / 2} />
-        {/* cool key, left */}
-        <Lightformer form="rect" intensity={2.2} position={[-6, 2, 3]} scale={[3, 7, 1]} rotation-y={Math.PI / 3} color="#dbe7ff" />
-        {/* warm rim, right */}
+      <hemisphereLight intensity={0.25} color="#dfe8ff" groundColor="#1a1f2a" />
+      {/* key light with a real shadow map */}
+      <directionalLight
+        position={[3.5, 6, 4.5]}
+        intensity={2.4}
+        color={warm ? "#fff3e0" : "#eef3ff"}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.02}
+        shadow-radius={6}
+      >
+        <orthographicCamera attach="shadow-camera" args={[-5, 5, 5, -5, 0.5, 20]} />
+      </directionalLight>
+      {/* cool fill from the opposite side, no shadow */}
+      <directionalLight position={[-5, 2, 2]} intensity={0.6} color="#cfe0ff" />
+      <Environment resolution={512} frames={1}>
+        <Lightformer form="rect" intensity={3.6} position={[0, 6, -1]} scale={[9, 5, 1]} rotation-x={Math.PI / 2} />
+        <Lightformer form="rect" intensity={2.4} position={[-6, 2, 3]} scale={[3, 7, 1]} rotation-y={Math.PI / 3} color="#dbe7ff" />
         <Lightformer
           form="rect"
-          intensity={warm ? 1.6 : 1}
+          intensity={warm ? 1.8 : 1.1}
           position={[6, 1, 2]}
           scale={[2, 6, 1]}
           rotation-y={-Math.PI / 3}
           color={warm ? "#ffe0b0" : "#dbe7ff"}
         />
-        {/* floor bounce */}
-        <Lightformer form="ring" intensity={0.8} position={[0, -3, 4]} scale={5} color="#8fb3ff" />
+        <Lightformer form="ring" intensity={0.7} position={[0, -3, 4]} scale={5} color="#8fb3ff" />
+        {/* thin strip lights give long highlights on brushed steel */}
+        <Lightformer form="rect" intensity={1.2} position={[0, 3, 6]} scale={[12, 0.4, 1]} color="#ffffff" />
       </Environment>
-      <ContactShadows
-        position={[0, shadowY, 0]}
-        opacity={shadowOpacity}
-        scale={shadowScale}
-        blur={2.6}
-        far={4}
-        resolution={512}
-        color="#04101f"
-      />
+      {floor && (
+        <mesh position={[0, shadowY - 0.002, 0]} rotation-x={-Math.PI / 2} receiveShadow>
+          <planeGeometry args={[40, 40]} />
+          <MeshReflectorMaterial
+            color={floorColor}
+            roughness={0.55}
+            metalness={0.2}
+            mirror={0.35}
+            blur={[400, 120]}
+            resolution={768}
+            mixBlur={1}
+            mixStrength={1.6}
+            depthScale={0.6}
+            minDepthThreshold={0.6}
+            maxDepthThreshold={1.2}
+          />
+        </mesh>
+      )}
+      <ContactShadows position={[0, shadowY, 0]} opacity={shadowOpacity} scale={shadowScale} blur={2.2} far={4} resolution={768} color="#04101f" />
     </>
   );
 }
