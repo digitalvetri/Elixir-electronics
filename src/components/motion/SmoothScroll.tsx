@@ -16,7 +16,7 @@ export function SmoothScroll() {
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (reduced || !fine) return;
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, anchors: true });
+    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: true });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);

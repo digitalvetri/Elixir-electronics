@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
-import { LazyProductViewer } from "@/components/three/lazy";
-import type { DeviceModel } from "@/data/catalog";
+import { ScrollScene } from "@/components/motion/ScrollScene";
+import { getProduct } from "@/data/catalog";
+import { ProductStage } from "./ProductStage";
 import { Kicker } from "./Section";
 
 export interface Stat {
@@ -23,27 +24,27 @@ interface Props {
   lead: string;
   second: string;
   stats: Stat[];
-  model: DeviceModel;
-  product: { name: string; href: string };
+  /** Catalogue slug of the product shown on the stage. */
+  slug: string;
+  /** Short name for the link and the stage label. */
+  name: string;
   flip?: boolean;
 }
 
 /**
- * One chapter of the product theatre: the 3D viewer stays pinned while the
- * copy and its stat callouts scroll past.
+ * One chapter of the product theatre: the product stays pinned on its stage
+ * and turns with the scroll while the copy and its stat callouts pass by.
  */
-export function FeatureChapter({ id, number, kicker, title, lead, second, stats, model, product, flip = false }: Props) {
+export function FeatureChapter({ id, number, kicker, title, lead, second, stats, slug, name, flip = false }: Props) {
+  const p = getProduct(slug);
+  const product = { name, href: p ? `/products/${p.category}/${p.slug}` : "/products" };
   return (
-    <section id={id} data-chapter="" className="relative border-t border-line">
+    <ScrollScene as="section" id={id} data-chapter="" className="relative border-t border-line">
       <div className="container-x grid gap-8 py-16 lg:grid-cols-12 lg:gap-14 lg:py-0">
         <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
           <div className="relative h-[62vw] max-h-[520px] overflow-hidden rounded-2xl border border-line bg-ink-2 lg:sticky lg:top-32 lg:h-[calc(100vh-10rem)] lg:max-h-none">
-            <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_42%,rgba(255,255,255,0.08),transparent_70%)]" aria-hidden />
-            <LazyProductViewer model={model} className="absolute inset-0" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-4 sm:p-5">
-              <span className="rounded-full bg-ink/70 px-3 py-1 text-xs text-mist-2 backdrop-blur">{product.name}</span>
-              <span className="hidden rounded-full bg-ink/70 px-3 py-1 text-xs text-mist-2 backdrop-blur sm:inline">Drag to turn</span>
-            </div>
+            <ProductStage slug={slug} alt={p ? `${p.brand} ${p.name}` : name} />
+            <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-xs text-mist-2 backdrop-blur sm:bottom-5 sm:left-5">{name}</span>
           </div>
         </div>
         <div className={`flex flex-col justify-center lg:col-span-5 lg:min-h-screen lg:py-24 ${flip ? "lg:order-1" : ""}`}>
@@ -78,6 +79,6 @@ export function FeatureChapter({ id, number, kicker, title, lead, second, stats,
           </Reveal>
         </div>
       </div>
-    </section>
+    </ScrollScene>
   );
 }

@@ -5,7 +5,9 @@ import { RevealText } from "@/components/motion/Reveal";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Section } from "@/components/site/Section";
-import { LazyProductViewer } from "@/components/three/lazy";
+import { ScrollScene } from "@/components/motion/ScrollScene";
+import { DeviceGlyph } from "@/components/site/DeviceGlyph";
+import { hasStage, ProductStage } from "@/components/site/ProductStage";
 import { categories, getCategory, productsIn, type CategorySlug } from "@/data/catalog";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -28,6 +30,7 @@ export default async function CategoryPage({ params }: Props) {
   const list = productsIn(c.slug as CategorySlug);
   const brands = Array.from(new Set(list.map((p) => p.brand)));
 
+  const lead = list.find((p) => hasStage(p.slug));
   return (
     <>
       <section className="relative overflow-hidden border-b border-line text-mist">
@@ -52,9 +55,15 @@ export default async function CategoryPage({ params }: Props) {
               </Button>
             </div>
           </div>
-          <div className="relative h-[60vw] min-h-[300px] overflow-hidden rounded-2xl border border-line bg-ink-2 lg:col-span-6 lg:h-[520px]">
-            <LazyProductViewer model={c.model} className="absolute inset-0" />
-          </div>
+          <ScrollScene className="relative h-[60vw] min-h-[300px] overflow-hidden rounded-2xl border border-line bg-ink-2 lg:col-span-6 lg:h-[520px]">
+            {lead ? (
+              <ProductStage slug={lead.slug} alt={`${lead.brand} ${lead.name}`} turn={false} priority />
+            ) : (
+              <div className="absolute inset-0 grid place-items-center text-white/15">
+                <DeviceGlyph model={c.model} className="size-48" />
+              </div>
+            )}
+          </ScrollScene>
         </div>
       </section>
       <Section className="!pt-14">

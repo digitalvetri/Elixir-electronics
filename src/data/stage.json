@@ -1,0 +1,168 @@
+{
+ "essl-aiface-neptune": {
+  "first": {
+   "src": "/products/stage/essl-aiface-neptune.webp",
+   "width": 940,
+   "height": 1052
+  }
+ },
+ "essl-aiface-uranus": {
+  "first": {
+   "src": "/products/stage/essl-aiface-uranus.webp",
+   "width": 355,
+   "height": 317
+  }
+ },
+ "essl-iclock-990": {
+  "first": {
+   "src": "/products/stage/essl-iclock-990.webp",
+   "width": 447,
+   "height": 336
+  }
+ },
+ "essl-inbio-260": {
+  "first": {
+   "src": "/products/stage/essl-inbio-260.webp",
+   "width": 374,
+   "height": 243
+  }
+ },
+ "essl-p160": {
+  "first": {
+   "src": "/products/stage/essl-p160.webp",
+   "width": 360,
+   "height": 272
+  }
+ },
+ "essl-tl400b": {
+  "first": {
+   "src": "/products/stage/essl-tl400b.webp",
+   "width": 178,
+   "height": 368
+  }
+ },
+ "essl-x990": {
+  "first": {
+   "src": "/products/stage/essl-x990.webp",
+   "width": 297,
+   "height": 221
+  }
+ },
+ "zkteco-bg300": {
+  "second": {
+   "src": "/products/stage/zkteco-bg300-2.webp",
+   "width": 290,
+   "height": 684
+  },
+  "first": {
+   "src": "/products/stage/zkteco-bg300.webp",
+   "width": 778,
+   "height": 455
+  }
+ },
+ "zkteco-blade-5030": {
+  "second": {
+   "src": "/products/stage/zkteco-blade-5030-2.webp",
+   "width": 278,
+   "height": 201
+  },
+  "first": {
+   "src": "/products/stage/zkteco-blade-5030.webp",
+   "width": 476,
+   "height": 343
+  }
+ },
+ "zkteco-dome-4mp": {
+  "first": {
+   "src": "/products/stage/zkteco-dome-4mp.webp",
+   "width": 269,
+   "height": 242
+  }
+ },
+ "zkteco-fbl5000": {
+  "second": {
+   "src": "/products/stage/zkteco-fbl5000-2.webp",
+   "width": 381,
+   "height": 395
+  },
+  "first": {
+   "src": "/products/stage/zkteco-fbl5000.webp",
+   "width": 353,
+   "height": 358
+  }
+ },
+ "zkteco-inbio-460-pro": {
+  "second": {
+   "src": "/products/stage/zkteco-inbio-460-pro-2.webp",
+   "width": 379,
+   "height": 278
+  },
+  "first": {
+   "src": "/products/stage/zkteco-inbio-460-pro.webp",
+   "width": 408,
+   "height": 222
+  }
+ },
+ "zkteco-lh6000-hotel-lock": {
+  "second": {
+   "src": "/products/stage/zkteco-lh6000-hotel-lock-2.webp",
+   "width": 109,
+   "height": 188
+  },
+  "first": {
+   "src": "/products/stage/zkteco-lh6000-hotel-lock.webp",
+   "width": 252,
+   "height": 436
+  }
+ },
+ "zkteco-proface-x": {
+  "first": {
+   "src": "/products/stage/zkteco-proface-x.webp",
+   "width": 206,
+   "height": 428
+  }
+ },
+ "zkteco-speedface-m4": {
+  "second": {
+   "src": "/products/stage/zkteco-speedface-m4-2.webp",
+   "width": 184,
+   "height": 360
+  },
+  "first": {
+   "src": "/products/stage/zkteco-speedface-m4.webp",
+   "width": 166,
+   "height": 349
+  }
+ },
+ "zkteco-speedface-v5l": {
+  "second": {
+   "src": "/products/stage/zkteco-speedface-v5l-2.webp",
+   "width": 185,
+   "height": 421
+  },
+  "first": {
+   "src": "/products/stage/zkteco-speedface-v5l.webp",
+   "width": 187,
+   "height": 405
+  }
+ },
+ "zkteco-ts1000-pro": {
+  "first": {
+   "src": "/products/stage/zkteco-ts1000-pro.webp",
+   "width": 311,
+   "height": 377
+  }
+ },
+ "zkteco-zk-d100s": {
+  "second": {
+   "src": "/products/stage/zkteco-zk-d100s-2.webp",
+   "width": 29,
+   "height": 189
+  },
+  "first": {
+   "src": "/products/stage/zkteco-zk-d100s.webp",
+   "width": 422,
+   "height": 64
+  }
+ }
+}

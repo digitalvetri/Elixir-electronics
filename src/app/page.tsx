@@ -6,14 +6,14 @@ import { DeviceGlyph } from "@/components/site/DeviceGlyph";
 import { FeatureChapter } from "@/components/site/FeatureChapter";
 import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
-import { SecureBuilding } from "@/components/site/SecureBuilding";
-import { LazyHeroScene, LazyProductViewer } from "@/components/three/lazy";
+import { ProductStage } from "@/components/site/ProductStage";
+import { Statement } from "@/components/site/Statement";
+import { ScrollScene } from "@/components/motion/ScrollScene";
 import { getProduct, products, solutions } from "@/data/catalog";
 import { getMedia } from "@/data/media";
 import { site, whatsappLink } from "@/lib/site";
 
 const chapterLinks = [
-  { id: "tour", label: "The site" },
   { id: "attendance", label: "Attendance" },
   { id: "access", label: "Access" },
   { id: "entrances", label: "Entrances" },
@@ -22,23 +22,19 @@ const chapterLinks = [
   { id: "models", label: "Models" },
 ];
 
-const href = (slug: string) => {
-  const p = getProduct(slug)!;
-  return `/products/${p.category}/${p.slug}`;
-};
-
 export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[100svh] overflow-hidden">
-        <div className="beam absolute inset-0" aria-hidden />
-        <div className="absolute inset-y-0 right-0 w-full lg:left-[34%] lg:w-auto">
-          <LazyHeroScene />
+      <ScrollScene as="section" mode="exit" className="relative min-h-[100svh] overflow-hidden">
+        <div className="beam absolute inset-0 opacity-70" aria-hidden />
+        <div className="hero-stage relative mt-16 h-[40svh] lg:absolute lg:inset-y-0 lg:left-[56%] lg:right-0 lg:mt-0 lg:h-auto">
+          <div className="hero-rise absolute inset-0">
+            <ProductStage slug="zkteco-speedface-v5l" alt="ZKTeco SpeedFace V5L face terminal" size={0.66} turn={false} priority />
+          </div>
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/10 lg:bg-gradient-to-r lg:from-ink lg:via-ink/55 lg:to-transparent" aria-hidden />
-        <div className="container-x relative flex min-h-[100svh] flex-col justify-end pb-24 pt-32 lg:justify-center lg:pb-32">
+        <div className="hero-copy container-x relative flex flex-col pb-24 pt-2 lg:min-h-[100svh] lg:justify-center lg:pb-32 lg:pt-32">
           <Reveal as="p" className="text-sm font-medium text-mist-2">
             Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}
           </Reveal>
@@ -61,17 +57,19 @@ export default function Home() {
             <span className="cue block h-full w-px bg-beacon" />
           </span>
         </div>
-      </section>
+      </ScrollScene>
 
       <ChapterNav chapters={chapterLinks} />
 
-      {/* Chapter 1: the site tour */}
-      <SecureBuilding id="tour" />
+      <Statement
+        kicker={`Elixir Electronics, Coimbatore, since ${site.foundedYear}`}
+        text="We supply, install and look after every door, gate, terminal and camera on your site. One team, one software, one number to call."
+      />
 
-      {/* Chapters 2 to 5: one device family each */}
+      {/* One device family per chapter */}
       <FeatureChapter
         id="attendance"
-        number={2}
+        number={1}
         kicker="Time and attendance"
         title={"Recognised before\nthey reach the door."}
         lead="A face terminal at the entrance records who came in and when, and pushes it straight into payroll. No cards to lose, no punching for a friend."
@@ -81,12 +79,12 @@ export default function Home() {
           { value: 10000, label: "faces on one terminal" },
           { value: 200000, label: "records held on the device" },
         ]}
-        model="face-terminal"
-        product={{ name: "SpeedFace V5L", href: href("zkteco-speedface-v5l") }}
+        slug="zkteco-speedface-v5l"
+        name="SpeedFace V5L"
       />
       <FeatureChapter
         id="access"
-        number={3}
+        number={2}
         kicker="Access control"
         title={"Each door knows\nwho may open it."}
         lead="Controllers in the rack decide who opens which door and when. The reader on the wall only asks the question. Lose a card and it is dead in a minute, from your desk."
@@ -96,13 +94,13 @@ export default function Home() {
           { value: 100000, label: "users on one controller" },
           { value: 500000, label: "events kept offline" },
         ]}
-        model="controller"
-        product={{ name: "InBio 460 Pro", href: href("zkteco-inbio-460-pro") }}
+        slug="zkteco-inbio-460-pro"
+        name="InBio 460 Pro"
         flip
       />
       <FeatureChapter
         id="entrances"
-        number={4}
+        number={3}
         kicker="Entrance control"
         title={"Nothing gets\npast the gate."}
         lead="Flap barriers in the lobby open for a recognised face and close behind it. At the car park, a number-plate camera lifts the boom for residents and staff and logs everyone else."
@@ -112,12 +110,12 @@ export default function Home() {
           { value: 30, label: "people a minute, per lane" },
           { value: 6, suffix: " m", label: "boom length at the car park" },
         ]}
-        model="flap-barrier"
-        product={{ name: "FBL5000 flap barrier", href: href("zkteco-fbl5000") }}
+        slug="zkteco-fbl5000"
+        name="FBL5000 flap barrier"
       />
       <FeatureChapter
         id="cameras"
-        number={5}
+        number={4}
         kicker="Video surveillance"
         title={"Every corner,\nrecorded."}
         lead="IP domes indoors, bullets on the perimeter, all on one recorder you can open from a phone. Footage that is actually there when something happens."
@@ -127,8 +125,8 @@ export default function Home() {
           { value: 30, suffix: " m", label: "night vision range" },
           { value: 3, suffix: "×", label: "motorised optical zoom" },
         ]}
-        model="dome-camera"
-        product={{ name: "4 MP IP dome camera", href: href("zkteco-dome-4mp") }}
+        slug="zkteco-dome-4mp"
+        name="4 MP IP dome camera"
         flip
       />
 
@@ -184,7 +182,9 @@ export default function Home() {
                     {media ? (
                       <ProductPhoto media={media} alt={`${p.brand} ${p.name}`} className="absolute inset-0" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
                     ) : (
-                      <LazyProductViewer model={p.model} className="absolute inset-0" />
+                      <div className="absolute inset-0 grid place-items-center bg-ink-3 text-mist-2">
+                        <DeviceGlyph model={p.model} className="size-24" />
+                      </div>
                     )}
                   </div>
                   <div className="flex flex-1 flex-col p-5">

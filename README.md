@@ -5,10 +5,12 @@ partner for ZKTeco and eSSL biometric attendance, access control, entrance
 control, CCTV, smart locks and security inspection systems.
 
 Built with Next.js 16, React Three Fiber, GSAP and Lenis. The site is a dark
-product theatre: the home page opens on a 3D entrance, runs through a
-scroll-driven tour of a secured site and four pinned feature chapters with the
-manufacturers' headline figures, and every page leads to a WhatsApp enquiry or
-the quote list. Design tokens and the motion system (smooth scroll, reveals,
+product theatre: the manufacturers' own product cut-outs stand on a lit stage
+and move with the scroll, a pinned statement lights up word by word, and four
+pinned feature chapters carry the manufacturers' headline figures. The home and
+category pages run no WebGL; scroll effects are CSS transforms driven by one
+progress variable (`ScrollScene`). Product pages keep an optional 3D view.
+Every page leads to a WhatsApp enquiry or the quote list. Design tokens and the motion system (smooth scroll, reveals,
 counters, page entrance) live in `src/app/globals.css` and
 `src/components/motion`; the design brief is in `docs/superpowers/specs`.
 
@@ -58,4 +60,5 @@ Confirm photo usage rights with the suppliers before launch.
 - `src/components/motion` smooth scroll, reveals, counters, chapter navigator
 - `src/data/catalog.ts` categories, products and solutions
 - `src/data/product-media.json` official photos, specs and source links per product
+- `src/data/stage.json` trimmed transparent cut-outs used on the product stages
 - `docs/research.md` the research brief this build follows

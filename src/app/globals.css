@@ -226,3 +226,74 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ---------- Scroll-driven scenes (var(--p) is written by ScrollScene) ---------- */
+
+/* Product stage: official cut-out on a lit floor */
+.stage-light {
+  background:
+    radial-gradient(40% 44% at 50% 42%, rgb(255 255 255 / 0.085), transparent 70%),
+    radial-gradient(34% 14% at 50% 76%, rgb(245 166 35 / 0.07), transparent 70%);
+}
+.stage-floor {
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.8), transparent 72%);
+  filter: blur(8px);
+}
+.stage-reflection {
+  transform: scaleY(-1);
+  opacity: 0.2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 58%, #000);
+  mask-image: linear-gradient(to bottom, transparent 58%, #000);
+}
+.stage-move {
+  transform: translate3d(0, calc((0.5 - var(--p, 0.3)) * 8%), 0) scale(calc(0.95 + var(--p, 0.3) * 0.08));
+  will-change: transform;
+}
+/* Turn to the second official angle halfway through the scene */
+.stage-a {
+  opacity: clamp(0, calc((0.58 - var(--p, 0.3)) * 25), 1);
+}
+.stage-b {
+  opacity: clamp(0, calc((var(--p, 0.3) - 0.54) * 25), 1);
+}
+
+/* Hero: copy lifts away, product eases back as the page scrolls */
+.hero-copy {
+  transform: translate3d(0, calc(var(--p, 0) * -90px), 0);
+  opacity: calc(1 - var(--p, 0) * 1.6);
+  will-change: transform, opacity;
+}
+.hero-stage {
+  transform: translate3d(0, calc(var(--p, 0) * 14%), 0) scale(calc(1 - var(--p, 0) * 0.08));
+  opacity: calc(1 - var(--p, 0) * 1.1);
+  will-change: transform, opacity;
+}
+.hero-stage .stage-move {
+  transform: none;
+}
+.hero-rise {
+  animation: hero-rise 1.6s var(--ease-out) 0.15s both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) scale(0.96);
+  }
+}
+
+/* Pinned statement: words light up one by one with the scroll */
+.lit-word {
+  opacity: clamp(0.14, calc((var(--p, 0) * 1.25 - 0.1) * var(--n) - var(--i)), 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-move,
+  .hero-copy,
+  .hero-stage {
+    transform: none;
+    opacity: 1;
+  }
+  .hero-rise {
+    animation: none;
+  }
+}
