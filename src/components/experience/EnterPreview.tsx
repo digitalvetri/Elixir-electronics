@@ -26,7 +26,7 @@ export function EnterPreview() {
         alt="Cutaway of an office with a lobby, open workspace, meeting room, pantry and security room"
         width={1600}
         height={1000}
-        className="aspect-[16/10] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]"
+        className="preview-drift aspect-[16/10] w-full object-cover"
         fetchPriority="high"
       />
       <div className="flex items-center justify-between gap-4 bg-[#f1ede5] p-4 text-[#22201c] sm:absolute sm:inset-x-5 sm:bottom-5 sm:rounded-[16px] sm:bg-[#f1ede5]/88 sm:p-5 sm:backdrop-blur-md">

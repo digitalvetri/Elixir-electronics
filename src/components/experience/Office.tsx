@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { Building } from "./Building";
 import { Ptz, Bullet, MiniDome, usePtzSounds } from "./devices/Cameras";
@@ -11,6 +11,8 @@ import { DeskCluster, Lobby, MeetingRoom, Pantry } from "./furniture";
 import { useMaterials } from "./materials";
 import { Network } from "./Network";
 import { StaticMerge } from "./StaticMerge";
+import { Labels } from "./Labels";
+import { journey, now } from "./state";
 
 /** Bronze lettering on the sign pier, drawn once into a texture. */
 function Sign() {
@@ -41,6 +43,11 @@ export function Office({ mobile }: { mobile: boolean }) {
   usePtzSounds();
   useAccessSounds();
   useFireSounds();
+  // start the opening camera move once everything is on screen
+  // (?still keeps the first frame, used to render the poster)
+  useEffect(() => {
+    if (!window.location.search.includes("still")) journey.loadedAt = now();
+  }, []);
   return (
     <group>
       <StaticMerge>
@@ -60,6 +67,7 @@ export function Office({ mobile }: { mobile: boolean }) {
       <FireSystem m={m} />
       <MonitoringRoom m={m} mobile={mobile} />
       <Network />
+      <Labels />
     </group>
   );
 }

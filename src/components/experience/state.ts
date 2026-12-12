@@ -6,7 +6,7 @@ import { clock, type LogEvent, type Source } from "./journey";
  */
 
 /** Smoothed scroll progress, written by the ScrollTrigger scrub, read by the scene. */
-export const journey = { p: 0, reduced: false };
+export const journey = { p: 0, reduced: false, /** when the scene finished loading (performance clock, seconds) */ loadedAt: -1 };
 
 /** Start times (seconds, performance clock) of device demos triggered by a click or tap. */
 export const manual = { ptz: -1e9, access: -1e9, fire: -1e9 };

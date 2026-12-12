@@ -51,10 +51,10 @@ interface Key {
 
 // Office: x -7..7, z -5..5, floor at y 0, walls 3 m. Entrance on the front (+z) at x 4.
 const keys: Key[] = [
-  { p: 0.0, pos: [4.0, 1.6, 19.0], target: [4.0, 1.45, 5.0], fov: 36 },
+  { p: 0.0, pos: [1.0, 1.6, 20.5], target: [0.4, 1.4, 5.0], fov: 38 },
   { p: 0.1, pos: [4.0, 1.65, 10.2], target: [3.6, 1.35, 4.0], fov: 38 },
-  { p: 0.2, pos: [15.2, 13.4, 15.6], target: [0.0, 0.3, 0.0], fov: 30 },
-  { p: 0.255, pos: [14.4, 12.6, 15.0], target: [-0.2, 0.3, 0.2], fov: 30 },
+  { p: 0.2, pos: [15.2, 13.4, 15.6], target: [0.0, 0.3, 0.0], fov: 33 },
+  { p: 0.255, pos: [14.4, 12.6, 15.0], target: [-0.2, 0.3, 0.2], fov: 33 },
   { p: 0.315, pos: [-5.35, 2.05, 2.0], target: [-6.72, 2.3, 0.9], fov: 34 },
   { p: 0.385, pos: [-5.5, 2.0, 2.2], target: [-6.7, 2.28, 0.95], fov: 34 },
   { p: 0.425, pos: [1.4, 4.4, 4.2], target: [2.1, 1.3, 3.5], fov: 36 },
@@ -67,8 +67,8 @@ const keys: Key[] = [
   { p: 0.735, pos: [2.4, 4.6, -0.9], target: [4.5, 1.5, -4.3], fov: 40 },
   { p: 0.785, pos: [5.3, 1.75, -1.0], target: [4.5, 1.5, -4.7], fov: 40 },
   { p: 0.855, pos: [5.25, 1.85, -0.95], target: [4.5, 1.6, -4.8], fov: 40 },
-  { p: 0.95, pos: [17.0, 17.5, 17.5], target: [0.0, 0.2, 0.0], fov: 30 },
-  { p: 1.0, pos: [17.6, 18.2, 18.2], target: [0.0, 0.2, 0.0], fov: 30 },
+  { p: 0.95, pos: [17.0, 17.5, 17.5], target: [0.0, 0.2, 0.0], fov: 32 },
+  { p: 1.0, pos: [17.6, 18.2, 18.2], target: [0.0, 0.2, 0.0], fov: 32 },
 ];
 
 const posCurve = new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k.pos)), false, "centripetal");
@@ -102,7 +102,7 @@ export function cameraAt(p: number, aspect: number, out: { pos: THREE.Vector3; t
     // would put the camera behind a wall, so there the wider lens has to do.
     // Blended continuously so the camera never jumps as it rises over a wall.
     const open = Math.max(smooth(range(out.pos.y, 2.9, 3.8)), smooth(range(out.pos.z, 5.6, 7)));
-    const k = 1 + (Math.min(1.3, Math.tan(wantH / 2) / Math.tan(haveH / 2)) - 1) * open;
+    const k = 1 + (Math.min(1.8, Math.tan(wantH / 2) / Math.tan(haveH / 2)) - 1) * open;
     if (k > 1) out.pos.sub(out.target).multiplyScalar(k).add(out.target);
   }
   return out;

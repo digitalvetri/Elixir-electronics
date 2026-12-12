@@ -4,7 +4,7 @@ import { useProgress } from "@react-three/drei";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { scrollToY } from "@/components/motion/SmoothScroll";
 import { assetPath } from "@/data/media";
 import { beatAt, beatHolds, beats, eventsUpTo, range } from "./journey";
@@ -164,6 +164,7 @@ export function Experience() {
         c.style.opacity = String(o);
         c.style.transform = `translate3d(0, ${(1 - fadeIn) * 14 - (1 - fadeOut) * 10}px, 0)`;
         c.style.visibility = o < 0.01 ? "hidden" : "visible";
+        c.toggleAttribute("data-on", o > 0.35);
       });
       if (b !== lastBeat) {
         lastBeat = b;
@@ -222,8 +223,16 @@ export function Experience() {
                 style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? "visible" : "hidden" }}
               >
                 <p className="text-[13px] font-medium text-[#7a5d3d]">{b.kicker}</p>
-                <Title className="display mt-2 text-[1.75rem] leading-[1.05] font-semibold text-[#22201c] sm:text-[2.6rem]">{b.title}</Title>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#4a463f]">{b.line}</p>
+                <Title className="display mt-2 text-[1.75rem] leading-[1.05] font-semibold text-[#22201c] sm:text-[2.6rem]" aria-label={b.title}>
+                  {b.title.split(" ").map((w, k) => (
+                    <Fragment key={k}>
+                      <span className="w" style={{ "--i": k } as React.CSSProperties} aria-hidden>
+                        {w}
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+                </Title>
+                <p className="line mt-3 text-[15px] leading-relaxed text-[#4a463f]">{b.line}</p>
               </div>
             );
           })}
