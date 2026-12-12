@@ -13,6 +13,14 @@ const config = [
       "react/no-unknown-property": "off",
     },
   },
+  {
+    // The office experience mutates three.js objects inside its render loop
+    // (useFrame), which is how react-three-fiber is meant to be used; these
+    // objects are never React state, so the compiler's immutability rule does
+    // not apply to them.
+    files: ["src/components/experience/**"],
+    rules: { "react-hooks/immutability": "off" },
+  },
 ];
 
 export default config;

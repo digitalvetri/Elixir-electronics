@@ -297,3 +297,19 @@ body {
     animation: none;
   }
 }
+
+/* ---------- connected office experience ---------- */
+.experience {
+  height: 1000vh;
+}
+@media (max-width: 767px) {
+  .experience {
+    height: 860vh;
+  }
+}
+.experience .ticker[data-level="alert"] {
+  color: #f3b7ad;
+}
+.experience .ticker[data-level="ok"] {
+  color: #c4dcbf;
+}

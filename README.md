@@ -4,12 +4,20 @@ Marketing and catalogue site for Elixir Electronics, Coimbatore: authorised
 partner for ZKTeco and eSSL biometric attendance, access control, entrance
 control, CCTV, smart locks and security inspection systems.
 
-Built with Next.js 16, React Three Fiber, GSAP and Lenis. The site is a dark
-product theatre: the manufacturers' own product cut-outs stand on a lit stage
-and move with the scroll, a pinned statement lights up word by word, and four
-pinned feature chapters carry the manufacturers' headline figures. The home and
-category pages run no WebGL; scroll effects are CSS transforms driven by one
-progress variable (`ScrollScene`). Product pages keep an optional 3D view.
+Built with Next.js 16, React Three Fiber, GSAP and Lenis. The home page opens
+with a scroll-driven walk through a connected office (`src/components/experience`):
+a cutaway office in daylight with a PTZ camera, a fingerprint reader and
+maglocked door, a smoke detector and sounder, and a security room whose video
+wall shows live feeds from the scene's own cameras and an event log. Scroll
+moves one progress value; the camera path, every device and the log are pure
+functions of it, so scrolling back up replays the same frames in reverse.
+Devices can be clicked to run a test, which shows on the monitoring wall.
+Sound (Howler) is off until the visitor turns it on and never starts before a
+click or key press. The office is modelled in code at real dimensions with
+generated tileable textures (`public/experience/tex`) and a CC0 Poly Haven HDRI
+taken from `@pmndrs/assets`; the poster image is a render of the first frame.
+Category pages use the manufacturers' product cut-outs on a lit stage; product
+pages keep an optional 3D view.
 Every page leads to a WhatsApp enquiry or the quote list. Design tokens and the motion system (smooth scroll, reveals,
 counters, page entrance) live in `src/app/globals.css` and
 `src/components/motion`; the design brief is in `docs/superpowers/specs`.
@@ -55,9 +63,10 @@ Confirm photo usage rights with the suppliers before launch.
 ## Where things are
 
 - `src/app` pages and routes
-- `src/components/three` 3D scenes and device models
+- `src/components/experience` the connected-office scroll experience (journey, devices, sound)
+- `src/components/three` product-page 3D viewer and device models
 - `src/components/site` header, footer, cards, chapters, enquiry list
-- `src/components/motion` smooth scroll, reveals, counters, chapter navigator
+- `src/components/motion` smooth scroll, reveals, counters
 - `src/data/catalog.ts` categories, products and solutions
 - `src/data/product-media.json` official photos, specs and source links per product
 - `src/data/stage.json` trimmed transparent cut-outs used on the product stages

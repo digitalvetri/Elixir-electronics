@@ -1,136 +1,21 @@
 import Link from "next/link";
-import { ChapterNav } from "@/components/motion/ChapterNav";
+import { Experience } from "@/components/experience/Experience";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
 import { Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
-import { FeatureChapter } from "@/components/site/FeatureChapter";
 import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
-import { ProductStage } from "@/components/site/ProductStage";
-import { Statement } from "@/components/site/Statement";
-import { ScrollScene } from "@/components/motion/ScrollScene";
 import { getProduct, products, solutions } from "@/data/catalog";
 import { getMedia } from "@/data/media";
 import { site, whatsappLink } from "@/lib/site";
 
-const chapterLinks = [
-  { id: "attendance", label: "Attendance" },
-  { id: "access", label: "Access" },
-  { id: "entrances", label: "Entrances" },
-  { id: "cameras", label: "Cameras" },
-  { id: "sites", label: "Your site" },
-  { id: "models", label: "Models" },
-];
 
 export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
   return (
     <>
-      {/* Hero */}
-      <ScrollScene as="section" mode="exit" className="relative min-h-[100svh] overflow-hidden">
-        <div className="beam absolute inset-0 opacity-70" aria-hidden />
-        <div className="hero-stage relative mt-16 h-[40svh] lg:absolute lg:inset-y-0 lg:left-[56%] lg:right-0 lg:mt-0 lg:h-auto">
-          <div className="hero-rise absolute inset-0">
-            <ProductStage slug="zkteco-speedface-v5l" alt="ZKTeco SpeedFace V5L face terminal" size={0.66} turn={false} priority />
-          </div>
-        </div>
-        <div className="hero-copy container-x relative flex flex-col pb-24 pt-2 lg:min-h-[100svh] lg:justify-center lg:pb-32 lg:pt-32">
-          <Reveal as="p" className="text-sm font-medium text-mist-2">
-            Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}
-          </Reveal>
-          <RevealText as="h1" text={"The door opens\nfor the right person."} className="display h-hero mt-5 max-w-5xl font-semibold text-white" delay={120} />
-          <Reveal as="p" delay={420} className="mt-7 max-w-lg text-base leading-relaxed text-mist-2 sm:text-lg">
-            Biometric attendance, access control, turnstiles, boom barriers and CCTV. Supplied and installed by one team, run from one software, for factories, offices, campuses and apartments across Tamil Nadu.
-          </Reveal>
-          <Reveal delay={560} className="mt-9 flex flex-wrap gap-3">
-            <Button href={whatsappLink(`Hello ${site.name}, I would like to discuss a security system for my site.`)} external>
-              <WhatsAppIcon /> Talk to us on WhatsApp
-            </Button>
-            <Button href="/products" variant="ghost">
-              Browse the catalogue
-            </Button>
-          </Reveal>
-        </div>
-        <div className="pointer-events-none absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-medium tracking-wide text-mist-2" aria-hidden>
-          Scroll
-          <span className="block h-10 w-px bg-white/40">
-            <span className="cue block h-full w-px bg-beacon" />
-          </span>
-        </div>
-      </ScrollScene>
+      <Experience />
 
-      <ChapterNav chapters={chapterLinks} />
-
-      <Statement
-        kicker={`Elixir Electronics, Coimbatore, since ${site.foundedYear}`}
-        text="We supply, install and look after every door, gate, terminal and camera on your site. One team, one software, one number to call."
-      />
-
-      {/* One device family per chapter */}
-      <FeatureChapter
-        id="attendance"
-        number={1}
-        kicker="Time and attendance"
-        title={"Recognised before\nthey reach the door."}
-        lead="A face terminal at the entrance records who came in and when, and pushes it straight into payroll. No cards to lose, no punching for a friend."
-        second="Face, fingerprint, card or PIN on the same terminal, so a floor with dusty hands and an office with visitors run on one system. Records stay on the device when the network drops and sync when it returns."
-        stats={[
-          { value: 0.5, decimals: 1, prefix: "≤ ", suffix: " s", label: "to recognise a face" },
-          { value: 10000, label: "faces on one terminal" },
-          { value: 200000, label: "records held on the device" },
-        ]}
-        slug="zkteco-speedface-v5l"
-        name="SpeedFace V5L"
-      />
-      <FeatureChapter
-        id="access"
-        number={2}
-        kicker="Access control"
-        title={"Each door knows\nwho may open it."}
-        lead="Controllers in the rack decide who opens which door and when. The reader on the wall only asks the question. Lose a card and it is dead in a minute, from your desk."
-        second="Time zones, anti-passback, interlocks and fire release are rules in the software, not wiring jobs. One controller runs four doors; the software runs the building."
-        stats={[
-          { value: 4, label: "doors per controller" },
-          { value: 100000, label: "users on one controller" },
-          { value: 500000, label: "events kept offline" },
-        ]}
-        slug="zkteco-inbio-460-pro"
-        name="InBio 460 Pro"
-        flip
-      />
-      <FeatureChapter
-        id="entrances"
-        number={3}
-        kicker="Entrance control"
-        title={"Nothing gets\npast the gate."}
-        lead="Flap barriers in the lobby open for a recognised face and close behind it. At the car park, a number-plate camera lifts the boom for residents and staff and logs everyone else."
-        second="Stainless steel cabinets, brushless motors rated for millions of cycles, and an emergency mode that drops every lane open when the fire alarm sounds."
-        stats={[
-          { value: 0.8, decimals: 1, suffix: " s", label: "flap opening time" },
-          { value: 30, label: "people a minute, per lane" },
-          { value: 6, suffix: " m", label: "boom length at the car park" },
-        ]}
-        slug="zkteco-fbl5000"
-        name="FBL5000 flap barrier"
-      />
-      <FeatureChapter
-        id="cameras"
-        number={4}
-        kicker="Video surveillance"
-        title={"Every corner,\nrecorded."}
-        lead="IP domes indoors, bullets on the perimeter, all on one recorder you can open from a phone. Footage that is actually there when something happens."
-        second="Starlight sensors keep colour late into the evening, infrared takes over after that, and motorised zoom means the installer frames the shot from the ladder, not the ceiling."
-        stats={[
-          { value: 4, suffix: " MP", label: "resolution per camera" },
-          { value: 30, suffix: " m", label: "night vision range" },
-          { value: 3, suffix: "×", label: "motorised optical zoom" },
-        ]}
-        slug="zkteco-dome-4mp"
-        name="4 MP IP dome camera"
-        flip
-      />
-
-      {/* Chapter 6: solutions by site */}
       <Section id="sites" className="border-t border-line">
         <SectionHeading center title="Built for your kind of site." lead="Start from the place, not the product. Each site type has a usual set of devices, and we size it on a visit." />
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
