@@ -8,12 +8,16 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 // STATIC_EXPORT=1 writes a plain HTML site to out/ for static hosts and
 // preview links. The default build stays a normal Next.js server build.
 const staticExport = process.env.STATIC_EXPORT === "1";
+// NEXT_BASE_PATH serves the site under a sub-path, e.g. /Elixir-electronics
+// on GitHub Pages. Leave it unset for a domain of its own.
+const basePath = process.env.NEXT_BASE_PATH || undefined;
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["three"],
   turbopack: { root },
   ...(staticExport ? { output: "export" as const, trailingSlash: true } : {}),
+  ...(basePath ? { basePath } : {}),
 };
 
 export default nextConfig;
