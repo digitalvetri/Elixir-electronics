@@ -27,8 +27,12 @@
   --color-beacon-deep: #ffbf4d;
   --color-granted: #2ee59d;
   --color-denied: #ff4d4d;
+  /* Strongest foreground; flips with the theme, so text-white means "max contrast" */
+  --color-white: #ffffff;
+  /* Text that sits on the amber accent in both themes */
+  --color-onbeacon: #07090d;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Sora Variable", "Sora", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -41,6 +45,42 @@
 :root {
   color-scheme: dark;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Headline gradient: bronze, amber, teal */
+  --g1: #f3d9ac;
+  --g2: #f5a623;
+  --g3: #5fd0c2;
+}
+
+/* Light theme: set on <html data-theme="light"> before first paint (see layout.tsx) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f4f6f8;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #eaeef2;
+  --color-ink-4: #dfe4ea;
+  --color-mist: #10141a;
+  --color-mist-2: #586272;
+  --color-paper: #f4f6f8;
+  --color-paper-2: #ffffff;
+  --color-graphite: #10141a;
+  --color-steel: #586272;
+  --color-line: rgb(16 20 26 / 0.1);
+  --color-line-strong: rgb(16 20 26 / 0.24);
+  --color-line-dark: rgb(16 20 26 / 0.1);
+  --color-white: #0a0d12;
+  --color-beacon: #f2a01e;
+  --color-beacon-deep: #e08e05;
+  --shadow-lift: 0 24px 60px -28px rgb(16 20 26 / 0.28);
+  --g1: #8a5a2b;
+  --g2: #b86d12;
+  --g3: #13827a;
+}
+/* Amber text needs a deeper tone to stay readable on white */
+:root[data-theme="light"] .text-beacon {
+  color: #9a5a06;
+}
+:root[data-theme="light"] .stage-floor {
+  opacity: 0.3;
 }
 
 html {
@@ -49,7 +89,7 @@ html {
 
 body {
   @apply bg-ink text-mist antialiased;
-  font-feature-settings: "ss01", "cv11", "calt";
+  font-feature-settings: "calt";
   text-rendering: optimizeLegibility;
 }
 
@@ -57,11 +97,31 @@ body {
   background: rgb(245 166 35 / 0.35);
 }
 
-/* Display type: Geist at semibold, tight tracking, tight leading */
+/* Display type: Sora at semibold, tight tracking, tight leading */
 .display {
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+/* Gradient headlines. Split headlines (RevealText, tour captions) paint each word
+   with its own slice of one long gradient, so the sweep stays continuous while
+   the words animate independently. */
+:is(h1, h2).display:not(:has(.rt-i, .w)),
+.grad-text {
+  background-image: linear-gradient(100deg, var(--g1), var(--g2) 52%, var(--g3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:is(h1, h2).display .rt-i,
+:is(h1, h2).display .w {
+  background-image: linear-gradient(90deg, var(--g1), var(--g2) 52%, var(--g3));
+  background-size: calc(var(--n, 1) * 100%) 100%;
+  background-position: calc(var(--i, 0) / max(var(--n, 1) - 1, 1) * 100%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 /* Hero and chapter headlines */
 .h-hero {
@@ -122,7 +182,7 @@ body {
 
 /* Glass bar used by the header and chapter navigator */
 .glass {
-  background: rgb(7 9 13 / 0.86);
+  background: color-mix(in srgb, var(--color-ink) 86%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
@@ -216,7 +276,7 @@ body {
 
 /* Thin, dark scrollbars on desktop */
 @media (pointer: fine) {
-  * { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-white) 18%, transparent) transparent; }
 }
 
 /* Horizontal rows that scroll without a visible bar */
@@ -312,6 +372,12 @@ body {
 }
 .experience .ticker[data-level="ok"] {
   color: #c4dcbf;
+}
+/* Captions sit on a light card in both themes */
+.experience .caption {
+  --g1: #8a5a2b;
+  --g2: #b86d12;
+  --g3: #13827a;
 }
 .experience .caption .w {
   display: inline-block;

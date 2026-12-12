@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { useEnquiry } from "./enquiry";
 import { WhatsAppIcon } from "./Buttons";
+import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
   { href: "/products", label: "Products" },
@@ -34,7 +35,7 @@ export function Header() {
       <div className="container-x grid h-[60px] grid-cols-[1fr_auto_1fr] items-center text-mist">
         <Link href="/" className="flex items-center gap-2.5 justify-self-start" aria-label="Elixir Electronics home">
           <Logo className="size-6" />
-          <span className="text-[15px] font-semibold tracking-[-0.01em] text-white">Elixir Electronics</span>
+          <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] text-white">Elixir Electronics</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
@@ -54,6 +55,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 justify-self-end">
+          <ThemeToggle />
           <Link
             href="/quote"
             className="hidden h-9 items-center gap-2 rounded-full px-3 text-[14px] font-medium text-mist-2 transition-colors hover:text-white md:inline-flex"
@@ -61,7 +63,7 @@ export function Header() {
             <QuoteIcon />
             Quote list
             {count > 0 && (
-              <span className="inline-flex min-w-[18px] items-center justify-center rounded-full bg-beacon px-1.5 text-[11px] font-semibold leading-[18px] text-ink">
+              <span className="inline-flex min-w-[18px] items-center justify-center rounded-full bg-beacon px-1.5 text-[11px] font-semibold leading-[18px] text-onbeacon">
                 {count}
               </span>
             )}
@@ -147,7 +149,7 @@ export function Logo({ className = "size-8" }: { className?: string }) {
   // Shield with an open lock: the "E" is implied by the three bars.
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden fill="none">
-      <path d="M16 2 4 6.5v9C4 23.5 9.5 28.6 16 30c6.5-1.4 12-6.5 12-14.5v-9L16 2Z" fill="#eef1f5" />
+      <path d="M16 2 4 6.5v9C4 23.5 9.5 28.6 16 30c6.5-1.4 12-6.5 12-14.5v-9L16 2Z" style={{ fill: "var(--color-mist)" }} />
       <path d="M10 11h12M10 16h9M10 21h12" stroke="#f5a623" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );

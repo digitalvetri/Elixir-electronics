@@ -24,6 +24,12 @@ Every page leads to a WhatsApp enquiry or the quote list. Design tokens and the 
 counters, page entrance) live in `src/app/globals.css` and
 `src/components/motion`; the design brief is in `docs/superpowers/specs`.
 
+## Look and theme
+
+- Type: Sora (self-hosted through `@fontsource-variable/sora`, no font request at runtime).
+- Headlines (`h1`/`h2` with `.display`) carry a bronze, amber and teal gradient; body text stays plain. Split headlines give each word its own slice of one gradient, so the sweep stays continuous while words animate.
+- Light and dark modes: the switch in the header starts from the visitor's system setting and remembers their choice in `localStorage` (`elixir-theme`). A small script in `<head>` sets `data-theme` before first paint. Light colours are token overrides in `globals.css` under `:root[data-theme="light"]`; `text-white` there means "strongest foreground" and flips with the theme.
+
 ## Run locally
 
 Needs Node 20+ and pnpm.

@@ -50,7 +50,7 @@ export function ContactForm() {
         <textarea id="needs" rows={4} value={form.needs} onChange={set("needs")} className={input} placeholder="For example: attendance for 120 staff across two shifts, and cameras for the loading bay." />
       </Field>
       <div className="flex flex-wrap gap-3">
-        <button type="submit" className="inline-flex h-11 items-center gap-2 rounded-full bg-beacon px-5 text-sm font-medium text-ink hover:bg-beacon-deep">
+        <button type="submit" className="inline-flex h-11 items-center gap-2 rounded-full bg-beacon px-5 text-sm font-medium text-onbeacon hover:bg-beacon-deep">
           <WhatsAppIcon /> Send on WhatsApp
         </button>
         <a href={mailto} className="inline-flex h-11 items-center rounded-full border border-line-strong px-5 text-sm font-medium hover:border-white">

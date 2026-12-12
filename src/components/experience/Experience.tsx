@@ -223,7 +223,7 @@ export function Experience() {
                 style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? "visible" : "hidden" }}
               >
                 <p className="text-[13px] font-medium text-[#7a5d3d]">{b.kicker}</p>
-                <Title className="display mt-2 text-[1.75rem] leading-[1.05] font-semibold text-[#22201c] sm:text-[2.6rem]" aria-label={b.title}>
+                <Title className="display mt-2 text-[1.75rem] leading-[1.05] font-semibold text-[#22201c] sm:text-[2.6rem]" aria-label={b.title} style={{ "--n": b.title.split(" ").length } as React.CSSProperties}>
                   {b.title.split(" ").map((w, k) => (
                     <Fragment key={k}>
                       <span className="w" style={{ "--i": k } as React.CSSProperties} aria-hidden>

@@ -51,7 +51,7 @@ export function QuoteList() {
           {list.length} {list.length === 1 ? "product" : "products"}
         </p>
         <p className="mt-2 text-sm text-mist-2">We will ask for site type, headcount and location in the chat, then send a quotation with installation.</p>
-        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-beacon px-5 text-sm font-medium text-ink hover:bg-beacon-deep">
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-beacon px-5 text-sm font-medium text-onbeacon hover:bg-beacon-deep">
           <WhatsAppIcon /> Send list on WhatsApp
         </a>
         <button type="button" onClick={clear} className="mt-3 w-full text-sm text-mist-2 underline-offset-4 hover:text-beacon">

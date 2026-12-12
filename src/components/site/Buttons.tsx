@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 const base =
   "group/btn relative inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-5 text-sm font-medium transition-[color,background-color,border-color,transform] duration-300";
 const styles = {
-  beacon: "bg-beacon text-ink hover:bg-beacon-deep active:scale-[0.98]",
+  beacon: "bg-beacon text-onbeacon hover:bg-beacon-deep active:scale-[0.98]",
   navy: "bg-mist text-ink hover:bg-white active:scale-[0.98]",
   ghost: "border border-line-strong text-mist hover:border-white hover:bg-white/5",
   ghostDark: "border border-line-strong text-mist hover:border-white hover:bg-white/5",
@@ -50,7 +50,7 @@ export function WhatsAppIcon({ className = "size-4" }: { className?: string }) {
 /** Small circular "open" affordance used on tiles. */
 export function PlusDot({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex size-9 items-center justify-center rounded-full border border-line-strong bg-ink/60 text-mist backdrop-blur transition-colors group-hover:border-beacon group-hover:bg-beacon group-hover:text-ink ${className}`} aria-hidden>
+    <span className={`inline-flex size-9 items-center justify-center rounded-full border border-line-strong bg-ink/60 text-mist backdrop-blur transition-colors group-hover:border-beacon group-hover:bg-beacon group-hover:text-onbeacon ${className}`} aria-hidden>
       <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6">
         <path d="M8 3v10M3 8h10" />
       </svg>

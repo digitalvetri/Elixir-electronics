@@ -65,8 +65,9 @@ export function RevealText({ text, as: Tag = "h2", className = "", delay = 0 }: 
   }, []);
   let i = 0;
   const lines = text.split("\n");
+  const n = lines.reduce((sum, l) => sum + l.split(" ").length, 0);
   return (
-    <Tag ref={ref} className={className} style={{ ["--d" as string]: `${delay}ms` }}>
+    <Tag ref={ref} className={className} style={{ ["--d" as string]: `${delay}ms`, ["--n" as string]: n }}>
       {lines.map((line, li) => (
         <span key={li} className="block">
           {line.split(" ").map((w, wi) => (
