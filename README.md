@@ -4,8 +4,10 @@ Marketing and catalogue site for Elixir Electronics, Coimbatore: authorised
 partner for ZKTeco and eSSL biometric attendance, access control, entrance
 control, CCTV, smart locks and security inspection systems.
 
-Built with Next.js 16, React Three Fiber, GSAP and Lenis. The home page opens
-with a scroll-driven walk through a connected office (`src/components/experience`):
+Built with Next.js 16, React Three Fiber, GSAP and Lenis. The home page is a
+light landing page (no WebGL): who we are, the ranges we install, site types,
+featured models and how we work, with a way into `/experience`, a
+scroll-driven walk through a connected office (`src/components/experience`):
 a cutaway office in daylight with a PTZ camera, a fingerprint reader and
 maglocked door, a smoke detector and sounder, and a security room whose video
 wall shows live feeds from the scene's own cameras and an event log. Scroll

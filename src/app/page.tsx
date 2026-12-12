@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Experience } from "@/components/experience/Experience";
+import { EnterPreview } from "@/components/experience/EnterPreview";
+import { ClosingCall } from "@/components/site/ClosingCall";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
 import { Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
 import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
-import { getProduct, products, solutions } from "@/data/catalog";
+import { categories, getProduct, products, productsIn, solutions } from "@/data/catalog";
 import { getMedia } from "@/data/media";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -14,7 +15,53 @@ export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
   return (
     <>
-      <Experience />
+      {/* Landing: who we are, and the way into the walk-through */}
+      <section className="relative overflow-hidden">
+        <div className="beam absolute inset-0 opacity-60" aria-hidden />
+        <div className="container-x relative grid items-center gap-12 pb-20 pt-28 sm:pt-32 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-10 lg:pb-24">
+          <div className="lg:col-span-5">
+            <Reveal as="p" className="text-sm font-medium text-mist-2">
+              Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}
+            </Reveal>
+            <RevealText as="h1" text="Security systems, supplied and installed by one team." className="display mt-5 text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-[3.4rem] xl:text-[4rem]" delay={120} />
+            <Reveal as="p" delay={380} className="mt-7 max-w-md text-base leading-relaxed text-mist-2 sm:text-lg">
+              Cameras, biometric access, attendance terminals, fire detection and the monitoring that ties them together, for offices, factories, campuses and apartments across Tamil Nadu.
+            </Reveal>
+            <Reveal delay={520} className="mt-9 flex flex-wrap gap-3">
+              <Button href="/experience">Walk through a connected office</Button>
+              <Button href={whatsappLink(`Hello ${site.name}, I would like to discuss a security system for my site.`)} variant="ghost" external>
+                <WhatsAppIcon /> Talk to us on WhatsApp
+              </Button>
+            </Reveal>
+          </div>
+          <Reveal delay={260} className="lg:col-span-7">
+            <EnterPreview />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* What we install */}
+      <Section id="ranges" className="border-t border-line">
+        <SectionHeading title="What we install." lead="Every range is on our shelf in Coimbatore. Pick one to see the models and their specifications." />
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((c) => (
+            <li key={c.slug} className="bg-ink">
+              <Link href={`/products/${c.slug}`} className="group flex h-full flex-col gap-3 p-6 transition-colors hover:bg-ink-2">
+                <DeviceGlyph model={c.model} className="size-10 text-mist-2 transition-colors group-hover:text-beacon" />
+                <h3 className="text-lg font-semibold tracking-tight">{c.name}</h3>
+                <p className="text-sm leading-relaxed text-mist-2">{c.description}</p>
+                <span className="mt-auto pt-2 text-xs text-mist-2">{productsIn(c.slug).length} models</span>
+              </Link>
+            </li>
+          ))}
+          <li className="bg-ink">
+            <Link href="/products" className="group flex h-full flex-col justify-end gap-2 p-6 transition-colors hover:bg-ink-2">
+              <h3 className="text-lg font-semibold tracking-tight">All {products.length} products</h3>
+              <p className="text-sm leading-relaxed text-mist-2">The full catalogue with photos, specifications and a quote list.</p>
+            </Link>
+          </li>
+        </ul>
+      </Section>
 
       <Section id="sites" className="border-t border-line">
         <SectionHeading center title="Built for your kind of site." lead="Start from the place, not the product. Each site type has a usual set of devices, and we size it on a visit." />
@@ -137,24 +184,7 @@ export default function Home() {
         </ol>
       </Section>
 
-      {/* Closing call */}
-      <section className="relative overflow-hidden border-t border-line">
-        <div className="beam absolute inset-0 opacity-70" aria-hidden />
-        <div className="container-x relative py-28 text-center lg:py-40">
-          <RevealText as="h2" text={"Tell us about your site.\nWe will tell you what it needs."} className="display h-chapter mx-auto max-w-4xl font-semibold text-balance" />
-          <Reveal as="p" delay={240} className="mx-auto mt-6 max-w-xl text-mist-2 sm:text-lg">
-            Send a message with the type of site and roughly how many people or doors. You will hear back the same working day.
-          </Reveal>
-          <Reveal delay={360} className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button href={whatsappLink(`Hello ${site.name}, I would like a site visit. My site is a: `)} external>
-              <WhatsAppIcon /> Message on WhatsApp
-            </Button>
-            <Button href="/contact" variant="ghost">
-              Other ways to reach us
-            </Button>
-          </Reveal>
-        </div>
-      </section>
+      <ClosingCall />
     </>
   );
 }

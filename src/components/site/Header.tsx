@@ -27,7 +27,7 @@ export function Header() {
   const { items, ready, whatsappUrl } = useEnquiry();
   const count = ready ? items.length : 0;
 
-  const shell = open ? "bg-ink border-b border-line" : scrolled || path === "/" ? "glass border-b border-line" : "bg-transparent border-b border-transparent";
+  const shell = open ? "bg-ink border-b border-line" : scrolled || path.startsWith("/experience") ? "glass border-b border-line" : "bg-transparent border-b border-transparent";
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${shell}`}>
