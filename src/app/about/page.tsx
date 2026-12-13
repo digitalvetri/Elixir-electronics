@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/site/Buttons";
 import { Section, SectionHeading } from "@/components/site/Section";
+import { areasFaq } from "@/data/seo";
+import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/components/site/Faq";
 import { site } from "@/lib/site";
+
+const title = `About ${site.name} | Security Systems, Coimbatore`;
+const description = `${site.name} has supplied and installed security systems in Coimbatore since ${site.foundedYear}. Authorised partner for ZKTeco and eSSL.`;
+const who = `${site.name} is a security systems supplier and installer based in Coimbatore, Tamil Nadu. Founded in ${site.foundedYear}, it is an authorised partner for ZKTeco and eSSL and supplies, installs and maintains biometric attendance, access control, turnstiles, boom barriers, CCTV, smart locks and inspection systems across Tamil Nadu.`;
+const faqs = [
+  { q: `When was ${site.name} founded?`, a: `${site.name} was founded in ${site.foundedYear} and has supplied and installed security systems in Coimbatore since then.` },
+  { q: `Which brands does ${site.name} work with?`, a: `ZKTeco and eSSL. ${site.name} is an authorised partner for both, and every product on this site is a current model from one of the two.` },
+  { q: `What does ${site.name} install?`, a: "Biometric attendance terminals, access control, flap barriers, turnstiles and boom barriers, CCTV cameras, smart locks, metal detectors and X-ray scanners, and the attendance and access software that runs them." },
+  areasFaq,
+];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about/" },
-  title: "About",
-  description: `${site.name} has supplied and installed security systems in Coimbatore since ${site.foundedYear}. Authorised partner for ZKTeco and eSSL.`,
+  title: { absolute: title },
+  description,
+  openGraph: { title, description, url: "/about/" },
 };
 
 export default function AboutPage() {
@@ -61,6 +74,13 @@ export default function AboutPage() {
           </Button>
         </div>
       </Section>
+      <Section className="wash border-t border-line">
+        <Answer q={`Who is ${site.name}?`} a={who} />
+      </Section>
+      <Section className="border-t border-line">
+        <FaqList faqs={faqs} title={`Questions about ${site.name}`} />
+      </Section>
+      <JsonLd data={pageGraph("AboutPage", "/about/", title, description, [breadcrumbSchema([["About", "/about/"]]), faqSchema(faqs)])} />
     </>
   );
 }

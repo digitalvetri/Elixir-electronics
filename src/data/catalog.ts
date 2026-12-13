@@ -380,6 +380,7 @@ export const products: Product[] = [
       "Managed from ZKBio CVSecurity",
     ],
     specs: {
+      Doors: "4",
       "User capacity": "100,000",
       "Card capacity": "100,000",
       "Face capacity": "3,000",
@@ -434,6 +435,8 @@ export const products: Product[] = [
     specs: {
       Display: '4" colour touch screen (480 × 800)',
       Camera: "Binocular, 2 MP",
+      Authentication: "Face, fingerprint, card, password",
+      "User capacity": "3,000 (optional 10,000)",
       "Face capacity": "3,000 (optional 6,000)",
       "Fingerprint capacity": "3,000 (optional 6,000)",
       "Transaction capacity": "200,000",
@@ -704,6 +707,7 @@ export const products: Product[] = [
     ],
     specs: {
       Material: "Zinc alloy",
+      "Unlock methods": "Fingerprint, password, card, key, smartphone",
       "Fingerprint capacity": "100",
       "Password capacity": "100",
       "Card capacity": "100",

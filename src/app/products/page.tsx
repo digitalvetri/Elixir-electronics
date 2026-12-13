@@ -3,12 +3,26 @@ import Link from "next/link";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Section, SectionHeading } from "@/components/site/Section";
-import { categories, productsIn } from "@/data/catalog";
+import { categories, products, productsIn } from "@/data/catalog";
+import { installFaq, priceFaq } from "@/data/seo";
+import { breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/components/site/Faq";
+import { site } from "@/lib/site";
+
+const title = `ZKTeco & eSSL Products in Coimbatore | ${site.name}`;
+const description = "ZKTeco and eSSL attendance terminals, access control, turnstiles, boom barriers, CCTV, smart locks and software, supplied and installed in Coimbatore.";
+const lead = `${site.name} supplies ${products.length} ZKTeco and eSSL products in Coimbatore across seven ranges: time and attendance, access control, entrance control, video surveillance, smart locks, security inspection and software. Every one is a current model listed by its manufacturer, with the official photos and specifications on its page.`;
+const faqs = [
+  { q: `Which brands does ${site.name} sell?`, a: `ZKTeco and eSSL. ${site.name} is an authorised partner for both in Coimbatore, and every product on this site comes from one of the two.` },
+  { q: "Are these the current models?", a: "Yes. Every product on this site is a current model listed on zkteco.in or esslsecurity.com, and its specifications come from the manufacturer's product page." },
+  priceFaq,
+  installFaq,
+];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/products/" },
-  title: "Products",
-  description: "ZKTeco and eSSL biometric attendance, access control, turnstiles, boom barriers, CCTV, smart locks, inspection systems and software, supplied and installed in Coimbatore.",
+  title: { absolute: title },
+  description,
+  openGraph: { title, description, url: "/products/" },
 };
 
 export default function ProductsPage() {
@@ -16,8 +30,8 @@ export default function ProductsPage() {
     <>
       <div className="container-x pt-28 sm:pt-32">
         <SectionHeading as="h1"
-          title="Products"
-          lead="The ZKTeco and eSSL ranges we stock and install. Specifications are indicative; we confirm the current model at quotation."
+          title="ZKTeco and eSSL security products in Coimbatore"
+          lead={lead}
         />
         <nav className="mt-8 flex flex-wrap gap-2" aria-label="Categories">
           {categories.map((c) => (
@@ -52,6 +66,19 @@ export default function ProductsPage() {
           </ul>
         </Section>
       ))}
+      <Section className="wash border-t border-line">
+        <FaqList faqs={faqs} title="Questions about our products" />
+      </Section>
+      <JsonLd
+        data={pageGraph("CollectionPage", "/products/", title, description, [
+          breadcrumbSchema([["Products", "/products/"]]),
+          {
+            "@type": "ItemList",
+            itemListElement: categories.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: `${site.url}/products/${c.slug}/` })),
+          },
+          faqSchema(faqs),
+        ])}
+      />
     </>
   );
 }

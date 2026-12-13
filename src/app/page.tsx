@@ -10,6 +10,7 @@ import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
 import { categories, getProduct, products, productsIn, solutions } from "@/data/catalog";
 import { answers, faqs, homeMeta, terminalTable } from "@/data/home-answers";
+import { installSteps } from "@/data/seo";
 import { getMedia } from "@/data/media";
 import { site } from "@/lib/site";
 
@@ -180,12 +181,7 @@ export default function Home() {
       <Section className="wash border-t border-line">
         <SectionHeading title={answers.process.q} lead={answers.process.a} />
         <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Site visit", "We walk the site with you, count doors, lanes and people, and check power and network points."],
-            ["Proposal", "A clear bill of materials with models, quantities, installation and AMC."],
-            ["Installation", "Devices mounted, wired and enrolled. Software configured with your shifts, grace periods and holidays."],
-            ["Training and support", "Your HR and security staff trained on the software. Then we stay on call."],
-          ].map(([t, d], i) => (
+          {installSteps.map(([t, d], i) => (
             <Reveal as="li" key={t} delay={i * 110} className="relative border-t border-line pt-6">
               <span className="absolute -top-px left-0 h-px w-12 bg-beacon" aria-hidden />
               <span className="display grad-text text-4xl font-semibold">{String(i + 1).padStart(2, "0")}</span>

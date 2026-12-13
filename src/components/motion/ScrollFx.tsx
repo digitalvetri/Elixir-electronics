@@ -56,7 +56,11 @@ export function ScrollFx() {
       el.setAttribute("data-rise", "");
       io.observe(el);
     }
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      // Leave nothing hidden behind: a card still waiting goes back to plain, so a re-run can pick it up again
+      for (const el of items) if (el.getAttribute("data-rise") === "") el.removeAttribute("data-rise");
+    };
   }, [path]);
 
   return <div ref={bar} className="scroll-line" aria-hidden />;

@@ -9,6 +9,8 @@ import { ScrollScene } from "@/components/motion/ScrollScene";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
 import { hasStage, ProductStage } from "@/components/site/ProductStage";
 import { categories, getCategory, productsIn, type CategorySlug } from "@/data/catalog";
+import { categorySeo, categoryTable } from "@/data/seo";
+import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/components/site/Faq";
 import { site, whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string }> };
@@ -20,7 +22,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCategory((await params).category);
   if (!c) return {};
-  return { title: c.name, description: c.description, alternates: { canonical: `/products/${c.slug}/` } };
+  const seo = categorySeo[c.slug];
+  const path = `/products/${c.slug}/`;
+  return {
+    title: { absolute: seo.title },
+    description: seo.description,
+    alternates: { canonical: path },
+    openGraph: { title: seo.title, description: seo.description, url: path },
+  };
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -31,6 +40,20 @@ export default async function CategoryPage({ params }: Props) {
   const brands = Array.from(new Set(list.map((p) => p.brand)));
 
   const lead = list.find((p) => hasStage(p.slug));
+  const seo = categorySeo[c.slug as CategorySlug];
+  const table = categoryTable(c.slug as CategorySlug);
+  const path = `/products/${c.slug}/`;
+  const jsonLd = pageGraph("CollectionPage", path, seo.title, seo.description, [
+    breadcrumbSchema([
+      ["Products", "/products/"],
+      [c.name, path],
+    ]),
+    {
+      "@type": "ItemList",
+      itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${p.brand} ${p.name}`, url: `${site.url}/products/${p.category}/${p.slug}/` })),
+    },
+    faqSchema(seo.faqs),
+  ]);
   return (
     <>
       <section className="relative overflow-hidden border-b border-line text-mist">
@@ -45,7 +68,7 @@ export default async function CategoryPage({ params }: Props) {
               <span className="mx-2">/</span>
               <span className="text-white">{c.name}</span>
             </nav>
-            <RevealText as="h1" text={c.name} className="display h-chapter mt-4 font-semibold text-white" />
+            <RevealText as="h1" text={seo.h1} className="display h-chapter mt-4 font-semibold text-white text-balance" />
             <p className="mt-5 max-w-lg text-mist-2 sm:text-lg">{c.description}</p>
             <p className="mt-4 text-sm text-mist-2">
               {list.length} {list.length === 1 ? "model" : "models"} from {brands.join(" and ")}
@@ -76,6 +99,55 @@ export default async function CategoryPage({ params }: Props) {
           ))}
         </ul>
       </Section>
+
+      <Section className="wash border-t border-line">
+        <Answer q={seo.q} a={seo.a} />
+        <div className="mt-10 overflow-x-auto">
+          <table className="compare-table w-full min-w-[640px] text-left text-sm">
+            <caption className="sr-only">{c.name} models compared</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                {table.columns.map((label) => (
+                  <th key={label} scope="col">
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr key={row.product.slug}>
+                  <th scope="row">
+                    <Link href={`/products/${row.product.category}/${row.product.slug}`} className="font-semibold underline-offset-4 hover:underline">
+                      {row.product.brand} {row.product.name}
+                    </Link>
+                  </th>
+                  {row.cells.map((cell, i) => (
+                    <td key={table.columns[i]}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-sm text-mist-2">
+          Figures are the manufacturers&apos; published specifications. A dash means the maker does not list that figure. See how we handle{" "}
+          <Link href="/services" className="font-medium text-beacon underline-offset-4 hover:underline">
+            installation and maintenance
+          </Link>{" "}
+          or browse{" "}
+          <Link href="/solutions" className="font-medium text-beacon underline-offset-4 hover:underline">
+            solutions by site type
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <Section className="border-t border-line">
+        <FaqList faqs={seo.faqs} title={`Questions about ${c.name.toLowerCase()}`} />
+      </Section>
+      <JsonLd data={jsonLd} />
     </>
   );
 }

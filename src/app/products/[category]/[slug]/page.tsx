@@ -15,6 +15,8 @@ import {
   solutions,
 } from "@/data/catalog";
 import { getMedia, tidySpecs } from "@/data/media";
+import { productAnswers, productFaqs, productMeta } from "@/data/seo";
+import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd } from "@/components/site/Faq";
 import { site, whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
@@ -26,7 +28,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProduct((await params).slug);
   if (!p) return {};
-  return { title: `${p.brand} ${p.name}`, description: p.summary, alternates: { canonical: `/products/${p.category}/${p.slug}/` } };
+  const meta = productMeta(p);
+  const path = `/products/${p.category}/${p.slug}/`;
+  return {
+    title: { absolute: meta.title },
+    description: meta.description,
+    alternates: { canonical: path },
+    openGraph: { title: meta.title, description: meta.description, url: path },
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -48,15 +57,31 @@ export default async function ProductPage({ params }: Props) {
     `Hello ${site.name}, I would like a quote for the ${p.brand} ${p.name}.\nSite type: \nQuantity: \nLocation: `,
   );
 
+  const fullName = `${p.brand} ${p.name}`;
+  const path = `/products/${p.category}/${p.slug}/`;
+  const answer = productAnswers[p.slug];
+  const faqs = productFaqs(p);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${p.brand} ${p.name}`,
-    brand: { "@type": "Brand", name: p.brand },
-    description: p.summary,
-    category: c.name,
-    url: `${site.url}/products/${p.category}/${p.slug}/`,
-    ...(media?.image ? { image: `${site.url}${media.image}` } : {}),
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": `${site.url}${path}#product`,
+        name: fullName,
+        brand: { "@type": "Brand", name: p.brand },
+        description: answer ?? p.summary,
+        category: c.name,
+        url: `${site.url}${path}`,
+        ...(media?.image ? { image: `${site.url}${media.image}` } : {}),
+        additionalProperty: specRows.slice(0, 12).map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+      },
+      breadcrumbSchema([
+        ["Products", "/products/"],
+        [c.name, `/products/${c.slug}/`],
+        [fullName, path],
+      ]),
+      faqSchema(faqs),
+    ],
   };
 
   return (
@@ -84,8 +109,8 @@ export default async function ProductPage({ params }: Props) {
           />
         </div>
         <div className="lg:col-span-5">
-          <p className="text-sm text-mist-2">{p.brand}</p>
-          <RevealText as="h1" text={p.name} className="display mt-2 text-4xl font-semibold text-white sm:text-5xl" />
+          <p className="text-sm text-mist-2">{c.name}</p>
+          <RevealText as="h1" text={fullName} className="display mt-2 text-4xl font-semibold text-white sm:text-5xl" />
           {media?.officialName && media.substitute && (
             <p className="mt-3 inline-block rounded-full bg-beacon/15 px-2.5 py-1 text-sm text-beacon">
               Current model supplied: {media.officialName}
@@ -113,7 +138,7 @@ export default async function ProductPage({ params }: Props) {
             Price on request. Includes installation and software setup options.
           </p>
 
-          <h2 className="mt-12 text-xl font-semibold">Specifications</h2>
+          <h2 className="mt-12 text-xl font-semibold">What are the specifications of the {p.name}?</h2>
           <table className="spec-table mt-4 w-full">
             <tbody>
               {specRows.map(([k, v]) => (
@@ -167,9 +192,7 @@ export default async function ProductPage({ params }: Props) {
 
           {fits.length > 0 && (
             <>
-              <h2 className="mt-10 text-xl font-semibold">
-                Usually installed in
-              </h2>
+              <h2 className="mt-10 text-xl font-semibold">Where is the {p.name} usually installed?</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {fits.map((s) => (
                   <li key={s.slug}>
@@ -187,10 +210,29 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
+      {answer && (
+        <Section className="!pb-0">
+          <Answer q={`What is the ${fullName}?`} a={answer} />
+          <p className="mt-4 text-sm text-mist-2">
+            See all{" "}
+            <Link href={`/products/${c.slug}`} className="font-medium text-beacon underline-offset-4 hover:underline">
+              {c.name.toLowerCase()}
+            </Link>{" "}
+            models, or read how we handle{" "}
+            <Link href="/services" className="font-medium text-beacon underline-offset-4 hover:underline">
+              installation and maintenance
+            </Link>
+            .
+          </p>
+        </Section>
+      )}
+
+      <Section className="!pb-0">
+        <FaqList faqs={faqs} title={`Questions about the ${p.name}`} />
+      </Section>
+
       <Section>
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Often quoted together
-        </h2>
+        <h2 className="text-2xl font-semibold tracking-tight">What is often quoted with the {p.name}?</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((r) => (
             <li key={r.slug}>
@@ -199,10 +241,7 @@ export default async function ProductPage({ params }: Props) {
           ))}
         </ul>
       </Section>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
     </>
   );
 }
