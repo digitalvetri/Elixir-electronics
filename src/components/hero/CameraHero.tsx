@@ -1,13 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
+import { assetPath } from "@/data/media";
 import { site, whatsappLink } from "@/lib/site";
-import { hs } from "./state";
-
-const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
 /** Spots the camera checks by itself when nobody is moving the pointer (section-relative). */
 const PATROL = [
@@ -16,53 +13,50 @@ const PATROL = [
   { x: 0.16, y: 0.7 },
   { x: 0.42, y: 0.22 },
 ];
-/** On phones the text fills the lower half, so patrol the space above it. */
+/** On upright screens the text fills the lower half, so patrol the space beside the camera. */
 const PATROL_NARROW = [
-  { x: 0.2, y: 0.16 },
-  { x: 0.36, y: 0.24 },
-  { x: 0.14, y: 0.26 },
+  { x: 0.22, y: 0.32 },
+  { x: 0.5, y: 0.35 },
+  { x: 0.14, y: 0.3 },
 ];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
-const easeInOut = (t: number) => {
-  const x = clamp(t);
-  return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-};
 
 /**
- * Home page opening: a wall-mounted bullet camera slides in, focuses, sweeps
- * the page with its beam and reveals the headline. Afterwards it follows the
- * pointer (or a finger) with focus brackets, and patrols when left alone.
+ * Home page opening, built on ZKTeco's own photo of the BL-52T28L bullet camera.
+ * The photo slides in, its lens focuses, a beam sweeps the page and the headline
+ * appears. Afterwards the camera pivots on its mount towards the pointer (or a
+ * finger), its beam meets a set of focus brackets, and it patrols when left alone.
  */
 export function CameraHero() {
   const root = useRef<HTMLElement>(null);
+  const photo = useRef<HTMLDivElement>(null);
+  const tilt = useRef<HTMLDivElement>(null);
+  const lens = useRef<HTMLSpanElement>(null);
+  const beam = useRef<HTMLDivElement>(null);
   const sweep = useRef<HTMLDivElement>(null);
   const reticle = useRef<HTMLDivElement>(null);
   const status = useRef<HTMLSpanElement>(null);
-  const [active, setActive] = useState(true);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    hs.reduced = reduced;
     const ptr = { x: 0.3, y: 0.4, at: -1e9 };
+    const aim = { x: 0.7, y: 0.45 };
+    const turn = { yaw: 0, pitch: 0 };
     const start = performance.now();
     let patrolAt = 0;
     let patrolIx = 0;
     let focusUntil = 0;
+    let glint = 0;
+    let scan = 0;
     let revealed = false;
-    let frame = 0;
     let visible = true;
+    let frame = 0;
 
-    const measure = () => {
-      const r = el.getBoundingClientRect();
-      hs.w = r.width;
-      hs.h = r.height;
-      hs.scroll = clamp(-r.top / Math.max(1, r.height));
-    };
     const onMove = (cx: number, cy: number) => {
       const r = el.getBoundingClientRect();
       if (cy < r.top || cy > r.bottom) return;
@@ -76,35 +70,36 @@ export function CameraHero() {
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
       if (!visible) return;
+      const r = el.getBoundingClientRect();
+      const W = r.width;
+      const H = r.height;
       const t = reduced ? 99 : (now - start) / 1000;
-      hs.t = t;
-      // 0.4–2.0 s slide in; 1.6–3.1 s lens calibrates; 2.7–4.5 s beam sweeps
-      hs.enter = easeOut((t - 0.4) / 1.6);
-      const cal = (t - 1.6) / 1.5;
-      if (cal < 1) {
-        hs.lens = Math.sin(clamp(cal) * Math.PI) * 0.9 + easeInOut(cal) * 0.4;
-        hs.ring = easeInOut(cal) * Math.PI * 1.5;
-      }
-      const sw = (t - 2.7) / 1.8;
+      const portrait = W < H;
+
+      // 0.3–1.9 s: slide in from the right
+      const enter = easeOut((t - 0.3) / 1.6);
+      // 1.5–2.9 s: lens focuses; 2.6–4.4 s: beam sweeps right to left
+      if (t > 1.5 && t < 2.9) glint = Math.sin(((t - 1.5) / 1.4) * Math.PI);
+      const sw = (t - 2.6) / 1.8;
       if (sw >= 0 && sw < 1) {
-        hs.scan = Math.sin(sw * Math.PI);
-        hs.aimX = 0.72 - Math.sin(sw * Math.PI * 0.5) * 0.6;
-        hs.aimY = 0.45 + Math.sin(sw * Math.PI * 2) * 0.06;
-        if (sweep.current) {
-          sweep.current.style.opacity = String(Math.sin(sw * Math.PI) * 0.9);
-          sweep.current.style.transform = `translateX(${(1 - sw) * hs.w}px)`;
-        }
+        scan = Math.sin(sw * Math.PI);
+        aim.x = 0.7 - Math.sin(sw * Math.PI * 0.5) * 0.6;
+        aim.y = 0.48 + Math.sin(sw * Math.PI * 2) * 0.05;
       } else if (sw >= 1) {
-        hs.scan += ((reduced ? 0 : 0.22 + Math.sin(t * 2) * 0.04) - hs.scan) * 0.05;
-        if (sweep.current) sweep.current.style.opacity = "0";
+        scan += ((reduced ? 0.25 : 0.32 + Math.sin(t * 2) * 0.05) - scan) * 0.05;
       }
-      if (!revealed && t >= 3.4) {
+      if (sweep.current) {
+        const on = sw >= 0 && sw < 1;
+        sweep.current.style.opacity = on ? String(Math.sin(sw * Math.PI) * 0.9) : "0";
+        if (on) sweep.current.style.transform = `translateX(${(1 - sw) * W}px)`;
+      }
+      if (!revealed && t >= 3.3) {
         revealed = true;
         setShown(true);
       }
 
-      // After the intro: follow the pointer, or patrol when it has been still for a while
-      if (t >= 4.4) {
+      // After the intro: follow the pointer, or patrol when it has been still
+      if (t >= 4.3) {
         let tx: number;
         let ty: number;
         let label: string;
@@ -115,49 +110,65 @@ export function CameraHero() {
         } else {
           if (now - patrolAt > 3200) {
             patrolAt = now;
-            patrolIx = (patrolIx + 1) % PATROL.length;
+            patrolIx += 1;
             focusUntil = now + 450;
-            hs.ring += 0.8;
           }
-          const list = hs.w < hs.h ? PATROL_NARROW : PATROL;
+          const list = portrait ? PATROL_NARROW : PATROL;
           const p = list[patrolIx % list.length] ?? list[0]!;
           tx = p.x + (reduced ? 0 : Math.sin(t * 1.5) * 0.01);
           ty = p.y + (reduced ? 0 : Math.cos(t * 1.3) * 0.01);
           label = now < focusUntil ? "Focusing" : "Focus locked";
         }
-        const k = reduced ? 1 : 0.12;
-        hs.aimX += (tx - hs.aimX) * k;
-        hs.aimY += (ty - hs.aimY) * k;
-        hs.lens += ((now < focusUntil ? 0.9 : 0.4) - hs.lens) * 0.12;
+        const k = reduced ? 1 : 0.1;
+        aim.x += (tx - aim.x) * k;
+        aim.y += (ty - aim.y) * k;
+        glint += ((now < focusUntil ? 1 : 0.25) - glint) * 0.15;
         const rt = reticle.current;
         if (rt) {
-          rt.style.transform = `translate3d(${hs.aimX * hs.w}px, ${hs.aimY * hs.h}px, 0) translate(-50%, -50%)`;
+          rt.style.transform = `translate3d(${aim.x * W}px, ${aim.y * H}px, 0) translate(-50%, -50%)`;
           rt.dataset.on = "";
           rt.toggleAttribute("data-focusing", now < focusUntil);
         }
         if (status.current && status.current.textContent !== label) status.current.textContent = label;
       }
+
+      // Pivot the photo on its wall mount towards the aim point
+      const lr = lens.current?.getBoundingClientRect();
+      const lx = lr ? lr.left + lr.width / 2 - r.left : W * 0.6;
+      const ly = lr ? lr.top + lr.height / 2 - r.top : H * 0.4;
+      const dx = aim.x * W - lx;
+      const dy = aim.y * H - ly;
+      // The photo already looks left and about 20° down. Turning clockwise about the
+      // mount lifts the lens, so the turn is that resting angle minus the wanted one.
+      const wantPitch = clamp(20 - (Math.atan2(dy, Math.abs(dx) + 1) * 180) / Math.PI, portrait ? -6 : -16, portrait ? 10 : 16);
+      const wantYaw = clamp((dx / W) * 30 + 10, -6, 16);
+      const ease = reduced ? 1 : 0.08;
+      turn.pitch += (wantPitch - turn.pitch) * ease;
+      turn.yaw += (wantYaw - turn.yaw) * ease;
+      if (photo.current) photo.current.style.transform = `translate3d(${(1 - enter) * 70}vw, ${reduced ? 0 : Math.sin(t * 1.2) * 3}px, 0)`;
+      if (tilt.current) tilt.current.style.transform = `rotate(${turn.pitch}deg) rotateY(${turn.yaw}deg)`;
+      if (lens.current) lens.current.style.opacity = String(clamp(glint));
+
+      // Beam from the lens to the aim point
+      const b = beam.current;
+      if (b) {
+        b.style.width = `${Math.hypot(dx, dy)}px`;
+        b.style.transform = `translate3d(${lx}px, ${ly}px, 0) rotate(${Math.atan2(dy, dx)}rad) translateY(-50%)`;
+        b.style.opacity = String(clamp(scan) * enter);
+      }
     };
 
-    measure();
     frame = requestAnimationFrame(tick);
     const io = new IntersectionObserver((entries) => {
-      const on = entries.some((e) => e.isIntersecting);
-      visible = on;
-      setActive(on);
+      visible = entries.some((e) => e.isIntersecting);
     });
     io.observe(el);
-    const onScroll = () => measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure);
     window.addEventListener("pointermove", mouse, { passive: true });
     window.addEventListener("pointerdown", mouse, { passive: true });
     window.addEventListener("touchmove", touch, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", measure);
       window.removeEventListener("pointermove", mouse);
       window.removeEventListener("pointerdown", mouse);
       window.removeEventListener("touchmove", touch);
@@ -168,8 +179,23 @@ export function CameraHero() {
     <section ref={root} className="hero-cam relative isolate flex min-h-[100svh] overflow-hidden" data-shown={shown ? "" : undefined} aria-label="Elixir Electronics">
       <div className="blueprint absolute inset-0 -z-10" aria-hidden />
       <div className="hero-cam-glow absolute inset-0 -z-10" aria-hidden />
-      <div className="pointer-events-none absolute inset-0">
-        <HeroScene active={active} />
+
+      <div ref={beam} className="hero-beam" aria-hidden />
+      <div ref={photo} className="hero-photo">
+        <div ref={tilt} className="hero-photo-tilt">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco's own cut-out photo */}
+          <img
+            src={assetPath("/hero/zkteco-bl-52t28l.webp")}
+            srcSet={`${assetPath("/hero/zkteco-bl-52t28l-640.webp")} 640w, ${assetPath("/hero/zkteco-bl-52t28l.webp")} 1128w`}
+            sizes="(orientation: portrait) 80vw, 46vw"
+            width={1128}
+            height={574}
+            alt="ZKTeco BL-52T28L outdoor bullet camera"
+            fetchPriority="high"
+            draggable={false}
+          />
+          <span ref={lens} className="hero-lens" aria-hidden />
+        </div>
       </div>
       <div ref={sweep} className="hero-sweep" aria-hidden />
       <div ref={reticle} className="hero-reticle" aria-hidden>
@@ -179,11 +205,11 @@ export function CameraHero() {
         <i />
         <span className="hero-reticle-tag">
           <span ref={status}>Focus locked</span>
-          <span>5 MP · 3.6 mm</span>
+          <span>1080p · 2.8–12 mm</span>
         </span>
       </div>
 
-      <div className="container-x relative flex flex-col justify-end pb-14 pt-[calc(60px+30svh)] sm:pb-20 landscape:justify-center landscape:pt-[60px]">
+      <div className="container-x relative flex flex-col justify-end pb-14 pt-[calc(60px+34svh)] sm:pb-20 landscape:justify-center landscape:pt-[60px]">
         <div className="hero-copy max-w-xl">
           <p className="hero-in text-sm font-medium text-mist-2" style={{ ["--i" as string]: 0 }}>
             Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}
@@ -203,23 +229,23 @@ export function CameraHero() {
             </Button>
           </div>
           <Link
-            href="/products/video-surveillance/zkteco-bullet-5mp"
+            href="/products/video-surveillance"
             className="hero-in hero-stats mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-5 text-sm"
             style={{ ["--i" as string]: 4 }}
           >
             <span>
               <span className="block text-xs text-mist-2">Resolution</span>
-              <span className="mt-0.5 block font-semibold text-white">5 MP</span>
+              <span className="mt-0.5 block font-semibold text-white">2 MP, 1080p</span>
+            </span>
+            <span>
+              <span className="block text-xs text-mist-2">Lens</span>
+              <span className="mt-0.5 block font-semibold text-white">2.8–12 mm zoom</span>
             </span>
             <span>
               <span className="block text-xs text-mist-2">Night vision</span>
-              <span className="mt-0.5 block font-semibold text-white">50 m IR</span>
+              <span className="mt-0.5 block font-semibold text-white">20–30 m IR</span>
             </span>
-            <span>
-              <span className="block text-xs text-mist-2">Weatherproof</span>
-              <span className="mt-0.5 block font-semibold text-white">IP67</span>
-            </span>
-            <span className="col-span-3 text-xs text-mist-2">ZKTeco 5 MP IP bullet camera: see full specifications</span>
+            <span className="col-span-3 text-xs text-mist-2">ZKTeco BL-52T28L bullet camera, IP67. See all our cameras</span>
           </Link>
         </div>
       </div>

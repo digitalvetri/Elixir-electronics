@@ -499,6 +499,63 @@ body {
     background: radial-gradient(70% 40% at 60% 22%, rgb(158 216 224 / 0.45), transparent 70%);
   }
 }
+/* ZKTeco's photo of the camera: slides in, then pivots on its wall mount */
+.hero-photo {
+  position: absolute;
+  right: max(1rem, calc((100vw - 1320px) / 2));
+  top: calc(50% - 11vw);
+  width: min(46vw, 760px);
+  perspective: 1400px;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero-photo-tilt {
+  position: relative;
+  /* the wall mount, so turning looks like the camera panning on its bracket */
+  transform-origin: 90% 40%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(0 34px 34px rgb(6 42 51 / 0.16)) drop-shadow(0 6px 8px rgb(6 42 51 / 0.1));
+}
+/* Glint over the lens while it focuses */
+.hero-lens {
+  position: absolute;
+  left: 12%;
+  top: 57.5%;
+  width: 9%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.9), rgb(158 216 224 / 0.7) 30%, rgb(43 163 181 / 0.25) 55%, transparent 72%);
+  mix-blend-mode: screen;
+}
+@media (orientation: portrait) {
+  .hero-photo {
+    right: -4vw;
+    top: calc(60px + 3svh);
+    width: min(76vw, 520px);
+  }
+}
+/* Beam from the lens to the focus brackets */
+.hero-beam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 240px;
+  opacity: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  clip-path: polygon(0 48.5%, 100% 0, 100% 100%, 0 51.5%);
+  background: linear-gradient(to right, rgb(43 163 181 / 0.42), rgb(158 216 224 / 0.22) 65%, rgb(158 216 224 / 0));
+  will-change: transform, width;
+}
 /* The beam's edge, crossing the page right to left */
 .hero-sweep {
   position: absolute;
@@ -563,11 +620,17 @@ body {
 }
 /* Phones held sideways: keep the opening within one short screen */
 @media (orientation: landscape) and (max-height: 520px) {
-  .hero-cam .hero-copy { max-width: 25rem; }
+  .hero-cam .hero-copy { max-width: 24rem; }
+  .hero-photo { width: 40vw; top: calc(60px + 4svh); }
   .hero-cam h1 { font-size: 2.6rem; margin-top: 0.5rem; }
   .hero-cam .hero-lead { margin-top: 0.75rem; font-size: 0.95rem; }
   .hero-cam .hero-stats { display: none; }
   .hero-cam .hero-in.mt-8 { margin-top: 1rem; }
+}
+/* Small upright phones: the camera fills the width, so lighter brackets without the tag */
+@media (orientation: portrait) and (max-width: 640px) {
+  .hero-reticle { width: 64px; height: 64px; }
+  .hero-reticle-tag { display: none; }
 }
 /* Headline and actions appear as the beam passes */
 .hero-in {
