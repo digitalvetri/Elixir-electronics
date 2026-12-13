@@ -82,11 +82,11 @@ export const productAnswers: Record<string, string> = {
   "zkteco-zkx5030c":
     "The ZKTeco ZKX5030C is a dual-energy X-ray baggage scanner for briefcases, carry-on bags and small parcels. Its conveyor runs at 0.20 m/s and carries up to 120 kg, it resolves 38 AWG wire, and it flags high-density items and suspected explosives or drugs. Elixir Electronics supplies and installs it in Coimbatore.",
   "essl-etimetracklite":
-    "eTimeTrackLite is eSSL's centralised time and attendance software. It comes in desktop and web editions, talks to eSSL terminals such as the X990, iClock 990 and K90 Pro through BIO-Server, and offers SDK DLLs for third-party integration. Elixir Electronics installs and configures it for sites in Coimbatore and across Tamil Nadu.",
+    "eTimeTrackLite is eSSL's centralised time and attendance software. It comes in desktop and web editions, talks to eSSL terminals such as the X990, iClock 990 and K90 Pro through BIO-Server, and offers SDK DLLs for third-party integration. Elixir Electronics supplies and installs it for sites in Coimbatore.",
   "zkteco-zkbio-time-cloud":
-    "ZKBio Time Cloud is ZKTeco's cloud-based time and attendance service, hosted on AWS. Staff and managers log in from a PC or the ZKBio Time Cloud app on iOS and Android, which supports remote check-in and check-out, geo-fencing and leave applications. Elixir Electronics sets it up for offices and shops in Coimbatore.",
+    "ZKBio Time Cloud is ZKTeco's cloud-based time and attendance service, hosted on AWS. Staff and managers log in from a PC or the ZKBio Time Cloud app on iOS and Android, which supports remote check-in and check-out, geo-fencing and leave applications. Elixir Electronics supplies it for offices and shops in Coimbatore.",
   "zkteco-zkbio-cvsecurity":
-    "ZKBio CVSecurity is ZKTeco's web-based security platform. It combines personnel, time and attendance, access control, visitor management, parking, elevator control and video management modules in one system, and supports up to 300,000 people, 5,000 controlled doors and 1,024 cameras. Elixir Electronics installs and configures it in Coimbatore.",
+    "ZKBio CVSecurity is ZKTeco's web-based security platform. It combines personnel, time and attendance, access control, visitor management, parking, elevator control and video management modules in one system, and supports up to 300,000 people, 5,000 controlled doors and 1,024 cameras. Elixir Electronics supplies and installs it in Coimbatore.",
 };
 
 /** Lower-case a leading ordinary word ("Up to" → "up to") but leave acronyms and names ("PC", "TCP/IP") alone. */
@@ -149,7 +149,7 @@ export function productFaqs(p: Product): Faq[] {
   });
   out.push({
     q: `Does ${site.name} install ${the}${n}?`,
-    a: `Yes. ${site.name} is an authorised ${p.brand} partner and ${isSoftware ? "installs and configures" : "supplies and installs"} ${the}${n} in Coimbatore and across Tamil Nadu.`,
+    a: `Yes. ${site.name} is an authorised ${p.brand} partner and supplies and installs ${the}${n} in Coimbatore.`,
   });
   return out;
 }
@@ -292,9 +292,9 @@ export const categorySeo: Record<
   software: {
     h1: "Attendance and security software in Coimbatore",
     title: `Attendance Software in Coimbatore${BRAND_SUFFIX}`,
-    description: "eTimeTrackLite, ZKBio Time Cloud and ZKBio CVSecurity attendance and access software, installed and configured in Coimbatore. Ask which one fits.",
+    description: "eTimeTrackLite, ZKBio Time Cloud and ZKBio CVSecurity attendance and access software, supplied and installed in Coimbatore. Ask which one fits.",
     q: "Which attendance or access software do you need?",
-    a: "Match the software to your devices. eSSL terminals use eTimeTrackLite, in desktop and web editions. ZKBio Time Cloud is ZKTeco's cloud attendance service with a mobile app, and ZKBio CVSecurity is ZKTeco's web platform for attendance, access control, visitors, parking and video. Elixir Electronics installs and configures all three in Coimbatore.",
+    a: "Match the software to your devices. eSSL terminals use eTimeTrackLite, in desktop and web editions. ZKBio Time Cloud is ZKTeco's cloud attendance service with a mobile app, and ZKBio CVSecurity is ZKTeco's web platform for attendance, access control, visitors, parking and video. Elixir Electronics supplies and installs all three in Coimbatore.",
     columns: [
       { label: "Editions or hosting", keys: ["Editions", "Hosting", "Version"] },
       { label: "Runs on", keys: ["Access", "Server"] },
@@ -304,7 +304,7 @@ export const categorySeo: Record<
       { q: "Which software works with eSSL attendance machines?", a: "eTimeTrackLite. The eSSL X990, iClock 990, K90 Pro, AiFace Neptune and AiFace Uranus all list it as their supported software." },
       { q: "Is there cloud attendance software with a mobile app?", a: "Yes. ZKBio Time Cloud is hosted on AWS and has an app for iOS and Android with remote check-in and check-out, geo-fencing and leave applications." },
       { q: "How large a site can ZKBio CVSecurity manage?", a: "ZKBio CVSecurity supports up to 300,000 people, 5,000 access-controlled doors and 1,024 surveillance cameras, depending on the server." },
-      { q: "Do you install the software as well?", a: "Yes. Elixir Electronics installs the software, configures it with your shifts and holidays, and trains your staff to use it." },
+      { q: "Do you install the software as well?", a: "Yes. Elixir Electronics supplies and installs the software together with the devices it runs." },
     ],
   },
 };
@@ -334,7 +334,7 @@ export const solutionSeo: Record<string, { h1: string; title: string; descriptio
     faqs: [
       { q: "Which attendance machine handles a large workforce?", a: "The eSSL iClock 990 stores 40,000 fingerprints and 800,000 attendance records on one terminal, and works with eTimeTrackLite software." },
       { q: "How do you stop buddy punching in a factory?", a: "Fingerprint and face terminals record the person, not a card, so one worker cannot punch for another. Placing the terminal at a tripod turnstile such as the ZKTeco TS1000 Plus, which has anti-tailgating, ties each entry to a punch." },
-      { q: "How fast can workers enter at shift change?", a: "The ZKTeco TS1000 Plus passes 25 people a minute per lane. We set the number of lanes from your shift headcount during the site visit." },
+      { q: "How fast can workers enter at shift change?", a: "The ZKTeco TS1000 Plus passes 25 people a minute per lane, so the number of lanes follows from the shift headcount." },
       { q: "Can trucks and staff vehicles be controlled too?", a: "Yes. The ZKTeco BG300 boom barrier opens in 1.5 to 6 seconds and takes a telescopic boom up to 6 m." },
     ],
   },
@@ -403,22 +403,21 @@ export const solutionSeo: Record<string, { h1: string; title: string; descriptio
 
 // ---------------------------------------------------------------- shared
 
-/** The four steps of an installation, used as a numbered list on the home, services and contact pages. */
-export const installSteps: [string, string][] = [
-  ["Site visit", "We walk the site with you, count doors, lanes and people, and check power and network points."],
-  ["Proposal", "A clear bill of materials with models, quantities, installation and AMC."],
-  ["Installation", "Devices mounted, wired and enrolled. Software configured with your shifts, grace periods and holidays."],
-  ["Training and support", "Your HR and security staff trained on the software. Then we stay on call."],
+/** How to ask for a quote, as a numbered list on the home, services and contact pages. */
+export const quoteSteps: [string, string][] = [
+  ["Choose", "Pick the products you need, or start from your type of site, and add them to the quote list."],
+  ["Send", "Send the list on WhatsApp with the site type and roughly how many people, doors, lanes or cameras it has."],
+  ["Quote", "We quote for supply and installation together."],
 ];
 
-export const areasFaq: Faq = {
-  q: `Which areas does ${site.name} cover?`,
-  a: `We are based in Coimbatore and install across Tamil Nadu. Our regular service areas are ${site.serviceAreas.slice(0, -1).join(", ")} and ${site.serviceAreas[site.serviceAreas.length - 1]}.`,
+export const locationFaq: Faq = {
+  q: `Where is ${site.name}?`,
+  a: `${site.name} is at ${site.address.line1}, ${site.address.line2}, Tamil Nadu. It has supplied and installed security systems in Coimbatore since ${site.foundedYear}.`,
 };
 
 export const installFaq: Faq = {
-  q: "Do you install and maintain the systems you sell?",
-  a: "Yes. Our technicians survey the site, run the wiring, mount the devices and configure the software, then train your staff. Annual maintenance is available after installation.",
+  q: "Do you install the systems you sell?",
+  a: `Yes. ${site.name} supplies and installs every product on this site as one team. It is an authorised partner for ZKTeco and eSSL.`,
 };
 
 export const priceFaq: Faq = {

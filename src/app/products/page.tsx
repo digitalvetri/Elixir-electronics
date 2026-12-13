@@ -6,7 +6,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { categories, products, productsIn } from "@/data/catalog";
 import { installFaq, priceFaq } from "@/data/seo";
 import { breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/components/site/Faq";
-import { site } from "@/lib/site";
+import { site, ogImages } from "@/lib/site";
 
 const title = `ZKTeco & eSSL Products in Coimbatore | ${site.name}`;
 const description = "ZKTeco and eSSL attendance terminals, access control, turnstiles, boom barriers, CCTV, smart locks and software, supplied and installed in Coimbatore.";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/products/" },
   title: { absolute: title },
   description,
-  openGraph: { title, description, url: "/products/" },
+  openGraph: { title, description, url: "/products/", images: ogImages },
 };
 
 export default function ProductsPage() {

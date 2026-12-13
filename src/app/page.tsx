@@ -10,15 +10,15 @@ import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
 import { categories, getProduct, products, productsIn, solutions } from "@/data/catalog";
 import { answers, faqs, homeMeta, terminalTable } from "@/data/home-answers";
-import { installSteps } from "@/data/seo";
+import { quoteSteps } from "@/data/seo";
 import { getMedia } from "@/data/media";
-import { site } from "@/lib/site";
+import { site, ogImages } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: homeMeta.title },
   description: homeMeta.description,
   alternates: { canonical: "/" },
-  openGraph: { title: homeMeta.title, description: homeMeta.description, url: "/" },
+  openGraph: { title: homeMeta.title, description: homeMeta.description, url: "/", images: ogImages },
 };
 
 export default function Home() {
@@ -150,7 +150,7 @@ export default function Home() {
         <div className="container-x relative grid gap-12 py-24 lg:grid-cols-12 lg:py-32">
           <div className="lg:col-span-5">
             <Reveal>
-              <Kicker>Supplied, installed, supported. One team.</Kicker>
+              <Kicker>Supplied and installed. One team.</Kicker>
             </Reveal>
             <RevealText as="h2" text={answers.installer.q} className="display h-chapter mt-4 font-semibold" delay={80} />
             <Reveal as="p" delay={240} className="mt-6 max-w-md text-mist-2 sm:text-lg">
@@ -164,9 +164,9 @@ export default function Home() {
           </div>
           <dl className="grid gap-8 self-center sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1 lg:gap-7">
             {[
-              ["Supply", "Genuine ZKTeco and eSSL stock with manufacturer warranty, and the accessories that datasheets forget: locks, power supplies, cabling."],
-              ["Install", "Our own technicians survey the site, run the wiring, mount the devices and configure the software with your shifts and holidays."],
-              ["Support", "Annual maintenance with on-site visits, remote software help and replacement units so attendance never stops."],
+              ["Supply", "Current ZKTeco and eSSL models, with the manufacturers' own photos and specifications on every product page."],
+              ["Install", "We install what we supply: terminals, controllers and locks, turnstiles and barriers, cameras and the software that runs them."],
+              ["One team", "Supply and installation come from the same team, so there is one point of contact for the whole system."],
             ].map(([t, d], i) => (
               <Reveal key={t} delay={120 + i * 120} className="border-l-2 border-beacon pl-5">
                 <dt className="text-xl font-semibold">{t}</dt>
@@ -180,8 +180,8 @@ export default function Home() {
       {/* Process */}
       <Section className="wash border-t border-line">
         <SectionHeading title={answers.process.q} lead={answers.process.a} />
-        <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {installSteps.map(([t, d], i) => (
+        <ol className="mt-14 grid gap-10 sm:grid-cols-3">
+          {quoteSteps.map(([t, d], i) => (
             <Reveal as="li" key={t} delay={i * 110} className="relative border-t border-line pt-6">
               <span className="absolute -top-px left-0 h-px w-12 bg-beacon" aria-hidden />
               <span className="display grad-text text-4xl font-semibold">{String(i + 1).padStart(2, "0")}</span>
@@ -260,7 +260,7 @@ export default function Home() {
         <p className="mt-10 text-sm text-mist-2">
           More on{" "}
           <Link href="/services" className="font-medium text-beacon underline-offset-4 hover:underline">
-            installation and annual maintenance
+            supply and installation
           </Link>
           , the{" "}
           <Link href="/products/video-surveillance" className="font-medium text-beacon underline-offset-4 hover:underline">

@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "./Logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
@@ -64,7 +65,7 @@ export function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${shell}`}>
       <div className="container-x grid h-[60px] grid-cols-[1fr_auto_1fr] items-center text-mist">
         <Link href="/" className="flex items-center gap-2.5 justify-self-start" aria-label="Elixir Electronics home">
-          <Logo className="size-6" />
+          <Logo className="h-8 w-auto text-[#0a3a44]" />
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] text-white">Elixir Electronics</span>
         </Link>
 
@@ -276,16 +277,6 @@ function QuoteIcon() {
     <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M5.5 2.5h5M4 4h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" />
       <path d="M5.5 7.5h5M5.5 10.5h3" />
-    </svg>
-  );
-}
-
-export function Logo({ className = "size-8" }: { className?: string }) {
-  // Shield with an open lock: the "E" is implied by the three bars.
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden fill="none">
-      <path d="M16 2 4 6.5v9C4 23.5 9.5 28.6 16 30c6.5-1.4 12-6.5 12-14.5v-9L16 2Z" style={{ fill: "var(--color-beacon)" }} />
-      <path d="M10 11h12M10 16h9M10 21h12" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }

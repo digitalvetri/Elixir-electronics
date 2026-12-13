@@ -238,7 +238,7 @@ export function CameraHero() {
             </span>
           </h1>
           <p className="hero-in hero-lead mt-6 max-w-md text-base leading-relaxed text-mist-2 sm:text-lg" style={{ ["--i" as string]: 2 }}>
-            CCTV, biometric access and attendance systems, supplied, installed and looked after by one team across Tamil Nadu.
+            CCTV, biometric access and attendance systems from ZKTeco and eSSL, supplied and installed by one team in Coimbatore.
           </p>
           <div className="hero-in mt-8 flex flex-wrap gap-3" style={{ ["--i" as string]: 3 }}>
             <Button href={whatsappLink(`Hello ${site.name}, I would like a quote for CCTV cameras.`)} external>

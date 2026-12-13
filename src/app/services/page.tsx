@@ -1,77 +1,70 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { Section, SectionHeading } from "@/components/site/Section";
-import { areasFaq, installSteps } from "@/data/seo";
+import { categories, productsIn } from "@/data/catalog";
+import { installFaq, locationFaq, priceFaq, quoteSteps } from "@/data/seo";
 import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/components/site/Faq";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink, ogImages } from "@/lib/site";
 
-const title = `CCTV & Biometric Installation, AMC | ${site.name}`;
-const description = "Site survey, installation, software setup and annual maintenance for ZKTeco and eSSL security systems in Coimbatore and across Tamil Nadu.";
-const lead = `${site.name} surveys, installs, integrates and maintains ZKTeco and eSSL security systems in Coimbatore and across Tamil Nadu. One team handles the site survey, wiring, software setup, staff training and annual maintenance, so the devices, locks and software work together from the first day.`;
-const takeover = "Yes. We take over existing ZKTeco and eSSL installations, including ones we did not install. Send a photo of the device on WhatsApp, with the model name if you can read it, and we will tell you what we can do: repair, software setup or an annual maintenance contract.";
+const title = `Security System Installation Coimbatore | ${site.name}`;
+const description = "Supply and installation of ZKTeco and eSSL attendance, access control, turnstile, boom barrier, CCTV and smart lock systems in Coimbatore.";
+const lead = `${site.name} supplies and installs ZKTeco and eSSL security systems in Coimbatore, and has done so since ${site.foundedYear}. One team handles both, across seven ranges: time and attendance, access control, entrance control, video surveillance, smart locks, security inspection and the software that runs them.`;
+
+/** What gets installed in each range, described from the products themselves. */
+const installs: Record<string, string> = {
+  "time-attendance": "Face, fingerprint and palm terminals at the points where staff punch in, connected over the network to the attendance software.",
+  "access-control": "Door controllers and door terminals wired to readers, electric locks, door sensors and exit buttons.",
+  "entrance-control": "Flap barriers and tripod turnstiles for people, and boom barriers with licence plate cameras for vehicles.",
+  "video-surveillance": "IP dome cameras indoors and bullet cameras outdoors.",
+  "smart-locks": "Fingerprint, card and smartphone locks for house, office and hotel room doors.",
+  "security-inspection": "Walk-through and hand-held metal detectors, and an X-ray baggage scanner.",
+  software: "eTimeTrackLite for eSSL terminals, and ZKBio Time Cloud and ZKBio CVSecurity for ZKTeco devices.",
+};
+
 const faqs = [
-  { q: "Do you maintain systems installed by someone else?", a: "Yes. We take over existing ZKTeco and eSSL installations, including ones we did not install. Send a photo of the device and we will tell you what we can do." },
-  { q: "What does annual maintenance cover?", a: "Annual maintenance covers scheduled visits, priority call-outs and firmware updates for the devices and software we look after." },
-  { q: "Do you train our staff?", a: "Yes. We train your HR and security staff on enrolment, reports and what to do when a device goes offline." },
-  areasFaq,
+  installFaq,
+  { q: `Which brands does ${site.name} install?`, a: `ZKTeco and eSSL. ${site.name} is an authorised partner for both in Coimbatore, and every product on this site is a current model from one of the two.` },
+  priceFaq,
+  locationFaq,
 ];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services/" },
   title: { absolute: title },
   description,
-  openGraph: { title, description, url: "/services/" },
+  openGraph: { title, description, url: "/services/", images: ogImages },
 };
-
-const services = [
-  {
-    t: "Site survey and design",
-    d: "We count doors, lanes, cameras and people, check power and network, and propose a bill of materials you can read without a glossary.",
-  },
-  {
-    t: "Installation and wiring",
-    d: "Our technicians mount devices, run concealed cabling, fit electromagnetic locks and exit buttons, and label every point for the next person.",
-  },
-  {
-    t: "Software and payroll setup",
-    d: "eTimeTrackLite or ZKBio configured with your shifts, grace periods, holidays and leave rules. Export to Excel, Tally or your HRMS.",
-  },
-  {
-    t: "Integration",
-    d: "Face terminals on turnstiles, number-plate cameras on boom barriers, fire-alarm release on all lanes, visitor QR codes on lobby gates.",
-  },
-  {
-    t: "Annual maintenance",
-    d: "Scheduled visits, priority call-outs, firmware updates and standby units so attendance keeps running while a device is repaired.",
-  },
-  {
-    t: "Training",
-    d: "Half a day with your HR and security staff on enrolment, reports and what to do when a device goes offline.",
-  },
-];
 
 export default function ServicesPage() {
   return (
     <>
       <Section className="pt-28 sm:pt-32">
-        <SectionHeading as="h1" title="Security system installation and maintenance in Coimbatore" lead={lead} />
-        <h2 className="mt-16 text-2xl font-semibold tracking-tight sm:text-3xl">What does an installation include?</h2>
+        <SectionHeading as="h1" title="Security system supply and installation in Coimbatore" lead={lead} />
+        <h2 className="mt-16 text-2xl font-semibold tracking-tight sm:text-3xl">What do we supply and install?</h2>
         <ul className="mt-8 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <li key={s.t} className="border-t-2 border-line-strong pt-5">
-              <h3 className="text-xl font-semibold tracking-tight">{s.t}</h3>
-              <p className="mt-3 leading-relaxed text-mist-2">{s.d}</p>
+          {categories.map((c) => (
+            <li key={c.slug} className="border-t-2 border-line-strong pt-5">
+              <h3 className="text-xl font-semibold tracking-tight">
+                <Link href={`/products/${c.slug}`} className="underline-offset-4 hover:underline">
+                  {c.name}
+                </Link>
+              </h3>
+              <p className="mt-3 leading-relaxed text-mist-2">{installs[c.slug]}</p>
+              <p className="mt-3 text-sm text-mist-2">
+                {productsIn(c.slug).length} {productsIn(c.slug).length === 1 ? "model" : "models"}
+              </p>
             </li>
           ))}
         </ul>
       </Section>
       <Section className="wash border-t border-line">
         <Answer
-          q="How does an installation run?"
-          a="An installation runs in four steps: a site visit to count doors, lanes and people; a proposal listing models, quantities and installation; mounting, wiring and enrolling the devices, with the software set to your shifts and holidays; then training for your HR and security staff, with support afterwards."
+          q="How do you get a quote?"
+          a={`To get a quote from ${site.name}, choose the products you need, or start from your type of site, and add them to the quote list. Send the list on WhatsApp with the site type and roughly how many people, doors, lanes or cameras it has. We quote for supply and installation together.`}
         />
-        <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {installSteps.map(([t, d], i) => (
+        <ol className="mt-10 grid gap-8 sm:grid-cols-3">
+          {quoteSteps.map(([t, d], i) => (
             <li key={t} className="border-t border-line pt-5">
               <span className="text-sm font-semibold text-beacon">Step {i + 1}</span>
               <h3 className="mt-2 text-lg font-semibold">{t}</h3>
@@ -79,32 +72,27 @@ export default function ServicesPage() {
             </li>
           ))}
         </ol>
-      </Section>
-      <section className="container-x pt-20">
-        <div className="rounded-xl bg-ink-2 p-8 text-white sm:p-12 lg:flex lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <h2 className="display text-3xl font-semibold sm:text-4xl">Already have devices that nobody maintains?</h2>
-            <p className="mt-4 text-mist-2">{takeover}</p>
-          </div>
-          <div className="mt-8 lg:mt-0 lg:shrink-0">
-            <Button href={whatsappLink(`Hello ${site.name}, I have existing attendance or CCTV devices that need maintenance.`)} external>
-              <WhatsAppIcon /> Ask about AMC
-            </Button>
-          </div>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button href={whatsappLink(`Hello ${site.name}, I would like a quote for supply and installation.`)} external>
+            <WhatsAppIcon /> Ask for a quote
+          </Button>
+          <Button href="/solutions" variant="ghost">
+            Start from your site type
+          </Button>
         </div>
-      </section>
+      </Section>
       <Section>
-        <FaqList faqs={faqs} title="Questions about installation and maintenance" />
+        <FaqList faqs={faqs} title="Questions about supply and installation" />
       </Section>
       <JsonLd
         data={pageGraph("WebPage", "/services/", title, description, [
           breadcrumbSchema([["Services", "/services/"]]),
           {
             "@type": "Service",
-            name: "Security system installation and maintenance",
-            serviceType: services.map((s) => s.t),
+            name: "Security system supply and installation",
+            serviceType: categories.map((c) => c.name),
             provider: { "@id": `${site.url}/#business` },
-            areaServed: site.serviceAreas.map((a) => ({ "@type": "City", name: a })),
+            areaServed: { "@type": "City", name: "Coimbatore" },
           },
           faqSchema(faqs),
         ])}

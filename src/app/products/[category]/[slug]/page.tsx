@@ -17,7 +17,7 @@ import {
 import { getMedia, tidySpecs } from "@/data/media";
 import { productAnswers, productFaqs, productMeta } from "@/data/seo";
 import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd } from "@/components/site/Faq";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink, ogImages } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: meta.title },
     description: meta.description,
     alternates: { canonical: path },
-    openGraph: { title: meta.title, description: meta.description, url: path },
+    openGraph: { title: meta.title, description: meta.description, url: path, images: ogImages },
   };
 }
 
@@ -135,7 +135,7 @@ export default async function ProductPage({ params }: Props) {
             <AddToEnquiry slug={p.slug} />
           </div>
           <p className="mt-4 text-sm text-mist-2">
-            Price on request. Includes installation and software setup options.
+            Price on request, for supply and installation.
           </p>
 
           <h2 className="mt-12 text-xl font-semibold">What are the specifications of the {p.name}?</h2>
@@ -162,12 +162,11 @@ export default async function ProductPage({ params }: Props) {
               >
                 product page
               </a>
-              . We confirm the exact variant when quoting.
+              . Ask us to confirm the exact variant when you request a quote.
             </p>
           ) : (
             <p className="mt-3 text-xs text-mist-2">
-              Indicative specification from public manufacturer material. We
-              confirm the exact variant when quoting.
+              Specification from public manufacturer material. Ask us to confirm the exact variant when you request a quote.
             </p>
           )}
 
@@ -218,9 +217,9 @@ export default async function ProductPage({ params }: Props) {
             <Link href={`/products/${c.slug}`} className="font-medium text-beacon underline-offset-4 hover:underline">
               {c.name.toLowerCase()}
             </Link>{" "}
-            models, or read how we handle{" "}
+            models, or read what we{" "}
             <Link href="/services" className="font-medium text-beacon underline-offset-4 hover:underline">
-              installation and maintenance
+              supply and install
             </Link>
             .
           </p>

@@ -68,7 +68,7 @@ export function TerminalSection() {
             Security systems, supplied and installed by one team.
           </h2>
           <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-[#3e5659]">
-            Cameras, biometric access, attendance terminals, fire detection and the monitoring that ties them together, for offices, factories, campuses and apartments across Tamil Nadu.
+            CCTV cameras, biometric attendance, access control, turnstiles, boom barriers and smart locks from ZKTeco and eSSL, for offices, factories, campuses and apartments in Coimbatore.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <button type="button" onClick={showcase} className="th-btn bg-[#0e4f58] text-[#fff] hover:bg-[#0b3f46]">

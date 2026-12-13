@@ -7,7 +7,7 @@
 export const homeMeta = {
   title: "Security Systems in Coimbatore | Elixir Electronics",
   description:
-    "CCTV, biometric attendance and access control in Coimbatore from an authorised ZKTeco and eSSL partner. Installed and supported since 2005. Get a quote.",
+    "CCTV, biometric attendance and access control in Coimbatore from an authorised ZKTeco and eSSL partner. Supplied and installed since 2005. Get a quote.",
 };
 
 /** Section headings phrased as the question a buyer types, each with a stand-alone answer. */
@@ -18,7 +18,7 @@ export const answers = {
   },
   sites: {
     q: "Which security system suits your site?",
-    a: "The right system depends on the site, not the product. Factories usually need turnstiles, fingerprint or face terminals and a boom barrier. Offices need face terminals, flap barriers and door controllers. Apartments need boom barriers, number-plate cameras and smart locks. We size each one on a site visit.",
+    a: "The right system depends on the site, not the product. Factories usually need turnstiles, fingerprint or face terminals and a boom barrier. Offices need face terminals, flap barriers and door controllers. Apartments need boom barriers, number-plate cameras and smart locks. Each site page lists the usual set of devices.",
   },
   models: {
     q: "Which models should you look at first?",
@@ -30,11 +30,11 @@ export const answers = {
   },
   installer: {
     q: "Why buy from an installer?",
-    a: "Buy from an installer because a security system only works when the wiring, the software and the support are right. Elixir Electronics supplies genuine ZKTeco and eSSL devices, installs them with its own technicians and supports them afterwards, and has done so in Coimbatore since 2005.",
+    a: "Buy from an installer because a security system only works when the devices, the wiring and the software are set up together. Elixir Electronics is an authorised ZKTeco and eSSL partner that both supplies and installs every product on this site, as one team, and has done so in Coimbatore since 2005.",
   },
   process: {
-    q: "How does a security system installation work?",
-    a: "Installation takes four steps: a site visit to count doors, lanes and people; a proposal listing models, quantities and installation; mounting, wiring and enrolling the devices, with the software set to your shifts and holidays; then training for your HR and security staff, with support afterwards.",
+    q: "How do you get a quote for a security system?",
+    a: "To get a quote, choose the products you need, or start from your type of site, and add them to the quote list. Send the list on WhatsApp with the site type and roughly how many people, doors, lanes or cameras it has. Elixir Electronics quotes for supply and installation together.",
   },
 } as const;
 
@@ -58,14 +58,14 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Which biometric attendance machine is best for a factory?",
-    a: "For a large workforce, the eSSL iClock 990 stores 40,000 fingerprints and 800,000 attendance records on one terminal. Our factory package pairs it with a ZKTeco TS1000 Plus tripod turnstile at the gate and eTimeTrackLite software for attendance reports.",
+    a: "For a large workforce, the eSSL iClock 990 stores 40,000 fingerprints and 800,000 attendance records on one terminal. A typical factory set pairs it with a ZKTeco TS1000 Plus tripod turnstile at the gate and eTimeTrackLite attendance software.",
   },
   {
-    q: "Which areas does Elixir Electronics cover?",
-    a: "We are based in Coimbatore and install across Tamil Nadu. Our regular service areas are Coimbatore, Tiruppur, Erode, Salem, Pollachi, Ooty, Palakkad and Madurai.",
+    q: "Where is Elixir Electronics?",
+    a: "Elixir Electronics is at No. 89-A, Nava India Road, Avarampalayam, Coimbatore 641006, Tamil Nadu. It has supplied and installed security systems in Coimbatore since 2005.",
   },
   {
-    q: "Do you install and maintain the systems you sell?",
-    a: "Yes. Our technicians survey the site, run the wiring, mount the devices and configure the software, then train your staff. Annual maintenance is available after installation.",
+    q: "Do you install the systems you sell?",
+    a: "Yes. Elixir Electronics supplies and installs every product on this site as one team. It is an authorised partner for ZKTeco and eSSL.",
   },
 ];

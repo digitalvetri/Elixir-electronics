@@ -6,9 +6,9 @@ import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Section } from "@/components/site/Section";
 import { getProduct, getSolution, solutions } from "@/data/catalog";
-import { areasFaq, solutionSeo } from "@/data/seo";
+import { locationFaq, solutionSeo } from "@/data/seo";
 import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/components/site/Faq";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink, ogImages } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: seo.title },
     description: seo.description,
     alternates: { canonical: path },
-    openGraph: { title: seo.title, description: seo.description, url: path },
+    openGraph: { title: seo.title, description: seo.description, url: path, images: ogImages },
   };
 }
 
@@ -35,7 +35,7 @@ export default async function SolutionPage({ params }: Props) {
   const items = s.recommended.map(getProduct).filter((p): p is NonNullable<typeof p> => Boolean(p));
   const seo = solutionSeo[s.slug];
   const path = `/solutions/${s.slug}/`;
-  const faqs = seo ? [...seo.faqs, areasFaq] : [areasFaq];
+  const faqs = seo ? [...seo.faqs, locationFaq] : [locationFaq];
   const jsonLd = pageGraph("WebPage", path, seo?.title ?? s.name, seo?.description ?? s.description, [
     breadcrumbSchema([
       ["Solutions", "/solutions/"],
@@ -66,8 +66,8 @@ export default async function SolutionPage({ params }: Props) {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-mist-2">{s.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={whatsappLink(`Hello ${site.name}, I run a ${s.name.toLowerCase()} site and would like a site visit.`)} external>
-                <WhatsAppIcon /> Book a site visit
+              <Button href={whatsappLink(`Hello ${site.name}, I would like a quote for ${s.name.toLowerCase()}.`)} external>
+                <WhatsAppIcon /> Ask for a quote
               </Button>
               <Button href="/quote" variant="ghost">
                 Build a quote list
@@ -94,7 +94,7 @@ export default async function SolutionPage({ params }: Props) {
       )}
       <Section>
         <h2 className="text-2xl font-semibold tracking-tight">Which products go into the usual set?</h2>
-        <p className="mt-2 text-mist-2">Quantities depend on doors, lanes and headcount. We size it during the site visit.</p>
+        <p className="mt-2 text-mist-2">Quantities depend on the number of doors, lanes and people.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => (
             <li key={p.slug}>
@@ -110,13 +110,13 @@ export default async function SolutionPage({ params }: Props) {
             <Link href="/solutions" className="font-medium text-beacon underline-offset-4 hover:underline">
               solutions by site type
             </Link>
-            , how an{" "}
+            , what we{" "}
             <Link href="/services" className="font-medium text-beacon underline-offset-4 hover:underline">
-              installation
-            </Link>{" "}
-            runs, or{" "}
+              supply and install
+            </Link>
+            , or{" "}
             <Link href="/contact" className="font-medium text-beacon underline-offset-4 hover:underline">
-              book a site visit
+              ask for a quote
             </Link>
             .
           </p>

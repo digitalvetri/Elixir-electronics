@@ -11,7 +11,7 @@ import { hasStage, ProductStage } from "@/components/site/ProductStage";
 import { categories, getCategory, productsIn, type CategorySlug } from "@/data/catalog";
 import { categorySeo, categoryTable } from "@/data/seo";
 import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/components/site/Faq";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink, ogImages } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: seo.title },
     description: seo.description,
     alternates: { canonical: path },
-    openGraph: { title: seo.title, description: seo.description, url: path },
+    openGraph: { title: seo.title, description: seo.description, url: path, images: ogImages },
   };
 }
 
@@ -132,9 +132,9 @@ export default async function CategoryPage({ params }: Props) {
           </table>
         </div>
         <p className="mt-4 text-sm text-mist-2">
-          Figures are the manufacturers&apos; published specifications. A dash means the maker does not list that figure. See how we handle{" "}
+          Figures are the manufacturers&apos; published specifications. A dash means the maker does not list that figure. See what we{" "}
           <Link href="/services" className="font-medium text-beacon underline-offset-4 hover:underline">
-            installation and maintenance
+            supply and install
           </Link>{" "}
           or browse{" "}
           <Link href="/solutions" className="font-medium text-beacon underline-offset-4 hover:underline">

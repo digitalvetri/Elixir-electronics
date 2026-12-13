@@ -81,7 +81,7 @@ export const categories: Category[] = [
     name: "Video surveillance",
     short: "CCTV",
     description:
-      "IP dome and bullet cameras, planned as a complete site package.",
+      "IP dome and bullet cameras from ZKTeco, for indoor ceilings and outdoor walls.",
     model: "dome-camera",
   },
   {
@@ -905,9 +905,9 @@ export const solutions: Solution[] = [
   {
     slug: "factory",
     name: "Factories and warehouses",
-    headline: "Shift attendance that survives 2,000 workers at 6 am",
+    headline: "Shift attendance for a full factory gate",
     description:
-      "Tripod turnstiles with fingerprint or face terminals at the gate, boom barriers for trucks, bullet cameras on the perimeter and eTimeTrackLite to turn it all into payroll.",
+      "Tripod turnstiles with fingerprint or face terminals at the gate, boom barriers for trucks, bullet cameras on the perimeter and eTimeTrackLite for the attendance records.",
     problems: ["Buddy punching", "Gate crowding at shift change", "Overtime disputes", "Vehicle entry logs"],
     recommended: ["zkteco-ts1000-plus", "essl-iclock-990", "zkteco-bg300", "zkteco-bl-52t28l", "essl-etimetracklite"],
     zone: "gate",
@@ -935,7 +935,7 @@ export const solutions: Solution[] = [
   {
     slug: "apartment",
     name: "Apartments and gated communities",
-    headline: "Residents glide in, visitors get logged",
+    headline: "Residents drive in, the gate reads the plate",
     description:
       "Boom barriers with number-plate cameras for residents, smart locks on flat doors, and cameras on every block and lift lobby.",
     problems: ["Gate congestion", "Unknown vehicles", "Delivery and domestic help entry", "Lost keys"],
@@ -945,7 +945,7 @@ export const solutions: Solution[] = [
   {
     slug: "retail",
     name: "Shops and showrooms",
-    headline: "Attendance and cameras in a single afternoon's install",
+    headline: "Staff attendance and cameras for the shop floor",
     description:
       "A compact face or fingerprint terminal for staff, dome cameras over the shop floor, and a smart lock on the stock room.",
     problems: ["Staff timing", "Shrinkage", "Owner away from the shop", "Stock-room access"],

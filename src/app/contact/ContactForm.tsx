@@ -7,16 +7,15 @@ import { site, whatsappLink } from "@/lib/site";
 const siteTypes = ["Factory or warehouse", "Office or IT park", "College or school", "Apartment or gated community", "Shop or showroom", "Hospital or clinic", "Other"];
 
 /**
- * No backend yet: the form composes a WhatsApp message (or an email) with the
- * details filled in. Swap the submit handler for a webhook when the CRM is ready.
+ * No backend yet: the form composes a WhatsApp message with the details
+ * filled in. Swap the submit handler for a webhook when the CRM is ready.
  */
 export function ContactForm() {
   const [form, setForm] = useState({ name: "", phone: "", siteType: siteTypes[0]!, location: "", needs: "" });
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const message = `Hello ${site.name}, I would like a site visit.\nName: ${form.name}\nPhone: ${form.phone}\nSite: ${form.siteType}\nLocation: ${form.location}\nNeeds: ${form.needs}`;
-  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Site visit request")}&body=${encodeURIComponent(message)}`;
+  const message = `Hello ${site.name}, I would like a quote.\nName: ${form.name}\nPhone: ${form.phone}\nSite: ${form.siteType}\nLocation: ${form.location}\nNeeds: ${form.needs}`;
 
   return (
     <form
@@ -53,11 +52,8 @@ export function ContactForm() {
         <button type="submit" className="inline-flex h-11 items-center gap-2 rounded-full bg-beacon px-5 text-sm font-medium text-onbeacon hover:bg-beacon-deep">
           <WhatsAppIcon /> Send on WhatsApp
         </button>
-        <a href={mailto} className="inline-flex h-11 items-center rounded-full border border-line-strong px-5 text-sm font-medium hover:border-white">
-          Send by email instead
-        </a>
       </div>
-      <p className="text-xs text-mist-2">Sending opens WhatsApp or your email app with the message filled in. Nothing is stored on this site.</p>
+      <p className="text-xs text-mist-2">Sending opens WhatsApp with the message filled in. Nothing is stored on this site.</p>
     </form>
   );
 }

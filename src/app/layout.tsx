@@ -8,7 +8,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { BorderLight } from "@/components/motion/BorderLight";
 import { ScrollFx } from "@/components/motion/ScrollFx";
 import { categories } from "@/data/catalog";
-import { site } from "@/lib/site";
+import { site, ogImages } from "@/lib/site";
 import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
+    images: ogImages,
     title: `${site.name}: security systems partner, Coimbatore`,
     description: site.description,
     locale: "en_IN",
@@ -34,23 +35,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // The sales line in site.ts is still a placeholder; keep it out of the structured data until it is real.
-  const phone = site.phone.includes("99999") ? undefined : site.phone;
   const business = {
     "@type": "LocalBusiness",
     "@id": `${site.url}/#business`,
     name: site.name,
     description: site.description,
     url: `${site.url}/`,
-    ...(phone ? { telephone: phone } : {}),
-    email: site.email,
+    logo: `${site.url}/logo.png`,
+    image: `${site.url}/logo.png`,
     foundingDate: String(site.foundedYear),
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "09:30",
-      closes: "19:00",
-    },
     knowsAbout: ["CCTV installation", "Biometric attendance systems", "Access control systems", "Turnstiles and boom barriers", "Smart locks", "Security inspection"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -59,13 +52,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.address.line1,
+      streetAddress: `${site.address.line1}, Avarampalayam`,
       addressLocality: "Coimbatore",
       addressRegion: "Tamil Nadu",
       postalCode: "641006",
       addressCountry: "IN",
     },
-    areaServed: site.serviceAreas.map((a) => ({ "@type": "City", name: a })),
+    areaServed: { "@type": "City", name: "Coimbatore" },
     brand: site.brands.map((b) => ({ "@type": "Brand", name: b })),
   };
   const org = {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { categories } from "@/data/catalog";
 import { site } from "@/lib/site";
-import { Logo } from "./Header";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
@@ -9,25 +9,17 @@ export function Footer() {
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="flex items-center gap-2.5">
-            <Logo className="size-8" />
+            <Logo className="h-9 w-auto text-[#0a3a44]" />
             <span className="display text-lg font-semibold">Elixir Electronics</span>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist-2">
-            Authorised partner for ZKTeco and eSSL. We supply, install and maintain attendance, access control, entrance
-            control and CCTV systems across Tamil Nadu, from Coimbatore, since {site.foundedYear}.
+            Authorised partner for ZKTeco and eSSL. We supply and install attendance, access control, entrance control
+            and CCTV systems in Coimbatore, and have done since {site.foundedYear}.
           </p>
           <address className="mt-6 text-sm not-italic leading-relaxed text-mist-2">
             {site.address.line1}
             <br />
             {site.address.line2}
-            <br />
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-white hover:text-white">
-              {site.phone}
-            </a>
-            <br />
-            <a href={`mailto:${site.email}`} className="text-white hover:text-white">
-              {site.email}
-            </a>
           </address>
         </div>
         <div className="md:col-span-3">
@@ -52,7 +44,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/services" className="hover:text-white">
-                Installation and AMC
+                Supply and installation
               </Link>
             </li>
             <li>
@@ -73,15 +65,15 @@ export function Footer() {
           </ul>
         </div>
         <div className="md:col-span-3">
-          <h2 className="text-sm font-semibold">We install in</h2>
+          <h2 className="text-sm font-semibold">Brands</h2>
           <ul className="mt-4 flex flex-wrap gap-2 text-sm text-mist-2">
-            {site.serviceAreas.map((a) => (
-              <li key={a} className="rounded-full border border-line-strong px-3 py-1">
-                {a}
+            {site.brands.map((b) => (
+              <li key={b} className="rounded-full border border-line-strong px-3 py-1">
+                {b}
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-mist-2">{site.hours}</p>
+          <p className="mt-6 text-sm text-mist-2">Every product on this site is a current model listed by its manufacturer.</p>
         </div>
       </div>
       <div className="border-t border-line">
@@ -89,7 +81,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. ZKTeco and eSSL are trademarks of their respective owners.
           </p>
-          <p>Specifications are indicative. Confirm the current model and features with our team before ordering.</p>
+          <p>Specifications are the manufacturers&apos; published figures. Confirm the exact model with us before ordering.</p>
         </div>
       </div>
     </footer>
