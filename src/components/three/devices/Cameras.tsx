@@ -26,7 +26,7 @@ export function DomeCamera({ scale = 1, animate = true }: { scale?: number; anim
       {/* dome */}
       <mesh position={[0, 0.14, 0]}>
         <sphereGeometry args={[0.42, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshPhysicalMaterial color="#0d1a2c" transparent opacity={0.55} roughness={0.05} clearcoat={1} metalness={0.1} />
+        <meshPhysicalMaterial color="#2e2826" transparent opacity={0.55} roughness={0.05} clearcoat={1} metalness={0.1} />
       </mesh>
       {/* inner lens unit */}
       <group position={[0, 0.2, 0]} rotation-x={0.6}>
@@ -36,11 +36,11 @@ export function DomeCamera({ scale = 1, animate = true }: { scale?: number; anim
         </mesh>
         <mesh position={[0, 0, 0.215]} rotation-x={Math.PI / 2}>
           <cylinderGeometry args={[0.09, 0.1, 0.08, 32]} />
-          <meshStandardMaterial color="#05080f" roughness={0.1} />
+          <meshStandardMaterial color="#1f1a1a" roughness={0.1} />
         </mesh>
         <mesh position={[0, 0, 0.255]}>
           <circleGeometry args={[0.07, 32]} />
-          <meshStandardMaterial color="#09182e" emissive="#3b7bd6" emissiveIntensity={0.5} roughness={0.05} toneMapped={false} />
+          <meshStandardMaterial color="#2a2424" emissive="#c98d82" emissiveIntensity={0.5} roughness={0.05} toneMapped={false} />
         </mesh>
         {/* IR ring */}
         <mesh position={[0, 0, 0.2]}>
@@ -79,11 +79,11 @@ export function BulletCamera({ scale = 1 }: { scale?: number }) {
         {/* front glass */}
         <mesh position={[0, 0.46, 0]}>
           <cylinderGeometry args={[0.185, 0.185, 0.02, 40]} />
-          <meshPhysicalMaterial color="#0d1a2c" roughness={0.05} clearcoat={1} />
+          <meshPhysicalMaterial color="#2e2826" roughness={0.05} clearcoat={1} />
         </mesh>
         <mesh position={[0, 0.47, 0]} rotation-x={-Math.PI / 2}>
           <circleGeometry args={[0.08, 32]} />
-          <meshStandardMaterial color="#09182e" emissive="#3b7bd6" emissiveIntensity={0.6} toneMapped={false} />
+          <meshStandardMaterial color="#2a2424" emissive="#c98d82" emissiveIntensity={0.6} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0.465, 0]} rotation-x={-Math.PI / 2}>
           <ringGeometry args={[0.1, 0.16, 32]} />

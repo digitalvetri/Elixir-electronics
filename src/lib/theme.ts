@@ -5,7 +5,7 @@ import { THEME_KEY } from "./theme-script";
 
 export type Theme = "light" | "dark";
 function read(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return "light";
 }
 
 function subscribe(cb: () => void) {
@@ -15,7 +15,7 @@ function subscribe(cb: () => void) {
 }
 
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, read, () => "dark");
+  return useSyncExternalStore(subscribe, read, () => "light");
 }
 
 export function setTheme(t: Theme) {

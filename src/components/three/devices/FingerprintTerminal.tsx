@@ -35,19 +35,19 @@ export function FingerprintTerminal({ animate = true, scale = 1 }: { animate?: b
       {/* screen */}
       <mesh position={[-0.33, 0.14, 0.097]}>
         <planeGeometry args={[0.6, 0.46]} />
-        <meshStandardMaterial color="#0e2a55" emissive="#1e4fa8" emissiveIntensity={0.7} toneMapped={false} />
+        <meshStandardMaterial color="#3a3230" emissive="#d93a2b" emissiveIntensity={0.7} toneMapped={false} />
       </mesh>
       <mesh position={[-0.33, 0.24, 0.099]}>
         <planeGeometry args={[0.5, 0.05]} />
-        <meshBasicMaterial color="#9fd3ff" />
+        <meshBasicMaterial color="#f3d6cf" />
       </mesh>
       <mesh position={[-0.4, 0.1, 0.099]}>
         <planeGeometry args={[0.36, 0.03]} />
-        <meshBasicMaterial color="#5e8fd6" />
+        <meshBasicMaterial color="#c98d82" />
       </mesh>
       <mesh position={[-0.44, 0.02, 0.099]}>
         <planeGeometry args={[0.28, 0.03]} />
-        <meshBasicMaterial color="#5e8fd6" />
+        <meshBasicMaterial color="#c98d82" />
       </mesh>
       {/* keypad */}
       {keys.map(([c, r]) => (
@@ -57,11 +57,11 @@ export function FingerprintTerminal({ animate = true, scale = 1 }: { animate?: b
       ))}
       {/* fingerprint sensor */}
       <RoundedBox args={[0.36, 0.28, 0.04]} radius={0.04} position={[-0.33, -0.3, 0.1]}>
-        <meshStandardMaterial color="#0c1626" roughness={0.3} />
+        <meshStandardMaterial color="#1b1611" roughness={0.3} />
       </RoundedBox>
       <mesh position={[-0.33, -0.3, 0.122]}>
         <planeGeometry args={[0.26, 0.19]} />
-        <meshStandardMaterial ref={sensor} color="#0f3a66" emissive="#2e9bff" emissiveIntensity={0.9} toneMapped={false} />
+        <meshStandardMaterial ref={sensor} color="#3a3530" emissive="#d93a2b" emissiveIntensity={0.9} toneMapped={false} />
       </mesh>
       {/* LED */}
       <mesh position={[0.6, -0.4, 0.097]}>

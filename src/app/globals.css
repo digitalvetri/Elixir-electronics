@@ -2,35 +2,35 @@
 
 @theme {
   /* Canvas and surfaces */
-  --color-ink: #07090d;
-  --color-ink-2: #0e1218;
-  --color-ink-3: #151a22;
-  --color-ink-4: #1d232d;
+  --color-ink: #faf8f6;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #f4e9e6;
+  --color-ink-4: #ecdcd7;
   /* Text */
-  --color-mist: #eef1f5;
-  --color-mist-2: #9aa5b4;
-  /* Legacy names kept so existing classes resolve to the dark palette */
-  --color-paper: #07090d;
-  --color-paper-2: #0e1218;
-  --color-graphite: #eef1f5;
-  --color-steel: #9aa5b4;
-  --color-line: rgb(255 255 255 / 0.09);
-  --color-line-strong: rgb(255 255 255 / 0.2);
-  --color-line-dark: rgb(255 255 255 / 0.09);
-  --color-navy: #0b1b33;
-  --color-navy-deep: #071226;
-  --color-navy-soft: #122a4d;
+  --color-mist: #2a2424;
+  --color-mist-2: #6f6661;
+  /* Legacy names */
+  --color-paper: #faf8f6;
+  --color-paper-2: #ffffff;
+  --color-graphite: #2a2424;
+  --color-steel: #6f6661;
+  --color-line: rgb(42 36 36 / 0.1);
+  --color-line-strong: rgb(42 36 36 / 0.24);
+  --color-line-dark: rgb(42 36 36 / 0.1);
+  --color-navy: #f4e9e6;
+  --color-navy-deep: #ecdcd7;
+  --color-navy-soft: #f4e9e6;
   /* Photo panel: supplier cutouts come on white */
-  --color-photo: #f4f5f7;
-  /* Accent */
-  --color-beacon: #f5a623;
-  --color-beacon-deep: #ffbf4d;
-  --color-granted: #2ee59d;
-  --color-denied: #ff4d4d;
-  /* Strongest foreground; flips with the theme, so text-white means "max contrast" */
-  --color-white: #ffffff;
-  /* Text that sits on the amber accent in both themes */
-  --color-onbeacon: #07090d;
+  --color-photo: #f6f3f1;
+  /* Accent: signal red, used sparingly */
+  --color-beacon: #d93a2b;
+  --color-beacon-deep: #b82e21;
+  --color-granted: #2f8f5b;
+  --color-denied: #d93a2b;
+  /* Strongest foreground: text-white means "max contrast" */
+  --color-white: #1f1a1a;
+  /* Text that sits on the red accent */
+  --color-onbeacon: #ffffff;
 
   --font-sans: "Sora Variable", "Sora", ui-sans-serif, system-ui, sans-serif;
 
@@ -39,47 +39,22 @@
   --radius-lg: 14px;
   --radius-xl: 22px;
 
-  --shadow-lift: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 24px 60px -28px rgb(42 36 36 / 0.28);
 }
 
 :root {
-  color-scheme: dark;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* Headline gradient: bronze, amber, teal */
-  --g1: #f3d9ac;
-  --g2: #f5a623;
-  --g3: #5fd0c2;
-}
-
-/* Light theme: set on <html data-theme="light"> before first paint (see layout.tsx) */
-:root[data-theme="light"] {
   color-scheme: light;
-  --color-ink: #f4f6f8;
-  --color-ink-2: #ffffff;
-  --color-ink-3: #eaeef2;
-  --color-ink-4: #dfe4ea;
-  --color-mist: #10141a;
-  --color-mist-2: #586272;
-  --color-paper: #f4f6f8;
-  --color-paper-2: #ffffff;
-  --color-graphite: #10141a;
-  --color-steel: #586272;
-  --color-line: rgb(16 20 26 / 0.1);
-  --color-line-strong: rgb(16 20 26 / 0.24);
-  --color-line-dark: rgb(16 20 26 / 0.1);
-  --color-white: #0a0d12;
-  --color-beacon: #f2a01e;
-  --color-beacon-deep: #e08e05;
-  --shadow-lift: 0 24px 60px -28px rgb(16 20 26 / 0.28);
-  --g1: #8a5a2b;
-  --g2: #b86d12;
-  --g3: #13827a;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Headline gradient: warm charcoal into a hint of red */
+  --g1: #2a2424;
+  --g2: #4a3532;
+  --g3: #a3362a;
 }
-/* Amber text needs a deeper tone to stay readable on white */
-:root[data-theme="light"] .text-beacon {
-  color: #9a5a06;
+/* Red text is a touch deeper so it stays readable on porcelain */
+.text-beacon {
+  color: #c0321f;
 }
-:root[data-theme="light"] .stage-floor {
+.stage-floor {
   opacity: 0.3;
 }
 
@@ -94,7 +69,7 @@ body {
 }
 
 ::selection {
-  background: rgb(245 166 35 / 0.35);
+  background: rgb(217 58 43 / 0.2);
 }
 
 /* Display type: Sora at semibold, tight tracking, tight leading */
@@ -190,14 +165,14 @@ body {
 /* Light beam behind the hero, the one decorative element */
 .beam {
   background:
-    radial-gradient(60% 55% at 72% 38%, rgb(255 255 255 / 0.1), transparent 70%),
-    conic-gradient(from 200deg at 78% 20%, transparent 0deg, rgb(245 166 35 / 0.08) 18deg, transparent 46deg);
+    radial-gradient(42% 55% at 80% 38%, rgb(217 58 43 / 0.1), transparent 70%),
+    radial-gradient(38% 50% at 6% 96%, rgb(168 159 152 / 0.18), transparent 72%);
 }
 
 /* LED pulse used by status dots */
 @keyframes led {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(46 229 157 / 0.55); }
-  60% { box-shadow: 0 0 0 7px rgb(46 229 157 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(47 143 91 / 0.45); }
+  60% { box-shadow: 0 0 0 7px rgb(47 143 91 / 0); }
 }
 .led {
   animation: led 2.2s ease-out infinite;
@@ -292,11 +267,11 @@ body {
 /* Product stage: official cut-out on a lit floor */
 .stage-light {
   background:
-    radial-gradient(40% 44% at 50% 42%, rgb(255 255 255 / 0.085), transparent 70%),
-    radial-gradient(34% 14% at 50% 76%, rgb(245 166 35 / 0.07), transparent 70%);
+    radial-gradient(40% 44% at 50% 42%, rgb(255 255 255 / 0.7), transparent 70%),
+    radial-gradient(34% 14% at 50% 76%, rgb(217 58 43 / 0.05), transparent 70%);
 }
 .stage-floor {
-  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.8), transparent 72%);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(42 36 36 / 0.5), transparent 72%);
   filter: blur(8px);
 }
 .stage-reflection {
@@ -426,10 +401,7 @@ body {
 /* ---------- Depth for both themes; mostly matters in light ---------- */
 
 :root {
-  --grid: rgb(255 255 255 / 0.045);
-}
-:root[data-theme="light"] {
-  --grid: rgb(16 20 26 / 0.065);
+  --grid: rgb(42 36 36 / 0.06);
 }
 
 /* Faint architectural grid, faded out towards the edges */
@@ -443,82 +415,59 @@ body {
   mask-image: radial-gradient(70% 65% at 60% 40%, #000 20%, transparent 78%);
 }
 
-/* A block that stays dark in either theme: gives the light page contrast and rhythm */
+/* Blush panel: gives the page rhythm without going dark */
 .dark-island {
-  color-scheme: dark;
-  --color-ink: #07090d;
-  --color-ink-2: #0c1118;
-  --color-ink-3: #151a22;
-  --color-ink-4: #1d232d;
-  --color-mist: #eef1f5;
-  --color-mist-2: #9aa5b4;
-  --color-line: rgb(255 255 255 / 0.09);
-  --color-line-strong: rgb(255 255 255 / 0.2);
-  --color-white: #ffffff;
-  --color-beacon: #f5a623;
-  --color-beacon-deep: #ffbf4d;
-  --g1: #f3d9ac;
-  --g2: #f5a623;
-  --g3: #5fd0c2;
-  --grid: rgb(255 255 255 / 0.05);
+  --color-ink: #f4e9e6;
+  --color-ink-2: #f4e9e6;
+  --color-ink-3: #ecdcd7;
+  --color-ink-4: #e3cfc9;
+  --color-line: rgb(42 36 36 / 0.12);
+  --color-line-strong: rgb(42 36 36 / 0.26);
   color: var(--color-mist);
 }
-:root[data-theme="light"] .dark-island .text-beacon {
-  color: var(--color-beacon);
-}
-:root[data-theme="light"] .dark-island {
-  background-image:
-    radial-gradient(50% 70% at 0% 0%, rgb(245 166 35 / 0.12), transparent 70%),
-    radial-gradient(45% 60% at 100% 100%, rgb(95 208 194 / 0.1), transparent 70%);
-}
-
-/* Light theme: coloured daylight instead of the white glow used on dark */
-:root[data-theme="light"] .beam {
-  background:
-    radial-gradient(42% 55% at 80% 38%, rgb(242 160 30 / 0.26), transparent 70%),
-    radial-gradient(38% 50% at 6% 96%, rgb(19 130 122 / 0.16), transparent 72%),
-    radial-gradient(30% 38% at 42% 4%, rgb(138 90 43 / 0.1), transparent 70%);
+.dark-island .card {
+  background-color: #ffffff;
 }
 
 /* Soft colour wash behind a section */
-:root[data-theme="light"] .wash {
+.wash {
   background:
-    radial-gradient(48% 60% at 100% 0%, rgb(19 130 122 / 0.08), transparent 70%),
-    radial-gradient(44% 56% at 0% 100%, rgb(242 160 30 / 0.1), transparent 70%);
+    radial-gradient(48% 60% at 100% 0%, rgb(217 58 43 / 0.05), transparent 70%),
+    radial-gradient(44% 56% at 0% 100%, rgb(168 159 152 / 0.14), transparent 70%);
 }
 /* White band, so cards on it lift with their shadow */
-:root[data-theme="light"] .band {
+.band {
   background: #ffffff;
 }
 
-:root[data-theme="light"] .card {
-  border-color: rgb(16 20 26 / 0.07);
+.card {
+  border-color: rgb(42 36 36 / 0.08);
   box-shadow:
-    0 1px 2px rgb(16 20 26 / 0.05),
-    0 14px 34px -20px rgb(16 20 26 / 0.22);
+    0 1px 2px rgb(42 36 36 / 0.05),
+    0 14px 34px -20px rgb(42 36 36 / 0.2);
   transition:
     border-color 0.4s var(--ease-out),
     transform 0.6s var(--ease-out),
     box-shadow 0.6s var(--ease-out),
     background-color 0.4s var(--ease-out);
 }
-:root[data-theme="light"] .card:hover {
+.card:hover {
   background-color: #ffffff;
-  border-color: rgb(184 109 18 / 0.25);
+  border-color: rgb(217 58 43 / 0.22);
   box-shadow:
-    0 2px 4px rgb(16 20 26 / 0.05),
-    0 26px 50px -22px rgb(184 109 18 / 0.4);
+    0 2px 4px rgb(42 36 36 / 0.05),
+    0 26px 50px -22px rgb(42 36 36 / 0.3);
 }
 
 /* Category tiles */
-:root[data-theme="light"] .tiles {
-  box-shadow: 0 18px 50px -30px rgb(16 20 26 / 0.25);
+.tiles {
+  box-shadow: 0 18px 50px -30px rgb(42 36 36 / 0.22);
 }
-:root[data-theme="light"] .tiles > li {
+.tiles > li {
   background: var(--color-ink-2);
 }
-:root[data-theme="light"] .tiles a:hover {
-  background-image: linear-gradient(155deg, rgb(242 160 30 / 0.1), rgb(19 130 122 / 0.07));
+.tiles a:hover {
+  background-image: linear-gradient(155deg, rgb(217 58 43 / 0.06), rgb(168 159 152 / 0.1));
 }
 .chip {
   display: grid;
@@ -535,8 +484,8 @@ body {
   transform: translateY(-2px) rotate(-3deg);
 }
 
-:root[data-theme="light"] .lift-shadow {
-  box-shadow: 0 30px 70px -34px rgb(16 20 26 / 0.45);
+.lift-shadow {
+  box-shadow: 0 30px 70px -34px rgb(42 36 36 / 0.4);
 }
 
 /* home film: the dome camera, played by scrolling */
@@ -588,7 +537,7 @@ body {
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(245 166 35 / 0.6), rgb(245 166 35 / 0.1) 45%, transparent 70%);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(217 58 43 / 0.55), rgb(217 58 43 / 0.08) 45%, transparent 70%);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);

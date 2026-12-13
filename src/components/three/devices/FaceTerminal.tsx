@@ -42,7 +42,7 @@ export function FaceTerminal({ animate = true, scale = 1 }: { animate?: boolean;
       screenMat.current.needsUpdate = true;
     }
     if (ledMat.current) {
-      const target = state === "granted" ? P.granted : state === "scanning" ? P.glow : "#3b4a66";
+      const target = state === "granted" ? P.granted : state === "scanning" ? P.glow : "#4f4a45";
       ledColor.set(target);
       ledMat.current.emissive.lerp(ledColor, 0.12);
       ledMat.current.emissiveIntensity = state === "idle" ? 0.6 : 1.8 + Math.sin(t * 6) * 0.2;
@@ -95,20 +95,20 @@ export function FaceTerminal({ animate = true, scale = 1 }: { animate?: boolean;
       <group position={[0, 0.74, 0.08]}>
         <mesh position={[-0.16, 0, 0]} rotation-x={Math.PI / 2}>
           <cylinderGeometry args={[0.05, 0.05, 0.02, 32]} />
-          <meshStandardMaterial color="#05080f" roughness={0.1} metalness={0.6} />
+          <meshStandardMaterial color="#1f1a1a" roughness={0.1} metalness={0.6} />
         </mesh>
         <mesh position={[0.16, 0, 0]} rotation-x={Math.PI / 2}>
           <cylinderGeometry args={[0.05, 0.05, 0.02, 32]} />
-          <meshStandardMaterial color="#05080f" roughness={0.1} metalness={0.6} />
+          <meshStandardMaterial color="#1f1a1a" roughness={0.1} metalness={0.6} />
         </mesh>
         {/* lens glints */}
         <mesh position={[-0.145, 0.015, 0.012]}>
           <sphereGeometry args={[0.012, 12, 12]} />
-          <meshBasicMaterial color="#9fd3ff" />
+          <meshBasicMaterial color="#f3d6cf" />
         </mesh>
         <mesh position={[0.175, 0.015, 0.012]}>
           <sphereGeometry args={[0.012, 12, 12]} />
-          <meshBasicMaterial color="#9fd3ff" />
+          <meshBasicMaterial color="#f3d6cf" />
         </mesh>
         {/* IR array */}
         {[-0.05, -0.017, 0.017, 0.05].map((x) => (
@@ -121,20 +121,20 @@ export function FaceTerminal({ animate = true, scale = 1 }: { animate?: boolean;
       {/* status LED ring */}
       <mesh position={[0, 0.74, 0.082]}>
         <ringGeometry args={[0.3, 0.315, 64]} />
-        <meshStandardMaterial ref={ledMat} color="#0a1526" emissive={P.granted} emissiveIntensity={1.5} toneMapped={false} />
+        <meshStandardMaterial ref={ledMat} color="#2a2424" emissive={P.granted} emissiveIntensity={1.5} toneMapped={false} />
       </mesh>
       {/* fingerprint sensor */}
       <RoundedBox args={[0.3, 0.2, 0.02]} radius={0.03} position={[0, -0.78, 0.075]}>
-        <meshStandardMaterial color="#0f1a2c" roughness={0.3} />
+        <meshStandardMaterial color="#1f1a15" roughness={0.3} />
       </RoundedBox>
       <mesh position={[0, -0.78, 0.087]}>
         <planeGeometry args={[0.22, 0.13]} />
-        <meshStandardMaterial color="#0f3a66" emissive="#1d6fd1" emissiveIntensity={0.5} toneMapped={false} />
+        <meshStandardMaterial color="#3a3530" emissive="#d93a2b" emissiveIntensity={0.5} toneMapped={false} />
       </mesh>
       {/* card reader mark */}
       <mesh position={[0, -0.6, 0.082]}>
         <ringGeometry args={[0.05, 0.058, 32]} />
-        <meshBasicMaterial color="#5b6b85" />
+        <meshBasicMaterial color="#6f6a65" />
       </mesh>
     </group>
   );

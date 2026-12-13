@@ -108,7 +108,7 @@ export function BoomBarrier({ animate = true, scale = 1, armLength = 3 }: { anim
         [-0.23, 0.23].map((z) => (
           <mesh key={`${x}${z}`} position={[x, 0.02, z]}>
             <cylinderGeometry args={[0.02, 0.02, 0.03, 12]} />
-            <meshStandardMaterial color="#6b7380" metalness={0.9} roughness={0.35} />
+            <meshStandardMaterial color="#78736e" metalness={0.9} roughness={0.35} />
           </mesh>
         )),
       )}

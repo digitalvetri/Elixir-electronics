@@ -14,8 +14,8 @@ export function makeTerminalScreen(state: ScreenState, w = 512, h = 704): THREE.
 
   // background
   const bg = g.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, "#0d2142");
-  bg.addColorStop(1, "#071226");
+  bg.addColorStop(0, "#3a3230");
+  bg.addColorStop(1, "#2a2424");
   g.fillStyle = bg;
   g.fillRect(0, 0, w, h);
 
@@ -32,7 +32,7 @@ export function makeTerminalScreen(state: ScreenState, w = 512, h = 704): THREE.
   const cx = w / 2;
   const cy = h * 0.42;
   const r = w * 0.27;
-  const accent = state === "granted" ? "#2ee59d" : state === "scanning" ? "#7cc4ff" : "rgba(255,255,255,0.35)";
+  const accent = state === "granted" ? "#2f8f5b" : state === "scanning" ? "#f3d6cf" : "rgba(255,255,255,0.35)";
   g.strokeStyle = accent;
   g.lineWidth = 6;
   const L = 44;
@@ -63,7 +63,7 @@ export function makeTerminalScreen(state: ScreenState, w = 512, h = 704): THREE.
 
   if (state === "scanning") {
     // mesh dots
-    g.fillStyle = "rgba(124,196,255,0.9)";
+    g.fillStyle = "rgba(243,214,207,0.9)";
     for (let i = 0; i < 60; i++) {
       const a = (i / 60) * Math.PI * 2;
       const rr = r * (0.3 + 0.28 * Math.sin(i * 1.7));
@@ -75,11 +75,11 @@ export function makeTerminalScreen(state: ScreenState, w = 512, h = 704): THREE.
 
   if (state === "granted") {
     // tick badge
-    g.fillStyle = "#2ee59d";
+    g.fillStyle = "#2f8f5b";
     g.beginPath();
     g.arc(cx + r * 0.78, cy + r * 0.82, 40, 0, Math.PI * 2);
     g.fill();
-    g.strokeStyle = "#071226";
+    g.strokeStyle = "#2a2424";
     g.lineWidth = 9;
     g.lineCap = "round";
     g.beginPath();
@@ -101,7 +101,7 @@ export function makeTerminalScreen(state: ScreenState, w = 512, h = 704): THREE.
   g.fillText(sub, cx, h * 0.76 + 56);
 
   // bottom pill
-  g.fillStyle = state === "granted" ? "rgba(46,229,157,0.18)" : "rgba(255,255,255,0.08)";
+  g.fillStyle = state === "granted" ? "rgba(47,143,91,0.18)" : "rgba(255,255,255,0.08)";
   roundRect(g, w * 0.2, h * 0.9, w * 0.6, 40, 20);
   g.fill();
 
@@ -116,25 +116,25 @@ export function makeDashboardScreen(w = 1024, h = 640): THREE.CanvasTexture {
   c.width = w;
   c.height = h;
   const g = c.getContext("2d")!;
-  g.fillStyle = "#f3f5f8";
+  g.fillStyle = "#f6f3f1";
   g.fillRect(0, 0, w, h);
   // sidebar
-  g.fillStyle = "#0b1b33";
+  g.fillStyle = "#3a3230";
   g.fillRect(0, 0, 180, h);
   g.fillStyle = "rgba(255,255,255,0.18)";
   for (let i = 0; i < 7; i++) {
     roundRect(g, 24, 70 + i * 54, 132, 22, 6);
     g.fill();
   }
-  g.fillStyle = "#f5a623";
+  g.fillStyle = "#d93a2b";
   roundRect(g, 24, 70, 132, 22, 6);
   g.fill();
   // title
-  g.fillStyle = "#141a26";
+  g.fillStyle = "#2e2826";
   g.font = "600 30px system-ui, sans-serif";
   g.textBaseline = "top";
   g.fillText("Attendance today", 220, 36);
-  g.fillStyle = "#6b7688";
+  g.fillStyle = "#8c837e";
   g.font = "400 20px system-ui, sans-serif";
   g.fillText("Unit 2, morning shift", 220, 78);
   // KPI tiles
@@ -149,10 +149,10 @@ export function makeDashboardScreen(w = 1024, h = 640): THREE.CanvasTexture {
     g.fillStyle = "#ffffff";
     roundRect(g, x, 130, 176, 96, 10);
     g.fill();
-    g.fillStyle = i === 3 ? "#1e8e5a" : "#141a26";
+    g.fillStyle = i === 3 ? "#1e8e5a" : "#2e2826";
     g.font = "600 36px system-ui, sans-serif";
     g.fillText(v, x + 18, 146);
-    g.fillStyle = "#6b7688";
+    g.fillStyle = "#8c837e";
     g.font = "400 18px system-ui, sans-serif";
     g.fillText(l, x + 18, 192);
   });
@@ -164,11 +164,11 @@ export function makeDashboardScreen(w = 1024, h = 640): THREE.CanvasTexture {
   bars.forEach((b, i) => {
     const x = 256 + i * 60;
     const hh = b * 2.6;
-    g.fillStyle = i === bars.length - 1 ? "#f5a623" : "#0b1b33";
+    g.fillStyle = i === bars.length - 1 ? "#d93a2b" : "#3a3230";
     roundRect(g, x, 560 - hh, 34, hh, 5);
     g.fill();
   });
-  g.fillStyle = "#d9dee6";
+  g.fillStyle = "#e4dcd8";
   g.fillRect(256, 562, 700, 2);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;

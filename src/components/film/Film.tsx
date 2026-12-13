@@ -201,7 +201,7 @@ export function Film() {
             <li>PoE or 12 V DC</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Link href="/quote" className="inline-flex h-11 items-center rounded-full bg-[#1d1b18] px-5 text-[14px] font-semibold text-[#f4f1ea] transition-colors hover:bg-black">
+            <Link href="/quote" className="inline-flex h-11 items-center rounded-full bg-[#d93a2b] px-5 text-[14px] font-semibold text-[#ffffff] transition-colors hover:bg-[#b82e21]">
               Get a quote
             </Link>
             <Link href="/products/video-surveillance/zkteco-dome-4mp" className="inline-flex h-11 items-center rounded-full border border-[#1d1b18]/25 px-5 text-[14px] font-semibold transition-colors hover:border-[#1d1b18]">

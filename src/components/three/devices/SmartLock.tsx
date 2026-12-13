@@ -19,7 +19,7 @@ export function SmartLock({ animate = true, scale = 1, withDoor = true }: { anim
     if (handle.current) handle.current.rotation.z = -press * 0.5;
     if (pad.current) {
       const scanning = cycle > 0.4 && cycle < 1.2;
-      pad.current.emissive.set(scanning ? P.glow : press > 0.1 ? P.granted : "#1f3a63");
+      pad.current.emissive.set(scanning ? P.glow : press > 0.1 ? P.granted : "#4a3f3c");
       pad.current.emissiveIntensity = scanning || press > 0.1 ? 1.6 : 0.6;
     }
   });
@@ -47,12 +47,12 @@ export function SmartLock({ animate = true, scale = 1, withDoor = true }: { anim
       {Array.from({ length: 12 }, (_, i) => (
         <mesh key={i} position={[-0.16 + (i % 3) * 0.06, 0.62 - Math.floor(i / 3) * 0.08, 0.087]}>
           <circleGeometry args={[0.012, 12]} />
-          <meshStandardMaterial color="#9bb6e8" emissive="#9bb6e8" emissiveIntensity={0.7} toneMapped={false} />
+          <meshStandardMaterial color="#e8d2cc" emissive="#e8d2cc" emissiveIntensity={0.7} toneMapped={false} />
         </mesh>
       ))}
       {/* fingerprint pad */}
       <RoundedBox args={[0.16, 0.2, 0.02]} radius={0.03} position={[-0.1, -0.15, 0.085]}>
-        <meshStandardMaterial ref={pad} color="#0c1626" emissive="#1f3a63" emissiveIntensity={0.6} toneMapped={false} />
+        <meshStandardMaterial ref={pad} color="#1b1611" emissive="#4a3f3c" emissiveIntensity={0.6} toneMapped={false} />
       </RoundedBox>
       {/* handle */}
       <group ref={handle} position={[-0.1, -0.45, 0.08]}>

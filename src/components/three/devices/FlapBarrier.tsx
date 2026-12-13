@@ -53,7 +53,7 @@ export function FlapBarrier({
 
 const steelMat = new THREE.MeshPhysicalMaterial({ color: P.steel, metalness: 0.92, roughness: 0.3, clearcoat: 0.2 });
 const wingMat = new THREE.MeshPhysicalMaterial({
-  color: "#dbeeff",
+  color: "#f1ece7",
   transparent: true,
   opacity: 0.6,
   roughness: 0.04,
@@ -114,7 +114,7 @@ function Cabinet({
       {/* direction indicator */}
       <mesh position={[0.171, 0.8, 0.45]} rotation-y={Math.PI / 2}>
         <circleGeometry args={[0.05, 24]} />
-        <meshStandardMaterial color="#0a1526" emissive={P.granted} emissiveIntensity={1.2} toneMapped={false} />
+        <meshStandardMaterial color="#2a2424" emissive={P.granted} emissiveIntensity={1.2} toneMapped={false} />
       </mesh>
       {/* wings */}
       {left && (
@@ -153,8 +153,8 @@ function LaneLight({ x, phase, animate }: { x: number; phase: number; animate: b
 }
 
 const skin = new THREE.MeshStandardMaterial({ color: "#8d6748", roughness: 0.8 });
-const shirt = new THREE.MeshStandardMaterial({ color: "#2d3a52", roughness: 0.9 });
-const trousers = new THREE.MeshStandardMaterial({ color: "#1c2130", roughness: 0.9 });
+const shirt = new THREE.MeshStandardMaterial({ color: "#3f3a35", roughness: 0.9 });
+const trousers = new THREE.MeshStandardMaterial({ color: "#27221d", roughness: 0.9 });
 const hair = new THREE.MeshStandardMaterial({ color: "#1a1410", roughness: 0.9 });
 
 /**

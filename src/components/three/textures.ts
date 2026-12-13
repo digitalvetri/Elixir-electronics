@@ -69,4 +69,4 @@ export const concreteTexture = () =>
 export const pavingTexture = () =>
   makeGrainTexture({ key: "paving", base: "#9a9ea6", speckle: ["rgba(0,0,0,0.18)", "rgba(255,255,255,0.2)"], density: 0.4, repeat: [8, 6] });
 export const brushedSteelTexture = () =>
-  makeGrainTexture({ key: "steel", base: "#b9c2ce", speckle: ["rgba(0,0,0,0.05)", "rgba(255,255,255,0.08)"], density: 0.05, streaks: 400, repeat: [1, 1] });
+  makeGrainTexture({ key: "steel", base: "#c4bdb8", speckle: ["rgba(0,0,0,0.05)", "rgba(255,255,255,0.08)"], density: 0.05, streaks: 400, repeat: [1, 1] });

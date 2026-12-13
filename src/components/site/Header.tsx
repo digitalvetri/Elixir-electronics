@@ -7,7 +7,6 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type Fo
 import { categories, productsIn, solutions } from "@/data/catalog";
 import { useEnquiry } from "./enquiry";
 import { WhatsAppIcon } from "./Buttons";
-import { ThemeToggle } from "./ThemeToggle";
 
 type Menu = "products" | "solutions";
 const nav: { href: string; label: string; menu?: Menu }[] = [
@@ -77,7 +76,7 @@ export function Header() {
           onMouseLeave={() => restBar()}
           onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && restBar()}
         >
-          <span ref={bar} className="pointer-events-none absolute bottom-[15px] left-0 h-px w-[100px] origin-left bg-white opacity-0" aria-hidden />
+          <span ref={bar} className="pointer-events-none absolute bottom-[15px] left-0 h-px w-[100px] origin-left bg-beacon opacity-0" aria-hidden />
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
             const link = (
@@ -109,7 +108,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 justify-self-end">
-          <ThemeToggle />
           <Link
             href="/quote"
             className="hidden h-9 items-center gap-2 rounded-full px-3 text-[14px] font-medium text-mist-2 transition-colors hover:text-white md:inline-flex"
@@ -126,7 +124,7 @@ export function Header() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-medium text-ink transition-colors hover:bg-mist md:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-full bg-beacon px-4 text-[14px] font-medium text-onbeacon transition-colors hover:bg-beacon-deep md:inline-flex"
           >
             <WhatsAppIcon className="size-4" />
             Get a quote
@@ -196,7 +194,7 @@ export function Header() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white text-[15px] font-medium text-ink"
+            className="mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-beacon text-[15px] font-medium text-onbeacon"
           >
             <WhatsAppIcon className="size-4" />
             Get a quote on WhatsApp
@@ -286,8 +284,8 @@ export function Logo({ className = "size-8" }: { className?: string }) {
   // Shield with an open lock: the "E" is implied by the three bars.
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden fill="none">
-      <path d="M16 2 4 6.5v9C4 23.5 9.5 28.6 16 30c6.5-1.4 12-6.5 12-14.5v-9L16 2Z" style={{ fill: "var(--color-mist)" }} />
-      <path d="M10 11h12M10 16h9M10 21h12" stroke="#f5a623" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M16 2 4 6.5v9C4 23.5 9.5 28.6 16 30c6.5-1.4 12-6.5 12-14.5v-9L16 2Z" style={{ fill: "var(--color-beacon)" }} />
+      <path d="M10 11h12M10 16h9M10 21h12" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }

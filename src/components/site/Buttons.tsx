@@ -5,7 +5,7 @@ const base =
   "group/btn relative inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-5 text-sm font-medium transition-[color,background-color,border-color,transform] duration-300";
 const styles = {
   beacon: "bg-beacon text-onbeacon hover:bg-beacon-deep active:scale-[0.98]",
-  navy: "bg-mist text-ink hover:bg-white active:scale-[0.98]",
+  navy: "border border-line-strong bg-ink-2 text-mist hover:border-mist active:scale-[0.98]",
   ghost: "border border-line-strong text-mist hover:border-white hover:bg-white/5",
   ghostDark: "border border-line-strong text-mist hover:border-white hover:bg-white/5",
   link: "h-auto rounded-none px-0 text-mist underline-offset-4 hover:underline",

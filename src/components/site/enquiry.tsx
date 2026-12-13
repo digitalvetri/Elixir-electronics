@@ -99,7 +99,7 @@ export function AddToEnquiry({ slug, className = "" }: { slug: string; className
       onClick={() => (inList ? remove(slug) : add(slug))}
       aria-pressed={inList}
       className={`inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
-        inList ? "border-mist bg-mist text-ink hover:bg-white" : "border-line-strong text-mist hover:border-white hover:bg-white/5"
+        inList ? "border-beacon bg-beacon text-onbeacon hover:bg-beacon-deep" : "border-line-strong text-mist hover:border-white hover:bg-white/5"
       } ${className}`}
     >
       {inList ? (

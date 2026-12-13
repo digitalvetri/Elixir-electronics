@@ -37,14 +37,14 @@ export function MetalDetector({ animate = true, scale = 1 }: { animate?: boolean
       </RoundedBox>
       <mesh position={[0, 2.31, 0.305]}>
         <planeGeometry args={[0.9, 0.12]} />
-        <meshStandardMaterial color="#0e2a55" emissive="#1e4fa8" emissiveIntensity={0.8} toneMapped={false} />
+        <meshStandardMaterial color="#3a3230" emissive="#d93a2b" emissiveIntensity={0.8} toneMapped={false} />
       </mesh>
       {/* zone LEDs on left pillar front */}
       <group ref={zones}>
         {Array.from({ length: 9 }, (_, i) => (
           <mesh key={i} position={[-0.55, 0.25 + i * 0.22, 0.305]}>
             <boxGeometry args={[0.1, 0.12, 0.01]} />
-            <meshStandardMaterial color="#0a1526" emissive={P.granted} emissiveIntensity={0.5} toneMapped={false} />
+            <meshStandardMaterial color="#2a2424" emissive={P.granted} emissiveIntensity={0.5} toneMapped={false} />
           </mesh>
         ))}
       </group>
@@ -80,7 +80,7 @@ export function XrayScanner({ animate = true, scale = 1 }: { animate?: boolean; 
       {[-0.28, -0.14, 0, 0.14, 0.28].map((x) => (
         <mesh key={x} position={[x, 1.0, 0.46]}>
           <boxGeometry args={[0.12, 0.42, 0.01]} />
-          <meshStandardMaterial color="#2c3342" roughness={0.9} />
+          <meshStandardMaterial color="#39342f" roughness={0.9} />
         </mesh>
       ))}
       {/* legs + conveyor */}
@@ -107,7 +107,7 @@ export function XrayScanner({ animate = true, scale = 1 }: { animate?: boolean; 
         </RoundedBox>
         <mesh position={[0, 0, 0.03]}>
           <planeGeometry args={[0.82, 0.48]} />
-          <meshStandardMaterial color="#0e2a55" emissive="#2d6ad6" emissiveIntensity={0.6} toneMapped={false} />
+          <meshStandardMaterial color="#3a3230" emissive="#d93a2b" emissiveIntensity={0.6} toneMapped={false} />
         </mesh>
         <mesh position={[-0.1, 0, 0.035]}>
           <planeGeometry args={[0.3, 0.2]} />
