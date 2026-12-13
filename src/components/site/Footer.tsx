@@ -82,6 +82,7 @@ export function Footer() {
             © {new Date().getFullYear()} {site.name}. ZKTeco and eSSL are trademarks of their respective owners.
           </p>
           <p>Specifications are the manufacturers&apos; published figures. Confirm the exact model with us before ordering.</p>
+          <p className="shrink-0 font-medium text-mist-2">Made by DigitalVetri</p>
         </div>
       </div>
     </footer>

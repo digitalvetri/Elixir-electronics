@@ -229,13 +229,8 @@ export function CameraHero() {
 
       <div className="container-x relative flex flex-col justify-end pb-14 pt-[calc(60px+34svh)] sm:pb-20 landscape:justify-center landscape:pt-[60px]">
         <div className="hero-copy max-w-xl">
-          <h1>
-            <span className="hero-in block text-sm font-medium text-mist-2" style={{ ["--i" as string]: 0 }}>
-              Security systems in Coimbatore from an authorised ZKTeco and eSSL partner, since {site.foundedYear}
-            </span>{" "}
-            <span className="hero-in hero-headline display grad-text h-hero mt-4 block font-semibold" style={{ ["--i" as string]: 1 }}>
-              Every corner, covered.
-            </span>
+          <h1 className="hero-in hero-headline display h-hero font-semibold" style={{ ["--i" as string]: 1 }}>
+            Every corner, covered.
           </h1>
           <p className="hero-in hero-lead mt-6 max-w-md text-base leading-relaxed text-mist-2 sm:text-lg" style={{ ["--i" as string]: 2 }}>
             CCTV, biometric access and attendance systems from ZKTeco and eSSL, supplied and installed by one team in Coimbatore.

@@ -9,7 +9,7 @@ export function ProductCard({ p }: { p: Product }) {
   return (
     <Link
       href={`/products/${p.category}/${p.slug}`}
-      className="card group flex flex-col overflow-hidden"
+      className="card group flex h-full flex-col overflow-hidden"
     >
       {media ? (
         <ProductPhoto
@@ -24,21 +24,11 @@ export function ProductCard({ p }: { p: Product }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-4">
-          <span className="text-xs text-mist-2">
-            {media?.substitute && media.officialName
-              ? `Supplied as ${media.officialName}`
-              : p.brand}
-          </span>
-          <span className="rounded-full border border-line px-2.5 py-0.5 text-xs text-mist-2">
-            {p.brand}
-          </span>
-        </div>
-        <h3 className="mt-3 text-lg font-semibold tracking-tight">{p.name}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-2">
-          {p.summary}
-        </p>
-        <ul className="mt-4 space-y-1 text-sm">
+        <span className="text-xs text-mist-2">{p.brand}</span>
+        <h3 className="mt-2 text-lg font-semibold tracking-tight">{p.name}</h3>
+        {/* Three lines for every summary and two points below, so cards in a row line up */}
+        <p className="mt-2 line-clamp-3 min-h-[4.875em] text-sm leading-relaxed text-mist-2">{p.summary}</p>
+        <ul className="mt-4 flex-1 space-y-1 text-sm">
           {p.highlights.slice(0, 2).map((h) => (
             <li key={h} className="flex gap-2">
               <span
@@ -49,7 +39,7 @@ export function ProductCard({ p }: { p: Product }) {
             </li>
           ))}
         </ul>
-        <span className="mt-5 text-sm font-medium text-beacon">
+        <span className="mt-5 block text-sm font-medium text-beacon">
           View and request a quote
         </span>
       </div>
