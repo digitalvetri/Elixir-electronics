@@ -7,7 +7,7 @@ import { assetPath } from "@/data/media";
 const warm = () => void import("./Stage");
 
 /**
- * The way into the product tour: a still from the exhibition itself,
+ * The way into the camera exhibition: a still from the exhibition itself,
  * opening the experience page.
  */
 export function EnterPreview() {
@@ -18,7 +18,7 @@ export function EnterPreview() {
       onFocus={warm}
       onTouchStart={warm}
       className="lift-shadow group relative block overflow-hidden rounded-[22px] border border-line bg-[#e6e1d7]"
-      aria-label="Explore the products in 3D"
+      aria-label="See the camera in 3D"
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- static poster, already sized */}
       <img
@@ -31,8 +31,8 @@ export function EnterPreview() {
       />
       <div className="flex items-center justify-between gap-4 bg-[#f1ede5] p-4 text-[#22201c] sm:absolute sm:inset-x-5 sm:bottom-5 sm:rounded-[16px] sm:bg-[#f1ede5]/88 sm:p-5 sm:backdrop-blur-md">
         <div>
-          <p className="text-[15px] font-semibold sm:text-base">Explore the products in 3D</p>
-          <p className="mt-0.5 text-[13px] text-[#4a463f]">A dome camera, a fingerprint terminal, an RFID reader and a smoke detector, opened up to show how each one works. Sound optional.</p>
+          <p className="text-[15px] font-semibold sm:text-base">See the camera in 3D</p>
+          <p className="mt-0.5 text-[13px] text-[#4a463f]">The ZKTeco 4 MP dome camera, taken apart and put back together. Sound optional.</p>
         </div>
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#22201c] text-[#f1ede5] transition-transform duration-500 group-hover:translate-x-1" aria-hidden>
           <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

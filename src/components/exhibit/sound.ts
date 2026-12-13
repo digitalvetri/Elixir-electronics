@@ -9,7 +9,7 @@ import { assetPath } from "@/data/media";
  * click, tap or key press rather than on load.
  */
 
-export type Sfx = "servo" | "verify" | "unlock" | "notify" | "alarm" | "tap";
+export type Sfx = "servo" | "notify" | "tap";
 const KEY = "elixir-sound";
 
 let enabled = false;
@@ -25,7 +25,7 @@ async function load() {
   if (howls) return;
   if (!loading) {
     loading = import("howler").then(({ Howl }) => {
-      const vol: Record<Sfx, number> = { servo: 0.35, verify: 0.5, unlock: 0.6, notify: 0.4, alarm: 0.32, tap: 0.3 };
+      const vol: Record<Sfx, number> = { servo: 0.35, notify: 0.4, tap: 0.3 };
       howls = { ambient: new Howl({ src: src("ambient"), loop: true, volume: 0 }) };
       (Object.keys(vol) as Sfx[]).forEach((k) => (howls![k] = new Howl({ src: src(k), volume: vol[k] })));
     });

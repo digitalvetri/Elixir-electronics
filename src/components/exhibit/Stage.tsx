@@ -6,28 +6,14 @@ import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from "@react-three/pos
 import { ToneMappingMode } from "postprocessing";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { chapters } from "./data";
-import { calloutDom } from "./dom";
+import { camera } from "./data";
 import { DomeCamera } from "./products/DomeCamera";
-import { KR500E } from "./products/KR500E";
-import { SmokeDetector } from "./products/SmokeDetector";
-import { X990 } from "./products/X990";
-import { Turntable, anchors, fx, labelText, revealAmount } from "./rig";
-import { drag, ex, now, trigger } from "./state";
-import { N, local, poseAt, range, smooth, type Pose } from "./timeline";
+import { Turntable, fx, revealAmount } from "./rig";
+import { drag, ex, now, toggleZoom } from "./state";
+import { poseAt, type Pose } from "./timeline";
 
 const FLOOR = -1.45;
-const DEFAULT_DEMO = ["zoom", "finger", "card", "smoke"];
-const backdrops = chapters.map((c) => new THREE.Color(c.backdrop));
-
-/** Backdrop colour at progress p, cross-fading at each hand-over. */
-function backdropAt(p: number, out: THREE.Color) {
-  const x = p * N;
-  const j = Math.round(x);
-  const u = x - j;
-  if (j >= 1 && j <= N - 1 && Math.abs(u) < 0.07) return out.copy(backdrops[j - 1]!).lerp(backdrops[j]!, smooth(u, -0.07, 0.07));
-  return out.copy(backdrops[local(p).i]!);
-}
+const BACKDROP = new THREE.Color(camera.backdrop);
 
 /** Seamless studio cove: floor curving up into the back wall. */
 function Cove() {
@@ -58,8 +44,8 @@ function Cove() {
   const dark = useMemo(() => new THREE.Color("#0c0c0d"), []);
   const scene = useThree((s) => s.scene);
   useFrame(() => {
-    backdropAt(ex.p, col);
-    col.lerp(dark, fx.dim * 0.85);
+    col.copy(BACKDROP);
+    col.lerp(dark, fx.dim * 0.92);
     mat.color.copy(col);
     if (scene.background instanceof THREE.Color) scene.background.copy(col);
     if (scene.fog) scene.fog.color.copy(col);
@@ -112,9 +98,10 @@ function CameraRig({ parallax }: { parallax: boolean }) {
   }, [parallax]);
   useFrame(({ camera }, dt) => {
     const cam = camera as THREE.PerspectiveCamera;
-    const { i, t } = local(ex.p);
-    poseAt(i, t, pose);
-    if (i === 0) pose.dist += (1 - revealAmount()) * 2.4;
+    poseAt(ex.p, pose);
+    pose.dist += (1 - revealAmount()) * 2.4;
+    // on tall screens a sideways target would push the camera out of frame
+    pose.tx *= Math.min(1, size.width / size.height / 1.25);
     const pt = pointer.current;
     const k = 1 - Math.exp(-dt * 2.2);
     pt.sx += (pt.x - pt.sx) * k;
@@ -145,81 +132,18 @@ function CameraRig({ parallax }: { parallax: boolean }) {
   return null;
 }
 
-/** Positions the DOM labels and their leader lines over the 3D anchors. */
-function CalloutDriver() {
-  const v = useMemo(() => new THREE.Vector3(), []);
-  const size = useThree((s) => s.size);
-  useFrame(({ camera }) => {
-    const { i, t } = local(ex.p);
-    const ch = chapters[i]!;
-    const narrow = size.width < 640;
-    calloutDom.forEach((el, id) => {
-      const c = ch.callouts.find((x) => x.id === id);
-      const o = anchors.get(id);
-      let op = c && o ? range(t, c.from, c.from + 0.015) * (1 - range(t, c.to - 0.012, c.to)) : 0;
-      if (op > 0 && o) {
-        let p: THREE.Object3D | null = o;
-        while (p) {
-          if (!p.visible) {
-            op = 0;
-            break;
-          }
-          p = p.parent;
-        }
-      }
-      if (op <= 0.001 || !o || !c) {
-        if (el.root.style.opacity !== "0") {
-          el.root.style.opacity = "0";
-          el.root.style.visibility = "hidden";
-        }
-        return;
-      }
-      v.setFromMatrixPosition(o.matrixWorld).project(camera);
-      const x = (v.x * 0.5 + 0.5) * size.width;
-      const y = (-v.y * 0.5 + 0.5) * size.height;
-      const reach = narrow ? 26 : 46;
-      const rise = narrow ? 18 : 30;
-      // flip a label to the other side of its anchor rather than let it leave the frame
-      const room = reach + (narrow ? 16 : 24) + el.label.offsetWidth + 12;
-      let dir = c.side === "r" ? 1 : -1;
-      if (dir > 0 && x + room > size.width) dir = -1;
-      else if (dir < 0 && x - room < 0) dir = 1;
-      const ex2 = x + dir * reach;
-      const ey = y - rise;
-      const end = ex2 + dir * (narrow ? 10 : 18);
-      el.path.setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)} L${ex2.toFixed(1)} ${ey.toFixed(1)} L${end.toFixed(1)} ${ey.toFixed(1)}`);
-      el.dot.setAttribute("cx", x.toFixed(1));
-      el.dot.setAttribute("cy", y.toFixed(1));
-      el.label.style.transform = `translate3d(${(end + dir * 6).toFixed(1)}px, ${ey.toFixed(1)}px, 0) translate(${dir > 0 ? "0" : "-100%"}, -50%)`;
-      const text = labelText.get(id) ?? c.text;
-      if (el.label.textContent !== text) el.label.textContent = text;
-      el.root.style.opacity = op.toFixed(3);
-      el.root.style.visibility = "visible";
-    });
-  });
-  return null;
-}
-
-/** Products on their turntables; a click (not a drag) runs the product's main demo. */
-function Products() {
-  const click = (i: number) => (e: ThreeEvent<MouseEvent>) => {
-    if (e.delta > 6 || local(ex.p).i !== i) return;
+function Product() {
+  const click = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > 6) return;
     e.stopPropagation();
-    trigger(DEFAULT_DEMO[i]!);
+    toggleZoom();
   };
-  const over = () => (document.body.style.cursor = "pointer");
-  const out = () => (document.body.style.cursor = "");
-  const list = [DomeCamera, X990, KR500E, SmokeDetector];
   return (
-    <>
-      {list.map((P, i) => (
-        <group key={i} onClick={click(i)} onPointerOver={over} onPointerOut={out}>
-          <Turntable index={i}>
-            <P index={i} />
-          </Turntable>
-        </group>
-      ))}
-    </>
+    <group onClick={click} onPointerOver={() => (document.body.style.cursor = "pointer")} onPointerOut={() => (document.body.style.cursor = "")}>
+      <Turntable>
+        <DomeCamera />
+      </Turntable>
+    </group>
   );
 }
 
@@ -246,8 +170,7 @@ export default function Stage({ active, mobile, parallax }: { active: boolean; m
       <CameraRig parallax={parallax} />
       <Cove />
       <FloorShadow mobile={mobile} />
-      <Products />
-      <CalloutDriver />
+      <Product />
       <EffectComposer multisampling={0} enableNormalPass={false}>
         {mobile ? <></> : <N8AO halfRes aoRadius={0.35} intensity={1.6} distanceFalloff={0.4} quality="medium" color={new THREE.Color("#141210")} />}
         <Bloom mipmapBlur luminanceThreshold={1.1} luminanceSmoothing={0.15} intensity={0.22} />

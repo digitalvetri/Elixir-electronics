@@ -358,89 +358,50 @@ body {
   }
 }
 
-/* ---------- product exhibition ---------- */
+/* ---------- camera exhibition ---------- */
 .exhibit {
-  height: 1920vh;
-  --ink: #26241f;
-  --ink-soft: rgb(38 36 31 / 0.6);
-}
-@media (max-width: 767px) {
-  .exhibit {
-    height: 1500vh;
-  }
-}
-.exhibit[data-dark] {
-  --ink: #f1ede5;
-  --ink-soft: rgb(241 237 229 / 0.62);
-}
-/* Captions and panels sit on a light card in both themes */
-.exhibit .caption,
-.exhibit .summary {
+  height: 1000vh;
   --g1: #6e4f31;
   --g2: #9a7148;
   --g3: #3d3a34;
 }
-.exhibit .caption .w {
-  display: inline-block;
-  opacity: 0;
-  transform: translate3d(0, 0.45em, 0);
-  transition:
-    opacity 0.7s ease calc(var(--i) * 55ms),
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 55ms);
+@media (max-width: 767px) {
+  .exhibit {
+    height: 800vh;
+  }
 }
-.exhibit .caption .line {
-  opacity: 0;
-  transition: opacity 0.8s ease 0.35s;
+.exhibit .ink {
+  color: #26241f;
+  transition: color 0.6s ease;
 }
-.exhibit .caption[data-on] .w {
-  opacity: 1;
-  transform: none;
+.exhibit[data-dark] .ink {
+  color: #f1ede5;
 }
-.exhibit .caption[data-on] .line {
-  opacity: 1;
+.exhibit[data-dark] {
+  --g1: #e9d3b4;
+  --g2: #d8b27e;
+  --g3: #f1ede5;
 }
-.exhibit .rail {
-  color: var(--ink-soft);
+.exhibit .scroll-cue {
+  transform-origin: top;
+  animation: scroll-cue 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
-.exhibit .rail[data-on],
-.exhibit .rail:hover {
-  color: var(--ink);
-}
-.exhibit .hint {
-  color: var(--ink-soft);
-}
-/* Callouts: hairline leader, small dot, quiet label */
-.exhibit .callout path {
-  stroke: rgb(38 36 31 / 0.55);
-}
-.exhibit .callout circle {
-  fill: #f3efe7;
-  stroke: #6e4f31;
-  stroke-width: 1.5;
-}
-.exhibit .callout span {
-  background: rgb(243 239 231 / 0.9);
-  color: #22201c;
-  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
-  backdrop-filter: blur(6px);
-  will-change: transform;
-}
-.exhibit[data-dark] .callout path {
-  stroke: rgb(241 237 229 / 0.6);
-}
-.exhibit[data-dark] .callout circle {
-  fill: #2b2926;
-  stroke: #d8b27e;
-}
-.exhibit .bit[data-on] {
-  background: #6e4f31;
-  color: #f3efe7;
-}
-.exhibit .bit {
-  transition: background-color 0.15s, color 0.15s;
-}
-.exhibit [data-alarm] {
-  background: #9b3d2e;
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
 }
 .preview-drift {
   animation: preview-drift 22s ease-in-out infinite alternate;
@@ -454,11 +415,8 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .exhibit .caption .w,
-  .exhibit .caption .line {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .exhibit .scroll-cue {
+    animation: none;
   }
   .preview-drift {
     animation: none;
