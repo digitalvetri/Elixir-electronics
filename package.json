@@ -11,6 +11,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource-variable/sora": "^5.3.1",
     "@pmndrs/assets": "^1.7.0",
     "@react-three/drei": "^10",

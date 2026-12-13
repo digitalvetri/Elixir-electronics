@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { EnterPreview } from "@/components/exhibit/EnterPreview";
 import { CameraHero } from "@/components/hero/CameraHero";
+import { TerminalSection } from "@/components/terminal/TerminalSection";
 import { ClosingCall } from "@/components/site/ClosingCall";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
-import { Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
+import { Button, PlusDot } from "@/components/site/Buttons";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
 import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
 import { categories, getProduct, products, productsIn, solutions } from "@/data/catalog";
 import { getMedia } from "@/data/media";
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 
 export default function Home() {
@@ -18,31 +18,8 @@ export default function Home() {
     <>
       <CameraHero />
 
-      {/* Who we are, and the way into the camera in 3D */}
-      <section className="relative overflow-hidden">
-        <div className="beam absolute inset-0 opacity-60" aria-hidden />
-        <div className="blueprint absolute inset-0" aria-hidden />
-        <div className="container-x relative grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
-          <div className="lg:col-span-5">
-            <Reveal as="p" className="text-sm font-medium text-mist-2">
-              Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}
-            </Reveal>
-            <RevealText as="h2" text="Security systems, supplied and installed by one team." className="display mt-5 text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-[3.4rem] xl:text-[4rem]" delay={120} />
-            <Reveal as="p" delay={380} className="mt-7 max-w-md text-base leading-relaxed text-mist-2 sm:text-lg">
-              Cameras, biometric access, attendance terminals, fire detection and the monitoring that ties them together, for offices, factories, campuses and apartments across Tamil Nadu.
-            </Reveal>
-            <Reveal delay={520} className="mt-9 flex flex-wrap gap-3">
-              <Button href="/experience">Turn it yourself in 3D</Button>
-              <Button href={whatsappLink(`Hello ${site.name}, I would like to discuss a security system for my site.`)} variant="ghost" external>
-                <WhatsAppIcon /> Talk to us on WhatsApp
-              </Button>
-            </Reveal>
-          </div>
-          <Reveal delay={260} className="lg:col-span-7">
-            <EnterPreview />
-          </Reveal>
-        </div>
-      </section>
+      {/* Who we are, next to the iClock 990 attendance terminal in 3D */}
+      <TerminalSection />
 
       {/* What we install */}
       <Section id="ranges" className="border-t border-line">
