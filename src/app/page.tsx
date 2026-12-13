@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { EnterPreview } from "@/components/exhibit/EnterPreview";
-import { Film } from "@/components/film/Film";
+import { CameraHero } from "@/components/hero/CameraHero";
 import { ClosingCall } from "@/components/site/ClosingCall";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
 import { Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
@@ -16,7 +16,7 @@ export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
   return (
     <>
-      <Film />
+      <CameraHero />
 
       {/* Who we are, and the way into the camera in 3D */}
       <section className="relative overflow-hidden">
