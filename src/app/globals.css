@@ -538,3 +538,38 @@ body {
 :root[data-theme="light"] .lift-shadow {
   box-shadow: 0 30px 70px -34px rgb(16 20 26 / 0.45);
 }
+
+/* home film: the dome camera, played by scrolling */
+.film {
+  height: 700vh;
+}
+@media (max-width: 767px) {
+  .film {
+    height: 560vh;
+  }
+}
+.film-text {
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.film-big {
+  font-family: var(--font-sans);
+  font-size: clamp(3.1rem, 10.5vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.film .scroll-cue {
+  transform-origin: left;
+  animation: film-cue 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes film-cue {
+  0% { transform: scaleX(0); transform-origin: left; }
+  45% { transform: scaleX(1); transform-origin: left; }
+  55% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film .scroll-cue { animation: none; }
+}

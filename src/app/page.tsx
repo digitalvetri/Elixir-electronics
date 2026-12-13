@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EnterPreview } from "@/components/exhibit/EnterPreview";
+import { Film } from "@/components/film/Film";
 import { ClosingCall } from "@/components/site/ClosingCall";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
 import { Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
@@ -15,21 +16,23 @@ export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
   return (
     <>
-      {/* Landing: who we are, and the way into the camera in 3D */}
+      <Film />
+
+      {/* Who we are, and the way into the camera in 3D */}
       <section className="relative overflow-hidden">
         <div className="beam absolute inset-0 opacity-60" aria-hidden />
         <div className="blueprint absolute inset-0" aria-hidden />
-        <div className="container-x relative grid items-center gap-12 pb-20 pt-28 sm:pt-32 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-10 lg:pb-24">
+        <div className="container-x relative grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
           <div className="lg:col-span-5">
             <Reveal as="p" className="text-sm font-medium text-mist-2">
               Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}
             </Reveal>
-            <RevealText as="h1" text="Security systems, supplied and installed by one team." className="display mt-5 text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-[3.4rem] xl:text-[4rem]" delay={120} />
+            <RevealText as="h2" text="Security systems, supplied and installed by one team." className="display mt-5 text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-[3.4rem] xl:text-[4rem]" delay={120} />
             <Reveal as="p" delay={380} className="mt-7 max-w-md text-base leading-relaxed text-mist-2 sm:text-lg">
               Cameras, biometric access, attendance terminals, fire detection and the monitoring that ties them together, for offices, factories, campuses and apartments across Tamil Nadu.
             </Reveal>
             <Reveal delay={520} className="mt-9 flex flex-wrap gap-3">
-              <Button href="/experience">See the camera in 3D</Button>
+              <Button href="/experience">Turn it yourself in 3D</Button>
               <Button href={whatsappLink(`Hello ${site.name}, I would like to discuss a security system for my site.`)} variant="ghost" external>
                 <WhatsAppIcon /> Talk to us on WhatsApp
               </Button>

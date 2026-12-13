@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type FocusEvent } from "react";
+import { categories, productsIn, solutions } from "@/data/catalog";
 import { useEnquiry } from "./enquiry";
 import { WhatsAppIcon } from "./Buttons";
 import { ThemeToggle } from "./ThemeToggle";
 
-const nav = [
-  { href: "/products", label: "Products" },
-  { href: "/solutions", label: "Solutions" },
+type Menu = "products" | "solutions";
+const nav: { href: string; label: string; menu?: Menu }[] = [
+  { href: "/products", label: "Products", menu: "products" },
+  { href: "/solutions", label: "Solutions", menu: "solutions" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -18,17 +20,23 @@ const nav = [
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  // Close the mobile menu whenever the route changes (state adjusted during render, not in an effect).
+  const [menu, setMenu] = useState<Menu | null>(null);
+  const [expanded, setExpanded] = useState<Menu | null>(null);
+  // Close the menus whenever the route changes (state adjusted during render, not in an effect).
   const [seenPath, setSeenPath] = useState(path);
   if (seenPath !== path) {
     setSeenPath(path);
     setOpen(false);
+    setMenu(null);
   }
+  const leave = (e: FocusEvent<HTMLElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu(null);
+  };
   const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 8, () => false);
   const { items, ready, whatsappUrl } = useEnquiry();
   const count = ready ? items.length : 0;
 
-  const shell = open ? "bg-ink border-b border-line" : scrolled || path.startsWith("/experience") ? "glass border-b border-line" : "bg-transparent border-b border-transparent";
+  const shell = open || menu ? "bg-ink border-b border-line" : scrolled || path === "/" || path.startsWith("/experience") ? "glass border-b border-line" : "bg-transparent border-b border-transparent";
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${shell}`}>
@@ -38,18 +46,31 @@ export function Header() {
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] text-white">Elixir Electronics</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden h-full items-center gap-8 md:flex" aria-label="Primary" onKeyDown={(e) => e.key === "Escape" && setMenu(null)}>
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
-            return (
+            const link = (
               <Link
-                key={n.href}
                 href={n.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-[14px] font-medium tracking-[-0.005em] transition-colors duration-200 ${active ? "text-white" : "text-mist-2 hover:text-white"}`}
+                aria-expanded={n.menu ? menu === n.menu : undefined}
+                className={`inline-flex h-full items-center gap-1 text-[14px] font-medium tracking-[-0.005em] transition-colors duration-200 ${active || menu === n.menu ? "text-white" : "text-mist-2 hover:text-white"}`}
               >
                 {n.label}
+                {n.menu && <Chevron open={menu === n.menu} />}
               </Link>
+            );
+            if (!n.menu) return <div key={n.href}>{link}</div>;
+            const m = n.menu;
+            return (
+              <div key={n.href} className="flex h-full items-center" onMouseEnter={() => setMenu(m)} onMouseLeave={() => setMenu(null)} onFocus={() => setMenu(m)} onBlur={leave}>
+                {link}
+                {menu === m && (
+                  <div className="fixed inset-x-0 top-[60px] border-b border-line bg-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)]">
+                    <div className="container-x py-8">{m === "products" ? <ProductsMenu /> : <SolutionsMenu />}</div>
+                  </div>
+                )}
+              </div>
             );
           })}
         </nav>
@@ -95,17 +116,39 @@ export function Header() {
 
       {open && (
         <nav id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[60px] flex flex-col bg-ink px-5 pb-8 pt-4 md:hidden" aria-label="Mobile">
-          <ul className="flex flex-col">
+          <ul className="flex flex-col overflow-y-auto">
             {nav.map((n) => {
               const active = path === n.href || path.startsWith(n.href + "/");
+              const m = n.menu;
               return (
-                <li key={n.href}>
-                  <Link
-                    href={n.href}
-                    className={`display block border-b border-line py-4 text-[32px] ${active ? "text-white" : "text-mist"}`}
-                  >
-                    {n.label}
-                  </Link>
+                <li key={n.href} className="border-b border-line">
+                  <div className="flex items-center justify-between">
+                    <Link href={n.href} className={`display block py-4 text-[32px] ${active ? "text-white" : "text-mist"}`}>
+                      {n.label}
+                    </Link>
+                    {m && (
+                      <button
+                        type="button"
+                        className="inline-flex size-11 items-center justify-center rounded-full text-mist"
+                        aria-expanded={expanded === m}
+                        aria-label={`${expanded === m ? "Hide" : "Show"} ${n.label.toLowerCase()}`}
+                        onClick={() => setExpanded((x) => (x === m ? null : m))}
+                      >
+                        <Chevron open={expanded === m} />
+                      </button>
+                    )}
+                  </div>
+                  {m && expanded === m && (
+                    <ul className="grid gap-1 pb-4">
+                      {(m === "products" ? categories.map((c) => ({ href: `/products/${c.slug}`, label: c.name })) : solutions.map((x) => ({ href: `/solutions/${x.slug}`, label: x.name }))).map((x) => (
+                        <li key={x.href}>
+                          <Link href={x.href} className="block py-1.5 text-[16px] text-mist-2">
+                            {x.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               );
             })}
@@ -128,6 +171,67 @@ export function Header() {
         </nav>
       )}
     </header>
+  );
+}
+
+/** Every range with the models in it. */
+function ProductsMenu() {
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-x-8 gap-y-7 lg:grid-cols-4">
+        {categories.map((c) => {
+          const list = productsIn(c.slug);
+          return (
+            <div key={c.slug}>
+              <Link href={`/products/${c.slug}`} className="text-[15px] font-semibold text-white hover:underline">
+                {c.name}
+              </Link>
+              <ul className="mt-2.5 space-y-1.5">
+                {list.slice(0, 5).map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/products/${c.slug}/${p.slug}`} className="text-[13.5px] text-mist-2 transition-colors hover:text-white">
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+                {list.length > 5 && (
+                  <li>
+                    <Link href={`/products/${c.slug}`} className="text-[13.5px] font-medium text-beacon hover:underline">
+                      All {list.length}
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+      <Link href="/products" className="mt-8 inline-block text-[14px] font-medium text-white hover:underline">
+        See all products
+      </Link>
+    </div>
+  );
+}
+
+/** Every site type, with the problem it solves. */
+function SolutionsMenu() {
+  return (
+    <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+      {solutions.map((s) => (
+        <Link key={s.slug} href={`/solutions/${s.slug}`} className="group block">
+          <span className="text-[15px] font-semibold text-white group-hover:underline">{s.name}</span>
+          <span className="mt-1 block text-[13.5px] leading-snug text-mist-2">{s.headline}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 12 12" className={`size-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m3 4.5 3 3 3-3" />
+    </svg>
   );
 }
 
