@@ -506,7 +506,7 @@ body {
   right: calc(max(1rem, (100vw - 1320px) / 2) + 7vw);
   top: calc(50% - 9vw);
   width: min(37vw, 610px);
-  aspect-ratio: 1128 / 574;
+  aspect-ratio: 1160 / 590;
   pointer-events: none;
   will-change: transform;
   filter: drop-shadow(0 30px 30px rgb(6 42 51 / 0.15)) drop-shadow(0 6px 8px rgb(6 42 51 / 0.1));
@@ -520,7 +520,7 @@ body {
   height: 100%;
 }
 .hero-body {
-  transform-origin: 79.8% 39.4%;
+  transform-origin: 77.1% 39.29%;
   will-change: transform;
 }
 .hero-photo img {
@@ -530,16 +530,16 @@ body {
 /* Brand mark, flipped back when the body is shown from its other side so it stays readable */
 .hero-photo .hero-logo {
   inset: auto;
-  left: 29.6%;
-  top: 52.26%;
-  width: 11%;
-  height: 11.15%;
+  left: 29.48%;
+  top: 51.53%;
+  width: 10.69%;
+  height: 10.85%;
 }
 /* Glint over the lens while it focuses */
 .hero-lens {
   position: absolute;
-  left: 12%;
-  top: 57.5%;
+  left: 12.5%;
+  top: 55.5%;
   width: 9%;
   aspect-ratio: 1;
   translate: -50% -50%;

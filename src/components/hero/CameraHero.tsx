@@ -20,16 +20,17 @@ const PATROL_NARROW = [
   { x: -0.7, y: -0.06 },
 ];
 
-/** Photo pixels (1128 × 574): the ball joint the body turns on, and the lens. */
-const PIVOT = { x: 900 / 1128, y: 226 / 574 };
+/** Photo pixels (1160 × 590): the centre of the ball joint the body turns on, and the lens. */
+const PIVOT = { x: 894.4 / 1160, y: 231.8 / 590 };
 /** Direction the body points in the photo, from the ball joint to the lens. */
-const REST = Math.atan2(330 - 226, 130 - 900);
+const REST = Math.atan2(325 - 231.8, 145 - 894.4);
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 
 /**
- * Home page opening, built on ZKTeco's own photo of the BL-52T28L bullet camera.
+ * Home page opening, built on ZKTeco's own photo of the BL-52T28L bullet camera
+ * (upscaled, then cut into the wall flange and the body with its ball joint).
  * The photo slides in, its lens focuses, a beam sweeps the page and the headline
  * appears. Afterwards the body turns a full circle on its ball joint towards the
  * pointer (or a finger), its beam meets a set of focus brackets, and it patrols
@@ -205,11 +206,11 @@ export function CameraHero() {
       <div ref={beam} className="hero-beam" aria-hidden />
       <div ref={photo} className="hero-photo" role="img" aria-label="ZKTeco BL-52T28L outdoor bullet camera">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco's own photo, wall mount */}
-        <img src={assetPath("/hero/bl-mount.webp")} srcSet={`${assetPath("/hero/bl-mount-640.webp")} 640w, ${assetPath("/hero/bl-mount.webp")} 1128w`} sizes="(orientation: portrait) 62vw, 37vw" width={1128} height={574} alt="" draggable={false} />
+        <img src={assetPath("/hero/bl-mount.webp")} srcSet={`${assetPath("/hero/bl-mount-640.webp")} 640w, ${assetPath("/hero/bl-mount.webp")} 1160w`} sizes="(orientation: portrait) 62vw, 37vw" width={1160} height={590} alt="" draggable={false} />
         <div ref={body} className="hero-body">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco's own photo, camera body */}
-          <img src={assetPath("/hero/bl-body.webp")} srcSet={`${assetPath("/hero/bl-body-640.webp")} 640w, ${assetPath("/hero/bl-body.webp")} 1128w`} sizes="(orientation: portrait) 62vw, 37vw" width={1128} height={574} alt="" fetchPriority="high" draggable={false} />
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export; brand mark from the same photo */}
+          <img src={assetPath("/hero/bl-body.webp")} srcSet={`${assetPath("/hero/bl-body-640.webp")} 640w, ${assetPath("/hero/bl-body.webp")} 1160w`} sizes="(orientation: portrait) 62vw, 37vw" width={1160} height={590} alt="" fetchPriority="high" draggable={false} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco wordmark, set where the photo prints it */}
           <img ref={logo} src={assetPath("/hero/bl-logo.webp")} className="hero-logo" width={124} height={64} alt="" draggable={false} />
           <span ref={lens} className="hero-lens" aria-hidden />
         </div>
