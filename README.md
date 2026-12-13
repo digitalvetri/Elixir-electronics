@@ -7,17 +7,22 @@ control, CCTV, smart locks and security inspection systems.
 Built with Next.js 16, React Three Fiber, GSAP and Lenis. The home page is a
 light landing page (no WebGL): who we are, the ranges we install, site types,
 featured models and how we work, with a way into `/experience`, a
-scroll-driven walk through a connected office (`src/components/experience`):
-a cutaway office in daylight with a PTZ camera, a fingerprint reader and
-maglocked door, a smoke detector and sounder, and a security room whose video
-wall shows live feeds from the scene's own cameras and an event log. Scroll
-moves one progress value; the camera path, every device and the log are pure
-functions of it, so scrolling back up replays the same frames in reverse.
-Devices can be clicked to run a test, which shows on the monitoring wall.
-Sound (Howler) is off until the visitor turns it on and never starts before a
-click or key press. The office is modelled in code at real dimensions with
-generated tileable textures (`public/experience/tex`) and a CC0 Poly Haven HDRI
-taken from `@pmndrs/assets`; the poster image is a render of the first frame.
+scroll-driven product exhibition (`src/components/exhibit`). Four products
+take the stage in turn on a studio turntable: the ZKTeco 4 MP dome camera,
+the eSSL X990 fingerprint terminal, the eSSL KR500E RFID reader and an
+unbranded, labelled-as-illustrative photoelectric smoke detector. Each one
+is revealed, turned, opened up with leader-line labels, shown doing its
+job (zoom and infrared, how an optical sensor images a fingerprint, how a
+card is powered and read, how smoke scatters light onto a sensor) and
+closed with benefits, uses and the data-sheet specifications
+(`src/components/exhibit/data.ts`, sourced from zkteco.in and
+esslsecurity.com; nothing is estimated). Scroll moves one progress value
+and every pose and animation is a pure function of it, so scrolling back
+replays the same frames in reverse. Visitors can drag to turn a product,
+click it or use the buttons to run a demo. Sound (Howler) is off until the
+visitor turns it on. Models are built in code from official photos and
+dimensions (no manufacturer CAD); the poster image is a render of the first
+frame.
 Category pages use the manufacturers' product cut-outs on a lit stage; product
 pages keep an optional 3D view.
 Every page leads to a WhatsApp enquiry or the quote list. Design tokens and the motion system (smooth scroll, reveals,
@@ -71,7 +76,7 @@ Confirm photo usage rights with the suppliers before launch.
 ## Where things are
 
 - `src/app` pages and routes
-- `src/components/experience` the connected-office scroll experience (journey, devices, sound)
+- `src/components/exhibit` the product exhibition (data, timeline, products, stage, sound)
 - `src/components/three` product-page 3D viewer and device models
 - `src/components/site` header, footer, cards, chapters, enquiry list
 - `src/components/motion` smooth scroll, reveals, counters

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EnterPreview } from "@/components/experience/EnterPreview";
+import { EnterPreview } from "@/components/exhibit/EnterPreview";
 import { ClosingCall } from "@/components/site/ClosingCall";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
 import { Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
@@ -15,7 +15,7 @@ export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
   return (
     <>
-      {/* Landing: who we are, and the way into the walk-through */}
+      {/* Landing: who we are, and the way into the 3D product tour */}
       <section className="relative overflow-hidden">
         <div className="beam absolute inset-0 opacity-60" aria-hidden />
         <div className="blueprint absolute inset-0" aria-hidden />
@@ -29,7 +29,7 @@ export default function Home() {
               Cameras, biometric access, attendance terminals, fire detection and the monitoring that ties them together, for offices, factories, campuses and apartments across Tamil Nadu.
             </Reveal>
             <Reveal delay={520} className="mt-9 flex flex-wrap gap-3">
-              <Button href="/experience">Walk through a connected office</Button>
+              <Button href="/experience">Explore the products in 3D</Button>
               <Button href={whatsappLink(`Hello ${site.name}, I would like to discuss a security system for my site.`)} variant="ghost" external>
                 <WhatsAppIcon /> Talk to us on WhatsApp
               </Button>
