@@ -56,7 +56,7 @@ export default function ServicesPage() {
             <p className="mt-4 text-mist-2">We take over existing ZKTeco and eSSL installations, including ones we did not install. Send a photo of the device and we will tell you what we can do.</p>
           </div>
           <div className="mt-8 lg:mt-0 lg:shrink-0">
-            <Button href={whatsappLink(`Hello ${site.name}, I have existing attendance or CCTV devices that need maintenance.`)} external>
+            <Button href={whatsappLink(`Hello ${site.name}, I have existing attendance or CCTV devices that need maintenance.`)} external arrow>
               <WhatsAppIcon /> Ask about AMC
             </Button>
           </div>

@@ -3,7 +3,7 @@ import { EnterPreview } from "@/components/exhibit/EnterPreview";
 import { Film } from "@/components/film/Film";
 import { ClosingCall } from "@/components/site/ClosingCall";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
-import { Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
+import { Arrow, Button, PlusDot, WhatsAppIcon } from "@/components/site/Buttons";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
 import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
@@ -32,7 +32,7 @@ export default function Home() {
               Cameras, biometric access, attendance terminals, fire detection and the monitoring that ties them together, for offices, factories, campuses and apartments across Tamil Nadu.
             </Reveal>
             <Reveal delay={520} className="mt-9 flex flex-wrap gap-3">
-              <Button href="/experience">Turn it yourself in 3D</Button>
+              <Button href="/experience" arrow>Turn it yourself in 3D</Button>
               <Button href={whatsappLink(`Hello ${site.name}, I would like to discuss a security system for my site.`)} variant="ghost" external>
                 <WhatsAppIcon /> Talk to us on WhatsApp
               </Button>
@@ -50,7 +50,7 @@ export default function Home() {
         <ul className="tiles mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c) => (
             <li key={c.slug} className="bg-ink">
-              <Link href={`/products/${c.slug}`} className="group flex h-full flex-col gap-3 p-6 transition-colors hover:bg-ink-2">
+              <Link href={`/products/${c.slug}`} data-cursor="Explore" className="group flex h-full flex-col gap-3 p-6 transition-colors hover:bg-ink-2">
                 <span className="chip">
                   <DeviceGlyph model={c.model} className="size-7" />
                 </span>
@@ -76,7 +76,7 @@ export default function Home() {
             const first = getProduct(s.recommended[0] ?? "");
             return (
               <Reveal as="li" key={s.slug} delay={(i % 3) * 90}>
-                <Link href={`/solutions/${s.slug}`} className="card group relative flex h-72 flex-col overflow-hidden p-6">
+                <Link href={`/solutions/${s.slug}`} data-cursor="Explore" className="card group relative flex h-72 flex-col overflow-hidden p-6">
                   <div className="absolute -bottom-6 -right-6 text-white/[0.06] transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-105" aria-hidden>
                     {first && <DeviceGlyph model={first.model} className="size-52" />}
                   </div>
@@ -115,7 +115,7 @@ export default function Home() {
             const media = getMedia(p.slug);
             return (
               <Reveal as="li" key={p.slug} delay={i * 90}>
-                <Link href={`/products/${p.category}/${p.slug}`} className="card group flex h-full flex-col overflow-hidden">
+                <Link href={`/products/${p.category}/${p.slug}`} data-cursor="View" className="card group flex h-full flex-col overflow-hidden">
                   <div className="relative h-64 overflow-hidden rounded-t-lg">
                     {media ? (
                       <ProductPhoto media={media} alt={`${p.brand} ${p.name}`} className="absolute inset-0" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
@@ -124,12 +124,13 @@ export default function Home() {
                         <DeviceGlyph model={p.model} className="size-24" />
                       </div>
                     )}
+                    {p.highlights[1] && <span className="card-peek">{p.highlights[1]}</span>}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <span className="text-xs text-mist-2">{p.brand}</span>
                     <h3 className="mt-1 text-lg font-semibold tracking-tight">{p.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-2">{p.highlights[0]}</p>
-                    <span className="mt-4 text-sm font-medium text-beacon">View and request a quote</span>
+                    <span className="card-cta mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-beacon">View and request a quote<Arrow className="size-3.5" /></span>
                   </div>
                 </Link>
               </Reveal>

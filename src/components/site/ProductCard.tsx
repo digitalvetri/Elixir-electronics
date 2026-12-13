@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Product } from "@/data/catalog";
 import { getMedia } from "@/data/media";
+import { Arrow } from "./Buttons";
 import { DeviceGlyph } from "./DeviceGlyph";
 import { ProductPhoto } from "./ProductPhoto";
 
@@ -9,20 +10,24 @@ export function ProductCard({ p }: { p: Product }) {
   return (
     <Link
       href={`/products/${p.category}/${p.slug}`}
+      data-cursor="View"
       className="card group flex flex-col overflow-hidden"
     >
-      {media ? (
-        <ProductPhoto
-          media={media}
-          alt={`${p.brand} ${p.name}`}
-          className="h-52 rounded-t-lg"
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-        />
-      ) : (
-        <div className="flex h-52 items-center justify-center border-b border-line bg-ink-3 text-mist-2">
-          <DeviceGlyph model={p.model} className="size-16" />
-        </div>
-      )}
+      <div className="relative overflow-hidden rounded-t-lg">
+        {media ? (
+          <ProductPhoto
+            media={media}
+            alt={`${p.brand} ${p.name}`}
+            className="h-52 rounded-t-lg"
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+          />
+        ) : (
+          <div className="flex h-52 items-center justify-center border-b border-line bg-ink-3 text-mist-2">
+            <DeviceGlyph model={p.model} className="size-16" />
+          </div>
+        )}
+        {p.highlights[2] && <span className="card-peek">{p.highlights[2]}</span>}
+      </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-4">
           <span className="text-xs text-mist-2">
@@ -49,8 +54,9 @@ export function ProductCard({ p }: { p: Product }) {
             </li>
           ))}
         </ul>
-        <span className="mt-5 text-sm font-medium text-beacon">
+        <span className="card-cta mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-beacon">
           View and request a quote
+          <Arrow className="size-3.5" />
         </span>
       </div>
     </Link>

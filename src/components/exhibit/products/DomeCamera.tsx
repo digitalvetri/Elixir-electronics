@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { lathe, materials, rbox, wordmark } from "../kit";
 import { beamMaterial, crossed, fx } from "../rig";
 import { sound } from "../sound";
-import { Follow, ex, manual } from "../state";
+import { Follow, ex, hover, manual } from "../state";
 import { partOut, smooth } from "../timeline";
 
 /**
@@ -37,6 +37,9 @@ export function DomeCamera() {
   const beam = useRef<THREE.Mesh>(null);
   const prev = useRef(0);
   const zoom = useMemo(() => new Follow(0), []);
+  const focus = useMemo(() => new Follow(0), []);
+  const focusRing = useRef<THREE.Mesh>(null);
+  const lensGlow = useMemo(() => new THREE.MeshBasicMaterial({ color: "#cfe3ff", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }), []);
 
   const geo = useMemo(() => {
     // shroud profile, bottom lip to top shoulder (normals face outwards)
@@ -128,7 +131,12 @@ export function DomeCamera() {
     // zoom: two runs of the lens on scroll, or held by the visitor's click
     const zs = smooth(t, 0.605, 0.625) * (1 - smooth(t, 0.645, 0.66)) + smooth(t, 0.67, 0.69) * (1 - smooth(t, 0.705, 0.72));
     const z = zoom.step(manual.zoom ? 1 : zs, dt, ex.reduced ? 30 : 3.2);
-    if (zoomEl.current) zoomEl.current.position.z = z * 0.045 + eLens * 0.2;
+    // pointer on the camera: the lens catches light and racks focus, a short travel and a turn of the ring
+    const f = focus.step(hover.on && !ex.mobile ? 1 : 0, dt, ex.reduced ? 30 : 2.6);
+    hover.v = f;
+    lensGlow.opacity = f * 0.22;
+    if (focusRing.current) focusRing.current.scale.setScalar(1 - Math.sin(f * Math.PI) * 0.05);
+    if (zoomEl.current) zoomEl.current.position.z = z * 0.045 + eLens * 0.2 + Math.sin(f * Math.PI) * 0.012 + f * 0.006;
     const half = deg(THREE.MathUtils.lerp(93.5, 29.8, z)) / 2;
     const fanOn = smooth(t, 0.585, 0.605) * (1 - smooth(t, 0.722, 0.738));
     if (fan.current && fanEdges.current) {
@@ -213,8 +221,11 @@ export function DomeCamera() {
             <cylinderGeometry args={[0.1, 0.11, 0.08, 48]} />
           </mesh>
           <group ref={zoomEl}>
-            <mesh material={m.chrome} position={[0, 0, 0.278]} rotation={[Math.PI / 2, 0, 0]}>
+            <mesh ref={focusRing} material={m.chrome} position={[0, 0, 0.278]} rotation={[Math.PI / 2, 0, 0]}>
               <torusGeometry args={[0.083, 0.006, 12, 64]} />
+            </mesh>
+            <mesh material={lensGlow} position={[0, 0, 0.27]}>
+              <circleGeometry args={[0.07, 48]} />
             </mesh>
             <mesh material={m.lensGlass} position={[0, 0, 0.215]}>
               <sphereGeometry args={[0.11, 48, 24, 0, Math.PI * 2, 0, 0.72]} />

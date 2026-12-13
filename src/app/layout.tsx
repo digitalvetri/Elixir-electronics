@@ -5,6 +5,7 @@ import { Header } from "@/components/site/Header";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { EnquiryProvider } from "@/components/site/enquiry";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Pointer } from "@/components/motion/Pointer";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans">
         <SmoothScroll />
+        <Pointer />
         <EnquiryProvider>
           <Header />
           <main>{children}</main>

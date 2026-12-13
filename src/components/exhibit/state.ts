@@ -17,6 +17,9 @@ export const now = () => performance.now() / 1000;
 /** Lens zoom held by the visitor (click the camera); cleared once scroll moves on a stretch. */
 export const manual = { zoom: false, at: 0 };
 
+/** Pointer resting on the camera: `on` is the raw state, `v` its eased value (0..1), read by the lens and the camera rig. */
+export const hover = { on: false, v: 0 };
+
 /** Drag-to-turn offset added to the product's scripted yaw; it eases back when released. */
 export const drag = { yaw: 0, active: false };
 

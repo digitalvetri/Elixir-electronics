@@ -180,7 +180,7 @@ export function Exhibit() {
 
   return (
     <section ref={root} aria-label={camera.name} className="exhibit relative bg-[#d9d6d0]">
-      <div data-stage className="sticky top-0 h-[100svh] touch-pan-y overflow-hidden">
+      <div data-stage data-cursor="Rotate" className="sticky top-0 h-[100svh] touch-pan-y overflow-hidden">
         {/* poster: shown while the stage loads, and kept when WebGL is not available */}
         <div
           className="absolute inset-0 bg-cover bg-center transition-opacity duration-700"

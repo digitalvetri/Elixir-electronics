@@ -55,7 +55,7 @@ export default function AboutPage() {
           </dl>
         </div>
         <div className="mt-12">
-          <Button href="/contact" variant="navy">
+          <Button href="/contact" variant="navy" arrow>
             Visit or call us
           </Button>
         </div>

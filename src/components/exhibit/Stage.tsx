@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { camera } from "./data";
 import { DomeCamera } from "./products/DomeCamera";
 import { Turntable, fx, revealAmount } from "./rig";
-import { drag, ex, now, toggleZoom } from "./state";
+import { drag, ex, hover, now, toggleZoom } from "./state";
 import { poseAt, type Pose } from "./timeline";
 
 const FLOOR = -1.45;
@@ -106,8 +106,10 @@ function CameraRig({ parallax }: { parallax: boolean }) {
     const k = 1 - Math.exp(-dt * 2.2);
     pt.sx += (pt.x - pt.sx) * k;
     pt.sy += (pt.y - pt.sy) * k;
-    const az = pose.az + (parallax ? pt.sx * 0.035 : 0);
-    const el = pose.elev + (parallax ? -pt.sy * 0.025 : 0);
+    // resting on the camera turns the view a little further toward the pointer
+    const lean = 1 + hover.v * 1.6;
+    const az = pose.az + (parallax ? pt.sx * 0.035 * lean : 0);
+    const el = pose.elev + (parallax ? -pt.sy * 0.025 * lean : 0);
     cam.position.set(pose.tx + Math.sin(az) * Math.cos(el) * pose.dist, pose.ty + Math.sin(el) * pose.dist, Math.cos(az) * Math.cos(el) * pose.dist);
     cam.lookAt(pose.tx, pose.ty, 0);
 
@@ -139,7 +141,17 @@ function Product() {
     toggleZoom();
   };
   return (
-    <group onClick={click} onPointerOver={() => (document.body.style.cursor = "pointer")} onPointerOut={() => (document.body.style.cursor = "")}>
+    <group
+      onClick={click}
+      onPointerOver={() => {
+        hover.on = true;
+        document.body.style.cursor = "pointer";
+      }}
+      onPointerOut={() => {
+        hover.on = false;
+        document.body.style.cursor = "";
+      }}
+    >
       <Turntable>
         <DomeCamera />
       </Turntable>
