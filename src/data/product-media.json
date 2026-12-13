@@ -412,17 +412,16 @@
     "notes": "",
     "sourceSize": "400x400 png alpha"
   },
-  "zkteco-inbio-460-pro": {
-    "image": "/products/zkteco-inbio-460-pro.webp",
-    "image2": "/products/zkteco-inbio-460-pro-2.webp",
+  "zkteco-inbio-460-pro-plus": {
+    "image": "/products/zkteco-inbio-460-pro-plus.webp",
+    "image2": "/products/zkteco-inbio-460-pro-plus-2.webp",
     "width": 500,
     "height": 500,
     "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQBACdASoYABgAPrlMnUunJKMht+gA4BcJaQAAiOYoOGJD3ZucXRpDgAD+9+SC6/INsageTFP7YCipfcCh6bAAAAA=",
     "sourcePage": "https://www.zkteco.in/biometric-control-Panel/InBio-Pro-Plus-Series",
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20240826/inBio-460%20%20Pro%20Plus_500x500.png",
     "sourceImage2": "https://d1agmp9y4cki1i.cloudfront.net/images/20240826/inBio460Pro%20Plus%20Package%20B_500x500.png",
-    "officialName": "InBio 460 Pro Plus (InBio Pro Plus Series)",
-    "substitute": true,
+    "officialName": "InBio 460 Pro Plus",
     "specs": {
       "Operation System": "Linux OS",
       "Total Number of User Capacity": "100,000",
@@ -446,21 +445,19 @@
       "https://d1agmp9y4cki1i.cloudfront.net/files/20240826/ZK_InBio%20Pro%20Plus%20Series_QSG_2024.pdf",
       "https://d1agmp9y4cki1i.cloudfront.net/files/20240826/ZK_InBio%20Pro%20Plus%20Series_User%20Manual_2024.pdf"
     ],
-    "notes": "zkteco.in no longer lists the InBio 460 Pro; the current model is the InBio Pro Plus Series (160/260/460 Pro Plus). Specs on the page are for the whole series; the 460 Pro Plus is the 4-door model.",
     "sourceSize": "500x500 png alpha",
     "source2Size": "500x500 png alpha"
   },
-  "zkteco-c3-200": {
-    "image": "/products/zkteco-c3-200.webp",
-    "image2": "/products/zkteco-c3-200-2.webp",
+  "zkteco-c3-200-plus": {
+    "image": "/products/zkteco-c3-200-plus.webp",
+    "image2": "/products/zkteco-c3-200-plus-2.webp",
     "width": 500,
     "height": 500,
     "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwBACdASoYABgAPtFQo0uoJCMht/VYAQAaCWkAAC32bt5Vllw8TpopiPU2sTEAAP72BTPs48rWv0/KBmEjF0CxOA3gA4vzt5Vps5GAsXo5dlybVXjf0FzvHcQcvR2AAAA=",
     "sourcePage": "https://www.zkteco.in/rfid-access-control-Panel/C3-Plus-Series",
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20250701/C3-200%20Plus-01.jpg",
     "sourceImage2": "https://d1agmp9y4cki1i.cloudfront.net/images/20250701/C3-400%20Plus-A.jpg",
-    "officialName": "C3-200 Plus (C3 Plus Series)",
-    "substitute": true,
+    "officialName": "C3-200 Plus",
     "specs": {
       "Model": "C3-100 Plus; C3-200 Plus; C3-400 Plus",
       "Card Capacity": "100,000 (1:N) (Standard)",
@@ -487,12 +484,11 @@
     "datasheets": [
       "https://d1agmp9y4cki1i.cloudfront.net/files/20250702/C3%20Plus%20Series_Datasheet_2024.pdf"
     ],
-    "notes": "zkteco.in lists only the C3 Plus Series (C3-100/200/400 Plus), which replaces the original C3-200. Specs are for the series; C3-200 Plus is the 2-door model.",
     "sourceSize": "500x500 jpeg",
     "source2Size": "800x460 jpeg"
   },
-  "zkteco-proface-x": {
-    "image": "/products/zkteco-proface-x.webp",
+  "zkteco-probio-plus": {
+    "image": "/products/zkteco-probio-plus.webp",
     "image2": null,
     "width": 500,
     "height": 500,
@@ -500,8 +496,7 @@
     "sourcePage": "https://www.zkteco.in/visiblie_light/ProBio-Plus-Series1",
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20240801/MicrosoftTeams-image%20-%202024-02-08T105222.615.png",
     "sourceImage2": null,
-    "officialName": "ProBio Plus Series",
-    "substitute": true,
+    "officialName": "ProBio Plus",
     "specs": {
       "Display": "4\"@ TFT Color Touch LED Screen (480*800)",
       "Camera": "Binocular Camera @ 2MP",
@@ -538,7 +533,6 @@
     "datasheets": [
       "https://d1agmp9y4cki1i.cloudfront.net/files/20260617/ProBio%20Plus%20Series_2026_upp%201.pdf"
     ],
-    "notes": "ProFace X is not listed on zkteco.in. The closest current ZKTeco face + fingerprint access-control terminal is the ProBio Plus Series (ProBio Plus / -QR / -RFID). Only one gallery image is published.",
     "sourceSize": "500x500 png alpha"
   },
   "essl-inbio-260": {
@@ -589,17 +583,16 @@
     "notes": "",
     "sourceSize": "400x400 png alpha"
   },
-  "zkteco-fbl5000": {
-    "image": "/products/zkteco-fbl5000.webp",
-    "image2": "/products/zkteco-fbl5000-2.webp",
+  "zkteco-fbl500": {
+    "image": "/products/zkteco-fbl500.webp",
+    "image2": "/products/zkteco-fbl500-2.webp",
     "width": 500,
     "height": 500,
     "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwBACdASoYABgAPrVKnUunJKKht+gA4BaJaQAAiO9snLxiKQQizb2kvUG4AAD++LmFjIb4Ak3OLkQPQpx0n6TAA1HUXsdlxsQXn8VwLNfmFCAAAAA=",
     "sourcePage": "https://www.zkteco.in/flap-barrier/FBL500",
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20240612/FBL_500.png",
     "sourceImage2": "https://d1agmp9y4cki1i.cloudfront.net/images/20240612/FBL_500_01.png",
-    "officialName": "FBL500 Series",
-    "substitute": true,
+    "officialName": "FBL500 flap barrier",
     "specs": {
       "Model Name": "FBL500",
       "Barrier Material": "Acrylic",
@@ -636,12 +629,11 @@
       "https://d1agmp9y4cki1i.cloudfront.net/files/20240925/FBL500%20Data%20Sheet.pdf",
       "https://d1agmp9y4cki1i.cloudfront.net/files/20250529/FBL500%20Series_User%20Manual_2024%201.pdf"
     ],
-    "notes": "FBL5000 is not listed on zkteco.in (returns 500). Closest current single-lane flap barrier from ZKTeco India is the FBL500 Series; FBL700 Series and Saturn-F1000 are the other options.",
     "sourceSize": "500x500 png alpha",
     "source2Size": "500x500 png alpha"
   },
-  "zkteco-ts1000-pro": {
-    "image": "/products/zkteco-ts1000-pro.webp",
+  "zkteco-ts1000-plus": {
+    "image": "/products/zkteco-ts1000-plus.webp",
     "image2": null,
     "width": 500,
     "height": 500,
@@ -649,8 +641,7 @@
     "sourcePage": "https://www.zkteco.in/tripod-turnstile/TS1000-Plus-Series",
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20240627/TS1000%20plus%20series_500x500.png",
     "sourceImage2": null,
-    "officialName": "TS1000 Plus Series",
-    "substitute": true,
+    "officialName": "TS1000 Plus tripod turnstile",
     "specs": {
       "Model Name": "TS1000 Plus Series",
       "Accessibility": "Wireless Remote Control, Wired Remote Control, QR reader",
@@ -702,7 +693,6 @@
       "https://d1agmp9y4cki1i.cloudfront.net/files/20250529/TS1000%20Plus%26TS2000%20Plus%20series%20User%20Manual_2025.pdf",
       "https://d1agmp9y4cki1i.cloudfront.net/files/20250529/TS1000%C2%A0Plus%C2%A0series_Installation%20Guide_2025.pdf"
     ],
-    "notes": "TS1000 Pro is not listed on zkteco.in. The current vertical tripod turnstile is the TS1000 Plus Series (TS1011 Plus / TS1022 Plus). Only a 500x500 image is published.",
     "sourceSize": "500x500 png alpha"
   },
   "zkteco-bg300": {
@@ -745,17 +735,16 @@
     "sourceSize": "1024x829 png alpha",
     "source2Size": "1024x829 png alpha"
   },
-  "zkteco-lpr-camera": {
-    "image": "/products/zkteco-lpr-camera.webp",
-    "image2": "/products/zkteco-lpr-camera-2.webp",
+  "zkteco-lrm300": {
+    "image": "/products/zkteco-lrm300.webp",
+    "image2": "/products/zkteco-lrm300-2.webp",
     "width": 522,
     "height": 395,
     "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAwCdASoYABIAPtFWpEuoJKOhsAgBABoJaQAAW+wEvxFlkiRGtwAA/vYC/X/tob5EiOlNZAAAAA==",
     "sourcePage": "https://www.zkteco.in/number-plate-recognition/LRM300",
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20260625/LRM300.png",
     "sourceImage2": "https://d1agmp9y4cki1i.cloudfront.net/images/20260625/LRM300-2.png",
-    "officialName": "LRM300",
-    "substitute": true,
+    "officialName": "LRM300 licence plate camera",
     "specs": {
       "Platform": "HiCV500",
       "Classification": "License plate number",
@@ -798,12 +787,11 @@
       "https://d1agmp9y4cki1i.cloudfront.net/files/20260625/LRM300_Leaflet_2026.pdf",
       "https://d1agmp9y4cki1i.cloudfront.net/files/20260625/LRM300_User%20Manual_V1.0_2026.pdf"
     ],
-    "notes": "LPRC300 is not listed on zkteco.in. LRM300 is ZKTeco India's current licence-plate-recognition camera (supported region: India); LPRS1000 is the older 2 MP model.",
     "sourceSize": "522x395 png alpha",
     "source2Size": "400x230 png alpha"
   },
-  "essl-tk-series-turnstile": {
-    "image": "/products/essl-tk-series-turnstile.webp",
+  "essl-fb-e-1000": {
+    "image": "/products/essl-fb-e-1000.webp",
     "image2": null,
     "width": 400,
     "height": 400,
@@ -811,8 +799,7 @@
     "sourcePage": "https://esslsecurity.com/flapbarriers/fb-e-1000",
     "sourceImage": "https://media.esslsecurity.com/media/FlapBarriers/FB-E-1000.png",
     "sourceImage2": null,
-    "officialName": "FB-E-1000",
-    "substitute": true,
+    "officialName": "FB-E-1000 flap barrier",
     "specs": {
       "Material": "2.0mm SUS304",
       "Size": "1200*280*980mm",
@@ -845,11 +832,10 @@
       "https://media.esslsecurity.com/media/FlapBarriers/FB-E-1000_single_lane-Civil_Drawing.pdf",
       "https://media.esslsecurity.com/media/FlapBarriers/Flap_barrier_user_manual.pdf"
     ],
-    "notes": "eSSL does not sell a \"TK-series\" flap barrier; its TK-300/400/600 are bollards. The FB-E-1000 is eSSL's entry flap barrier (FB-E-1200, FB-E-2000 Series and FB-Y-1000 are alternatives).",
     "sourceSize": "400x400 png"
   },
-  "zkteco-dome-4mp": {
-    "image": "/products/zkteco-dome-4mp.webp",
+  "zkteco-dl-854n28b-e3": {
+    "image": "/products/zkteco-dl-854n28b-e3.webp",
     "image2": null,
     "width": 500,
     "height": 500,
@@ -857,7 +843,7 @@
     "sourcePage": "https://www.zkteco.in/4MP/DL-854N28B-E3",
     "sourceImage": "https://new-website-file.s3.ap-southeast-1.amazonaws.com/images/20211221/aa4ca3a151cd6f70257a81c8e5c17ff5.png",
     "sourceImage2": null,
-    "officialName": "DL-854N28B-E3 (BioPro 4MP IP dome)",
+    "officialName": "DL-854N28B-E3 4 MP dome camera",
     "substitute": false,
     "specs": {
       "Model": "DL-854N28B-E3",
@@ -933,11 +919,10 @@
     "features": [],
     "description": "",
     "datasheets": [],
-    "notes": "Catalogue entry is generic; mapped to the only 4 MP IP dome camera listed on zkteco.in. The detail page has no gallery, so the listing thumbnail is the only official image.",
     "sourceSize": "500x500 png alpha"
   },
-  "zkteco-bullet-5mp": {
-    "image": "/products/zkteco-bullet-5mp.webp",
+  "zkteco-bl-52t28l": {
+    "image": "/products/zkteco-bl-52t28l.webp",
     "image2": null,
     "width": 466,
     "height": 466,
@@ -945,8 +930,7 @@
     "sourcePage": "https://www.zkteco.in/4MP/747",
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20230904/BL-52T28L.png",
     "sourceImage2": null,
-    "officialName": "BL-52T28L (4 MP IP bullet)",
-    "substitute": true,
+    "officialName": "BL-52T28L 2 MP bullet camera",
     "specs": {
       "Compression": "H.265+/H.265/H.264+/H.264",
       "Anti-flicker": "Supported",
@@ -984,37 +968,18 @@
     ],
     "description": "W series IP cameras are high cost efficient solution which powered by smart H.265+ and advanced cutting-edge Sony sensor for video monitoring. It delivers crystal clear images and industry-leading IVA smart event. Cloud function is built-in for every single device, which are more convenient and flexible for realtime and remote viewing.",
     "datasheets": [],
-    "notes": "zkteco.in lists no 5 MP IP camera (the 5MP category is empty). The closest bullet camera is the 4 MP BL-52T28L.",
     "sourceSize": "466x466 png alpha"
   },
-  "essl-nvr-16ch": {
-    "image": null,
-    "image2": null,
-    "width": null,
-    "height": null,
-    "blur": null,
-    "sourcePage": null,
-    "sourceImage": null,
-    "sourceImage2": null,
-    "officialName": null,
-    "substitute": false,
-    "specs": {},
-    "features": [],
-    "description": "",
-    "datasheets": [],
-    "notes": "Neither esslsecurity.com nor zkteco.in lists any NVR or CCTV recorder (eSSL has no CCTV category; ZKTeco India lists only IP cameras). No official image or specs available."
-  },
-  "zkteco-al40b": {
-    "image": "/products/zkteco-al40b.webp",
-    "image2": "/products/zkteco-al40b-2.webp",
+  "zkteco-tl300z": {
+    "image": "/products/zkteco-tl300z.webp",
+    "image2": "/products/zkteco-tl300z-2.webp",
     "width": 500,
     "height": 500,
     "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQBACdASoYABgAPrVKnUunJCMht+gA4BaJZwAAiExbQC+CxIIVHuEjM+3QAP74sszve72ZM6mQGwO/V91lTw3HgETx5rkXJY0KAAAA",
     "sourcePage": "https://www.zkteco.in/wireless-iot-lock/TL300Z",
     "sourceImage": "https://new-website-file.s3.ap-southeast-1.amazonaws.com/images/20211214/d4a81a84e745ca4850fda70d7de14ec0.png",
     "sourceImage2": "https://new-website-file.s3.ap-southeast-1.amazonaws.com/images/20211214/f3290ccb64210676b0891fefee4dd780.png",
-    "officialName": "TL300Z",
-    "substitute": true,
+    "officialName": "TL300Z smart lock",
     "specs": {
       "Case Material": "Zinc Alloy",
       "Identification Mode": "Smart Phone, Fingerprint, Passcode and Card",
@@ -1031,11 +996,10 @@
       "Certifications": "CE-RED, FCC ID"
     },
     "features": [],
-    "description": "TL300Z is an advanced fingerprint keypad smart lock with Zigbee communication. With the robust Zinc Alloy casing and multiple locking mechanisms, it provides security performance in all aspects. The additional Zigbee Gateway allows you to unlock the door lock remotely, check the log history, share the temporary or dynamic passcode, and modify the lock’s features via ZSmart App, which is a new mobile application for the smart home system. With its powerful and smart core, you can receive real-time notifications of low battery, illegal verification attempts, hijack alarm of family members, offline status, and so on. Besides, you can customize conditions to trigger some messages or actions, such as launching a scenario configured when a family member arrives at home. TL300Z will be a perfect choice for private houses, superior apartments, and short-term rental, bringing clients more secure and convenient smart daily lives.0Z is an advanced fingerprint keypad smart lock with Zigbee communication. With the robust Zinc Alloy casing and multiple locking mechanisms, it provides security performance in all aspects. The additional Zigbee Gateway allows you to unlock the door lock remotely, check the log history, share the temporary or dynamic passcode, and modify the lock’s features via ZSmart App, which is a new mobile application for the smart home system. With its powerful and smart core, you can receive real-time notifications of low battery, illegal verification attempts, hijack alarm of family members, offline status, and so on. Besides, you can customize conditions to trigger some messages or actions, such as launching a scenario configured when a family member arrives at home. TL300Z will be a perfect choice for private houses, superior apartments, and short-term rental, bringing clients more secure and convenient smart daily lives.",
+    "description": "TL300Z is an advanced fingerprint keypad smart lock with Zigbee communication. With the robust Zinc Alloy casing and multiple locking mechanisms, it provides security performance in all aspects. The additional Zigbee Gateway allows you to unlock the door lock remotely, check the log history, share the temporary or dynamic passcode, and modify the lock’s features via ZSmart App, which is a new mobile application for the smart home system. With its powerful and smart core, you can receive real-time notifications of low battery, illegal verification attempts, hijack alarm of family members, offline status, and so on. Besides, you can customize conditions to trigger some messages or actions, such as launching a scenario configured when a family member arrives at home. TL300Z will be a perfect choice for private houses, superior apartments, and short-term rental, bringing clients more secure and convenient smart daily lives.",
     "datasheets": [
       "https://d1agmp9y4cki1i.cloudfront.net/files/20231011/TL300Z.pdf"
     ],
-    "notes": "AL40B is not listed on zkteco.in. The closest current ZKTeco fingerprint + keypad + card lever smart lock is the TL300Z (zinc alloy, Zigbee gateway optional).",
     "sourceSize": "500x500 png",
     "source2Size": "500x500 png"
   },
@@ -1114,17 +1078,16 @@
     "sourceSize": "500x500 png alpha",
     "source2Size": "400x230 png alpha"
   },
-  "zkteco-zk-d3180s": {
-    "image": "/products/zkteco-zk-d3180s.webp",
-    "image2": "/products/zkteco-zk-d3180s-2.webp",
+  "zkteco-zk-d3180v": {
+    "image": "/products/zkteco-zk-d3180v.webp",
+    "image2": "/products/zkteco-zk-d3180v-2.webp",
     "width": 500,
     "height": 500,
     "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwBACdASoYABgAPrlQnkunJSMht+gA4BcJZwAAhvWfMsOYZhczk2ZsKtE3oAD+9/Eg+HRB10cU5PbbHQ9hV+va7XK4Pz0i4WfuDnsXGSPCYmoJwAA=",
     "sourcePage": "https://www.zkteco.in/walk-through-metal-detector/ZK-D3180-V",
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20260105/ZK-D3180_1.png",
     "sourceImage2": "https://d1agmp9y4cki1i.cloudfront.net/images/20260105/ZK-D3180_2.png",
-    "officialName": "ZK-D3180V",
-    "substitute": true,
+    "officialName": "ZK-D3180V walk-through metal detector",
     "specs": {
       "Display": "7-inch LCD color screen (800 × 480)",
       "Physical Keypad": "5 function keys",
@@ -1150,7 +1113,6 @@
     "datasheets": [
       "https://d1agmp9y4cki1i.cloudfront.net/files/20260105/ZK-3180V_Datasheet_20250210.pdf"
     ],
-    "notes": "ZK-D3180S is not listed on zkteco.in; the current 18-zone walk-through detector is the ZK-D3180V.",
     "sourceSize": "500x500 jpeg",
     "source2Size": "500x500 jpeg"
   },
@@ -1183,17 +1145,16 @@
     "sourceSize": "500x500 png alpha",
     "source2Size": "400x230 png alpha"
   },
-  "zkteco-blade-5030": {
-    "image": "/products/zkteco-blade-5030.webp",
-    "image2": "/products/zkteco-blade-5030-2.webp",
+  "zkteco-zkx5030c": {
+    "image": "/products/zkteco-zkx5030c.webp",
+    "image2": "/products/zkteco-zkx5030c-2.webp",
     "width": 500,
     "height": 500,
     "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQBACdASoYABgAPr1QnUunJSKht/qoAOAXiWkAAFu1qaTdeTOQ4ex0RUar0y9QAAD+9+enqBXQP2RHQtwf0hIwrcWhfmBWFqcvgG0yS5HoEnBZuHbjB4wgAAA=",
     "sourcePage": "https://www.zkteco.in/x-ray-baggage-scanner/ZKX5030C",
     "sourceImage": "https://new-website-file.s3.ap-southeast-1.amazonaws.com/images/20211217/6328d0648f4803deea2e9aa55c6b3d8a.png",
     "sourceImage2": "https://new-website-file.s3.ap-southeast-1.amazonaws.com/images/20211217/4d6a9663cb6f56302e821c3767f4ac7e.png",
-    "officialName": "ZKX5030C",
-    "substitute": true,
+    "officialName": "ZKX5030C X-ray baggage scanner",
     "specs": {
       "Conveyor Speed": "0.20 m/s",
       "Height of Transmission Belt": "730 mm",
@@ -1218,7 +1179,6 @@
       "https://d1agmp9y4cki1i.cloudfront.net/files/20230404/x-ray%2Buser%2Bmanual%2B2018.1.13%5BUPDATED%5D.pdf",
       "https://d1agmp9y4cki1i.cloudfront.net/files/20250603/ZK_X-Ray%20Inspection%20System_User%20Manual_EN_ZKX_6040_4233A_100100%20v3.4_2024.pdf"
     ],
-    "notes": "BLADE5030 is not listed on zkteco.in. The equivalent 500 x 300 mm tunnel dual-energy baggage scanner is the ZKX5030C (ZKX5030A is the single-energy version). Gallery order swapped: the larger photo is used as primary.",
     "sourceSize": "500x500 png alpha",
     "source2Size": "400x230 png alpha"
   },
@@ -1248,9 +1208,9 @@
     "notes": "esslsecurity.com has no product page for eTimeTrackLite, only the software download listing (Desktop 12.2, Web 12.2, BIO-Server 3.0) and a category tile image. etimetracklite.com is not reachable from this session.",
     "sourceSize": "400x400 jpeg"
   },
-  "zkteco-zkbio-time": {
-    "image": "/products/zkteco-zkbio-time.webp",
-    "image2": "/products/zkteco-zkbio-time-2.webp",
+  "zkteco-zkbio-time-cloud": {
+    "image": "/products/zkteco-zkbio-time-cloud.webp",
+    "image2": "/products/zkteco-zkbio-time-cloud-2.webp",
     "width": 720,
     "height": 720,
     "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoYABgAPslSoUunpKMht/VYAPAZCWkAAD5UW0YpK47jBCkuIAD+8RYnCY7AtzMDRjb4622IDZibMqKpc/iKyffToAs9/BRioAAAAA==",
@@ -1258,7 +1218,6 @@
     "sourceImage": "https://d1agmp9y4cki1i.cloudfront.net/images/20260930/Biotime_001_update.jpg",
     "sourceImage2": "https://d1agmp9y4cki1i.cloudfront.net/images/20261208/cloud%20logo.jpg",
     "officialName": "ZKBio Time Cloud",
-    "substitute": true,
     "specs": {},
     "features": [
       "Cloud-based time and attendance hosted on AWS, with PC and smart-device logins",
@@ -1271,13 +1230,12 @@
       "https://d1agmp9y4cki1i.cloudfront.net/files/20260930/ZKBio%20Time%20Cloud%20User%20Manual_2026_.pdf",
       "https://d1agmp9y4cki1i.cloudfront.net/files/20261015/ZK_BioTime%20Cloud%202.0_Datasheet_2026.pdf"
     ],
-    "notes": "On-premise ZKBio Time is not listed on zkteco.in; the current offering is ZKBio Time Cloud (easy TimePro is the on-premise alternative). Images are a logo tile and dashboard screenshots. Gallery order swapped: the larger photo is used as primary.",
     "sourceSize": "720x720 jpeg",
     "source2Size": "500x500 jpeg"
   },
-  "zkteco-zkbio-access": {
-    "image": "/products/zkteco-zkbio-access.webp",
-    "image2": "/products/zkteco-zkbio-access-2.webp",
+  "zkteco-zkbio-cvsecurity": {
+    "image": "/products/zkteco-zkbio-cvsecurity.webp",
+    "image2": "/products/zkteco-zkbio-cvsecurity-2.webp",
     "width": 960,
     "height": 540,
     "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoYAA0APtFWpEuoJKOhsAgBABoJagCdACHXT+mRlHYQAP72jcxCCWmHWoJpO2WXCZG1UtNepXRtqLlmv0T1seClIOvCmqkBzaRl9KQrx98UHBDbIAA=",
@@ -1285,7 +1243,6 @@
     "sourceImage": "https://new-website-file.s3.ap-southeast-1.amazonaws.com/images/20220427/fd2db4b8eea9a44436839edb69162c52.jpg",
     "sourceImage2": "https://d1agmp9y4cki1i.cloudfront.net/images/20240319/MicrosoftTeams-image%20-%202024-03-19T183223.721.png",
     "officialName": "ZKBio CVSecurity",
-    "substitute": true,
     "specs": {
       "Current Version": "ZKBio CVSecurity 6.9.0_R_x64",
       "Server-Side": "Windows7/8/10/11, Windows Server 2008/2012/2016/2019/2022/2025",
@@ -1329,7 +1286,6 @@
       "https://d1agmp9y4cki1i.cloudfront.net/files/20260901/ZKBio%20CVSecurity%20V6.8.2_Release%20Notes_2026.pdf",
       "https://d1agmp9y4cki1i.cloudfront.net/files/20260901/ZKBioCVSecurity%206.8.0%20User%20Manual.pdf"
     ],
-    "notes": "ZKBio Access has been superseded by ZKBio CVSecurity, the only access-control platform listed on zkteco.in. Images are a logo tile and screenshots. Gallery order swapped: the larger photo is used as primary.",
     "sourceSize": "960x540 jpeg",
     "source2Size": "270x270 jpeg"
   }

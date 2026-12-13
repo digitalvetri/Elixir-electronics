@@ -60,45 +60,45 @@
    "height": 455
   }
  },
- "zkteco-blade-5030": {
+ "zkteco-zkx5030c": {
   "second": {
-   "src": "/products/stage/zkteco-blade-5030-2.webp",
+   "src": "/products/stage/zkteco-zkx5030c-2.webp",
    "width": 278,
    "height": 201
   },
   "first": {
-   "src": "/products/stage/zkteco-blade-5030.webp",
+   "src": "/products/stage/zkteco-zkx5030c.webp",
    "width": 476,
    "height": 343
   }
  },
- "zkteco-dome-4mp": {
+ "zkteco-dl-854n28b-e3": {
   "first": {
-   "src": "/products/stage/zkteco-dome-4mp.webp",
+   "src": "/products/stage/zkteco-dl-854n28b-e3.webp",
    "width": 269,
    "height": 242
   }
  },
- "zkteco-fbl5000": {
+ "zkteco-fbl500": {
   "second": {
-   "src": "/products/stage/zkteco-fbl5000-2.webp",
+   "src": "/products/stage/zkteco-fbl500-2.webp",
    "width": 381,
    "height": 395
   },
   "first": {
-   "src": "/products/stage/zkteco-fbl5000.webp",
+   "src": "/products/stage/zkteco-fbl500.webp",
    "width": 353,
    "height": 358
   }
  },
- "zkteco-inbio-460-pro": {
+ "zkteco-inbio-460-pro-plus": {
   "second": {
-   "src": "/products/stage/zkteco-inbio-460-pro-2.webp",
+   "src": "/products/stage/zkteco-inbio-460-pro-plus-2.webp",
    "width": 379,
    "height": 278
   },
   "first": {
-   "src": "/products/stage/zkteco-inbio-460-pro.webp",
+   "src": "/products/stage/zkteco-inbio-460-pro-plus.webp",
    "width": 408,
    "height": 222
   }
@@ -115,9 +115,9 @@
    "height": 436
   }
  },
- "zkteco-proface-x": {
+ "zkteco-probio-plus": {
   "first": {
-   "src": "/products/stage/zkteco-proface-x.webp",
+   "src": "/products/stage/zkteco-probio-plus.webp",
    "width": 206,
    "height": 428
   }
@@ -146,9 +146,9 @@
    "height": 405
   }
  },
- "zkteco-ts1000-pro": {
+ "zkteco-ts1000-plus": {
   "first": {
-   "src": "/products/stage/zkteco-ts1000-pro.webp",
+   "src": "/products/stage/zkteco-ts1000-plus.webp",
    "width": 311,
    "height": 377
   }
