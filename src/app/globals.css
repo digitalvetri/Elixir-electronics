@@ -502,26 +502,38 @@ body {
 /* ZKTeco's photo of the camera: slides in, then pivots on its wall mount */
 .hero-photo {
   position: absolute;
-  right: max(1rem, calc((100vw - 1320px) / 2));
-  top: calc(50% - 11vw);
-  width: min(46vw, 760px);
-  perspective: 1400px;
+  /* leave room on the right so the camera can still be seen when it turns that way */
+  right: calc(max(1rem, (100vw - 1320px) / 2) + 7vw);
+  top: calc(50% - 9vw);
+  width: min(37vw, 610px);
+  aspect-ratio: 1128 / 574;
   pointer-events: none;
   will-change: transform;
+  filter: drop-shadow(0 30px 30px rgb(6 42 51 / 0.15)) drop-shadow(0 6px 8px rgb(6 42 51 / 0.1));
 }
-.hero-photo-tilt {
-  position: relative;
-  /* the wall mount, so turning looks like the camera panning on its bracket */
-  transform-origin: 90% 40%;
-  transform-style: preserve-3d;
+/* The photo is split in two: the wall mount stays put, the body turns on its ball joint */
+.hero-photo img,
+.hero-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-body {
+  transform-origin: 79.8% 39.4%;
   will-change: transform;
 }
 .hero-photo img {
   display: block;
-  width: 100%;
-  height: auto;
   user-select: none;
-  filter: drop-shadow(0 34px 34px rgb(6 42 51 / 0.16)) drop-shadow(0 6px 8px rgb(6 42 51 / 0.1));
+}
+/* Brand mark, flipped back when the body is shown from its other side so it stays readable */
+.hero-photo .hero-logo {
+  inset: auto;
+  left: 29.6%;
+  top: 52.26%;
+  width: 11%;
+  height: 11.15%;
 }
 /* Glint over the lens while it focuses */
 .hero-lens {
@@ -538,9 +550,9 @@ body {
 }
 @media (orientation: portrait) {
   .hero-photo {
-    right: -4vw;
-    top: calc(60px + 3svh);
-    width: min(76vw, 520px);
+    right: 0;
+    top: calc(60px + 6svh);
+    width: min(62vw, 430px);
   }
 }
 /* Beam from the lens to the focus brackets */
@@ -621,7 +633,7 @@ body {
 /* Phones held sideways: keep the opening within one short screen */
 @media (orientation: landscape) and (max-height: 520px) {
   .hero-cam .hero-copy { max-width: 24rem; }
-  .hero-photo { width: 40vw; top: calc(60px + 4svh); }
+  .hero-photo { width: 32vw; top: calc(60px + 8svh); }
   .hero-cam h1 { font-size: 2.6rem; margin-top: 0.5rem; }
   .hero-cam .hero-lead { margin-top: 0.75rem; font-size: 0.95rem; }
   .hero-cam .hero-stats { display: none; }

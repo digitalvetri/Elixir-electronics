@@ -13,12 +13,17 @@ const PATROL = [
   { x: 0.16, y: 0.7 },
   { x: 0.42, y: 0.22 },
 ];
-/** On upright screens the text fills the lower half, so patrol the space beside the camera. */
+/** On upright screens the text sits below the camera, so patrol beside it: offsets from the ball joint, in screen widths. */
 const PATROL_NARROW = [
-  { x: 0.22, y: 0.32 },
-  { x: 0.5, y: 0.35 },
-  { x: 0.14, y: 0.3 },
+  { x: -0.6, y: 0.1 },
+  { x: -0.32, y: 0.2 },
+  { x: -0.7, y: -0.06 },
 ];
+
+/** Photo pixels (1128 × 574): the ball joint the body turns on, and the lens. */
+const PIVOT = { x: 900 / 1128, y: 226 / 574 };
+/** Direction the body points in the photo, from the ball joint to the lens. */
+const REST = Math.atan2(330 - 226, 130 - 900);
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
@@ -26,13 +31,15 @@ const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 /**
  * Home page opening, built on ZKTeco's own photo of the BL-52T28L bullet camera.
  * The photo slides in, its lens focuses, a beam sweeps the page and the headline
- * appears. Afterwards the camera pivots on its mount towards the pointer (or a
- * finger), its beam meets a set of focus brackets, and it patrols when left alone.
+ * appears. Afterwards the body turns a full circle on its ball joint towards the
+ * pointer (or a finger), its beam meets a set of focus brackets, and it patrols
+ * when left alone. Pointing right, the body rolls over so it never hangs upside down.
  */
 export function CameraHero() {
   const root = useRef<HTMLElement>(null);
   const photo = useRef<HTMLDivElement>(null);
-  const tilt = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const logo = useRef<HTMLImageElement>(null);
   const lens = useRef<HTMLSpanElement>(null);
   const beam = useRef<HTMLDivElement>(null);
   const sweep = useRef<HTMLDivElement>(null);
@@ -46,7 +53,7 @@ export function CameraHero() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ptr = { x: 0.3, y: 0.4, at: -1e9 };
     const aim = { x: 0.7, y: 0.45 };
-    const turn = { yaw: 0, pitch: 0 };
+    const turn = { a: REST, roll: 1, side: 1 };
     const start = performance.now();
     let patrolAt = 0;
     let patrolIx = 0;
@@ -98,6 +105,11 @@ export function CameraHero() {
         setShown(true);
       }
 
+      // The ball joint the body turns on, in section pixels
+      const pr = photo.current?.getBoundingClientRect();
+      const px = pr ? pr.left + pr.width * PIVOT.x - r.left : W * 0.8;
+      const py = pr ? pr.top + pr.height * PIVOT.y - r.top : H * 0.4;
+
       // After the intro: follow the pointer, or patrol when it has been still
       if (t >= 4.3) {
         let tx: number;
@@ -113,8 +125,11 @@ export function CameraHero() {
             patrolIx += 1;
             focusUntil = now + 450;
           }
-          const list = portrait ? PATROL_NARROW : PATROL;
-          const p = list[patrolIx % list.length] ?? list[0]!;
+          let p = PATROL[patrolIx % PATROL.length] ?? PATROL[0]!;
+          if (portrait) {
+            const o = PATROL_NARROW[patrolIx % PATROL_NARROW.length] ?? PATROL_NARROW[0]!;
+            p = { x: (px + o.x * W) / W, y: (py + o.y * W) / H };
+          }
           tx = p.x + (reduced ? 0 : Math.sin(t * 1.5) * 0.01);
           ty = p.y + (reduced ? 0 : Math.cos(t * 1.3) * 0.01);
           label = now < focusUntil ? "Focusing" : "Focus locked";
@@ -132,21 +147,28 @@ export function CameraHero() {
         if (status.current && status.current.textContent !== label) status.current.textContent = label;
       }
 
-      // Pivot the photo on its wall mount towards the aim point
+      // Turn the body on its ball joint towards the aim point, any direction
+      const ease = reduced ? 1 : 0.08;
+      const ax = aim.x * W - px;
+      const ay = aim.y * H - py;
+      if (Math.hypot(ax, ay) > 30) {
+        const d = Math.atan2(ay, ax) - turn.a;
+        turn.a += Math.atan2(Math.sin(d), Math.cos(d)) * ease;
+      }
+      // Facing right, roll the body over its own axis so its top stays up
+      const c = Math.cos(turn.a);
+      if (c > 0.15) turn.side = -1;
+      else if (c < -0.15) turn.side = 1;
+      turn.roll += (turn.side - turn.roll) * (reduced ? 1 : 0.16);
+      if (photo.current) photo.current.style.transform = `translate3d(${(1 - enter) * 70}vw, ${reduced ? 0 : Math.sin(t * 1.2) * 3}px, 0)`;
+      if (body.current) body.current.style.transform = `rotate(${turn.a}rad) scaleY(${turn.roll}) rotate(${-REST}rad)`;
+      if (logo.current) logo.current.style.transform = turn.roll < 0 ? "scaleX(-1)" : "";
+
       const lr = lens.current?.getBoundingClientRect();
       const lx = lr ? lr.left + lr.width / 2 - r.left : W * 0.6;
       const ly = lr ? lr.top + lr.height / 2 - r.top : H * 0.4;
       const dx = aim.x * W - lx;
       const dy = aim.y * H - ly;
-      // The photo already looks left and about 20° down. Turning clockwise about the
-      // mount lifts the lens, so the turn is that resting angle minus the wanted one.
-      const wantPitch = clamp(20 - (Math.atan2(dy, Math.abs(dx) + 1) * 180) / Math.PI, portrait ? -6 : -16, portrait ? 10 : 16);
-      const wantYaw = clamp((dx / W) * 30 + 10, -6, 16);
-      const ease = reduced ? 1 : 0.08;
-      turn.pitch += (wantPitch - turn.pitch) * ease;
-      turn.yaw += (wantYaw - turn.yaw) * ease;
-      if (photo.current) photo.current.style.transform = `translate3d(${(1 - enter) * 70}vw, ${reduced ? 0 : Math.sin(t * 1.2) * 3}px, 0)`;
-      if (tilt.current) tilt.current.style.transform = `rotate(${turn.pitch}deg) rotateY(${turn.yaw}deg)`;
       if (lens.current) lens.current.style.opacity = String(clamp(glint));
 
       // Beam from the lens to the aim point
@@ -181,19 +203,14 @@ export function CameraHero() {
       <div className="hero-cam-glow absolute inset-0 -z-10" aria-hidden />
 
       <div ref={beam} className="hero-beam" aria-hidden />
-      <div ref={photo} className="hero-photo">
-        <div ref={tilt} className="hero-photo-tilt">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco's own cut-out photo */}
-          <img
-            src={assetPath("/hero/zkteco-bl-52t28l.webp")}
-            srcSet={`${assetPath("/hero/zkteco-bl-52t28l-640.webp")} 640w, ${assetPath("/hero/zkteco-bl-52t28l.webp")} 1128w`}
-            sizes="(orientation: portrait) 80vw, 46vw"
-            width={1128}
-            height={574}
-            alt="ZKTeco BL-52T28L outdoor bullet camera"
-            fetchPriority="high"
-            draggable={false}
-          />
+      <div ref={photo} className="hero-photo" role="img" aria-label="ZKTeco BL-52T28L outdoor bullet camera">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco's own photo, wall mount */}
+        <img src={assetPath("/hero/bl-mount.webp")} srcSet={`${assetPath("/hero/bl-mount-640.webp")} 640w, ${assetPath("/hero/bl-mount.webp")} 1128w`} sizes="(orientation: portrait) 62vw, 37vw" width={1128} height={574} alt="" draggable={false} />
+        <div ref={body} className="hero-body">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco's own photo, camera body */}
+          <img src={assetPath("/hero/bl-body.webp")} srcSet={`${assetPath("/hero/bl-body-640.webp")} 640w, ${assetPath("/hero/bl-body.webp")} 1128w`} sizes="(orientation: portrait) 62vw, 37vw" width={1128} height={574} alt="" fetchPriority="high" draggable={false} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export; brand mark from the same photo */}
+          <img ref={logo} src={assetPath("/hero/bl-logo.webp")} className="hero-logo" width={124} height={64} alt="" draggable={false} />
           <span ref={lens} className="hero-lens" aria-hidden />
         </div>
       </div>
