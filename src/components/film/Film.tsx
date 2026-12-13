@@ -4,7 +4,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { Arrow } from "@/components/site/Buttons";
 import { assetPath } from "@/data/media";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -128,26 +127,6 @@ export function Film() {
       if (card.current) card.current.style.pointerEvents = c > 0.5 ? "auto" : "none";
     };
 
-    // the view leans a little toward the pointer, as if the visitor stepped to one side
-    const lean = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
-    const toX = gsap.quickTo(cv, "x", { duration: 1.2, ease: "power3.out" });
-    const toY = gsap.quickTo(cv, "y", { duration: 1.2, ease: "power3.out" });
-    const stage = cv.parentElement;
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      toX(-(e.clientX / window.innerWidth - 0.5) * 16);
-      toY(-(e.clientY / window.innerHeight - 0.5) * 10);
-    };
-    const onLeave = () => {
-      toX(0);
-      toY(0);
-    };
-    if (lean && stage) {
-      gsap.set(cv, { scale: 1.02 });
-      stage.addEventListener("pointermove", onMove, { passive: true });
-      stage.addEventListener("pointerleave", onLeave);
-    }
-
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top top",
@@ -160,8 +139,6 @@ export function Film() {
     const ro = new ResizeObserver(size);
     ro.observe(cv);
     return () => {
-      stage?.removeEventListener("pointermove", onMove);
-      stage?.removeEventListener("pointerleave", onLeave);
       alive = false;
       ro.disconnect();
       st.kill();
@@ -170,7 +147,7 @@ export function Film() {
 
   return (
     <section ref={root} className="film relative" aria-label="The ZKTeco 4 MP dome camera">
-      <div className="sticky top-0 h-svh overflow-hidden bg-[#d9d6d0] text-[#1d1b18]" data-cursor="Scroll">
+      <div className="sticky top-0 h-svh overflow-hidden bg-[#d9d6d0] text-[#1d1b18]">
         <picture>
           <source media={PORTRAIT} srcSet={frameUrl("mob", 0)} />
           <img src={frameUrl("desk", 0)} alt="" className="absolute inset-0 size-full object-cover" fetchPriority="high" />
@@ -224,9 +201,8 @@ export function Film() {
             <li>PoE or 12 V DC</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Link href="/quote" data-magnetic className="btn btn-solid relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-[#1d1b18] px-5 text-[14px] font-semibold text-[#f4f1ea] hover:bg-black">
-              <span className="relative z-[1]">Get a quote</span>
-              <Arrow />
+            <Link href="/quote" className="inline-flex h-11 items-center rounded-full bg-[#1d1b18] px-5 text-[14px] font-semibold text-[#f4f1ea] transition-colors hover:bg-black">
+              Get a quote
             </Link>
             <Link href="/products/video-surveillance/zkteco-dome-4mp" className="inline-flex h-11 items-center rounded-full border border-[#1d1b18]/25 px-5 text-[14px] font-semibold transition-colors hover:border-[#1d1b18]">
               See the camera

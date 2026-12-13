@@ -98,24 +98,16 @@ export function AddToEnquiry({ slug, className = "" }: { slug: string; className
       type="button"
       onClick={() => (inList ? remove(slug) : add(slug))}
       aria-pressed={inList}
-      className={`btn enq inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium ${
+      className={`inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
         inList ? "border-mist bg-mist text-ink hover:bg-white" : "border-line-strong text-mist hover:border-white hover:bg-white/5"
       } ${className}`}
     >
       {inList ? (
         <>
-          <svg key="in" viewBox="0 0 16 16" className="ic-check size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" pathLength={1} />
-          </svg>
-          In your quote list
+          <span className="inline-block size-2 rounded-full bg-granted led" aria-hidden /> In your quote list
         </>
       ) : (
-        <>
-          <svg key="out" viewBox="0 0 16 16" className="ic-plus size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-            <path d="M8 3v10M3 8h10" />
-          </svg>
-          Add to quote list
-        </>
+        "Add to quote list"
       )}
     </button>
   );

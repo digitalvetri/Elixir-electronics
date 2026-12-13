@@ -110,7 +110,7 @@ export default async function ProductPage({ params }: Props) {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={wa} external arrow>
+            <Button href={wa} external>
               <WhatsAppIcon /> Get a quote on WhatsApp
             </Button>
             <AddToEnquiry slug={p.slug} />

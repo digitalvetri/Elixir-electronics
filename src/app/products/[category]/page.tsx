@@ -51,7 +51,7 @@ export default async function CategoryPage({ params }: Props) {
               {list.length} {list.length === 1 ? "model" : "models"} from {brands.join(" and ")}
             </p>
             <div className="mt-8">
-              <Button href={whatsappLink(`Hello ${site.name}, I need help choosing a ${c.name.toLowerCase()} system for my site.`)} external arrow>
+              <Button href={whatsappLink(`Hello ${site.name}, I need help choosing a ${c.name.toLowerCase()} system for my site.`)} external>
                 <WhatsAppIcon /> Ask which model fits
               </Button>
             </div>

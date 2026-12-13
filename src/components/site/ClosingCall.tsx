@@ -15,10 +15,10 @@ export function ClosingCall() {
             Send a message with the type of site and roughly how many people or doors. You will hear back the same working day.
           </Reveal>
           <Reveal delay={360} className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button href={whatsappLink(`Hello ${site.name}, I would like a site visit. My site is a: `)} external arrow>
+            <Button href={whatsappLink(`Hello ${site.name}, I would like a site visit. My site is a: `)} external>
               <WhatsAppIcon /> Message on WhatsApp
             </Button>
-            <Button href="/contact" variant="ghost" arrow>
+            <Button href="/contact" variant="ghost">
               Other ways to reach us
             </Button>
           </Reveal>

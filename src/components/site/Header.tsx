@@ -33,29 +33,24 @@ export function Header() {
   // one underline for the whole nav: it slides to whichever link the pointer or focus is on
   const navRef = useRef<HTMLElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
-  const moveBar = useCallback((target: HTMLElement | null, instant = false) => {
+  const moveBar = useCallback((link: HTMLElement | null, instant = false) => {
     const nav = navRef.current;
     const b = bar.current;
     if (!nav || !b) return;
-    const link = target?.querySelector<HTMLElement>("[data-navlink]") ?? target;
     if (!link) {
-      gsap.to(b, { opacity: 0, duration: 0.35, ease: "power2.out" });
+      gsap.to(b, { opacity: 0, duration: 0.3, ease: "power2.out", overwrite: true });
       return;
     }
     const n = nav.getBoundingClientRect();
     const r = link.getBoundingClientRect();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    gsap.to(b, { x: r.left - n.left, scaleX: r.width / 100, opacity: 1, duration: instant || reduced ? 0 : 0.55, ease: "expo.out", overwrite: true });
+    const still = instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gsap.to(b, { x: r.left - n.left, scaleX: r.width / 100, opacity: 1, duration: still ? 0 : 0.5, ease: "power3.out", overwrite: true });
   }, []);
-  const restBar = useCallback(() => {
-    const current = navRef.current?.querySelector<HTMLElement>("[aria-current='page']") ?? null;
-    moveBar(current);
-  }, [moveBar]);
-  useEffect(() => {
-    // after a route change, rest under the page's own link without sliding there
-    const current = navRef.current?.querySelector<HTMLElement>("[aria-current='page']") ?? null;
-    moveBar(current, true);
-  }, [path, moveBar]);
+  const restBar = useCallback(
+    (instant = false) => moveBar(navRef.current?.querySelector<HTMLElement>("[aria-current='page']") ?? null, instant),
+    [moveBar],
+  );
+  useEffect(() => restBar(true), [path, restBar]);
 
   const leave = (e: FocusEvent<HTMLElement>) => {
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu(null);
@@ -79,26 +74,22 @@ export function Header() {
           className="relative hidden h-full items-center gap-8 md:flex"
           aria-label="Primary"
           onKeyDown={(e) => e.key === "Escape" && setMenu(null)}
-          onMouseLeave={restBar}
+          onMouseLeave={() => restBar()}
           onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && restBar()}
         >
-          <span ref={bar} className="nav-bar pointer-events-none absolute bottom-[15px] left-0 h-px w-[100px] origin-left bg-current text-white opacity-0" aria-hidden />
+          <span ref={bar} className="pointer-events-none absolute bottom-[15px] left-0 h-px w-[100px] origin-left bg-white opacity-0" aria-hidden />
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
             const link = (
               <Link
                 href={n.href}
-                data-navlink
                 aria-current={active ? "page" : undefined}
                 aria-expanded={n.menu ? menu === n.menu : undefined}
                 onMouseEnter={(e) => moveBar(e.currentTarget)}
                 onFocus={(e) => moveBar(e.currentTarget)}
-                className={`nav-link inline-flex h-full items-center gap-1 text-[14px] font-medium tracking-[-0.005em] ${active || menu === n.menu ? "text-white" : "text-mist-2 hover:text-white"}`}
+                className={`inline-flex h-full items-center gap-1 text-[14px] font-medium tracking-[-0.005em] transition-colors duration-200 ${active || menu === n.menu ? "text-white" : "text-mist-2 hover:text-white"}`}
               >
-                <span className="roll">
-                  <span>{n.label}</span>
-                  <span aria-hidden>{n.label}</span>
-                </span>
+                {n.label}
                 {n.menu && <Chevron open={menu === n.menu} />}
               </Link>
             );
@@ -108,7 +99,7 @@ export function Header() {
               <div key={n.href} className="flex h-full items-center" onMouseEnter={() => setMenu(m)} onMouseLeave={() => setMenu(null)} onFocus={() => setMenu(m)} onBlur={leave}>
                 {link}
                 {menu === m && (
-                  <div className="menu-panel fixed inset-x-0 top-[60px] border-b border-line bg-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)]">
+                  <div className="fixed inset-x-0 top-[60px] border-b border-line bg-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)]">
                     <div className="container-x py-8">{m === "products" ? <ProductsMenu /> : <SolutionsMenu />}</div>
                   </div>
                 )}
@@ -135,8 +126,7 @@ export function Header() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            data-magnetic
-            className="btn btn-solid relative hidden h-9 items-center gap-2 overflow-hidden rounded-full bg-white px-4 text-[14px] font-medium text-ink hover:bg-mist md:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-medium text-ink transition-colors hover:bg-mist md:inline-flex"
           >
             <WhatsAppIcon className="size-4" />
             Get a quote
@@ -232,7 +222,7 @@ function ProductsMenu() {
               <ul className="mt-2.5 space-y-1.5">
                 {list.slice(0, 5).map((p) => (
                   <li key={p.slug}>
-                    <Link href={`/products/${c.slug}/${p.slug}`} className="menu-link text-[13.5px] text-mist-2 hover:text-white">
+                    <Link href={`/products/${c.slug}/${p.slug}`} className="text-[13.5px] text-mist-2 transition-colors hover:text-white">
                       {p.name}
                     </Link>
                   </li>
@@ -261,7 +251,7 @@ function SolutionsMenu() {
   return (
     <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
       {solutions.map((s) => (
-        <Link key={s.slug} href={`/solutions/${s.slug}`} className="menu-item group block">
+        <Link key={s.slug} href={`/solutions/${s.slug}`} className="group block">
           <span className="text-[15px] font-semibold text-white group-hover:underline">{s.name}</span>
           <span className="mt-1 block text-[13.5px] leading-snug text-mist-2">{s.headline}</span>
         </Link>
@@ -285,10 +275,9 @@ function subscribeScroll(cb: () => void) {
 
 function QuoteIcon() {
   return (
-    <svg viewBox="0 0 16 16" className="ic-quote size-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M5.5 2.5h5M4 4h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" />
-      <path d="M5.5 7.5h5" pathLength={1} />
-      <path d="M5.5 10.5h3" pathLength={1} />
+      <path d="M5.5 7.5h5M5.5 10.5h3" />
     </svg>
   );
 }

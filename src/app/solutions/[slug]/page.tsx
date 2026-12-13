@@ -38,10 +38,10 @@ export default async function SolutionPage({ params }: Props) {
             <RevealText as="h1" text={s.headline} className="display h-chapter font-semibold text-white" />
             <p className="mt-6 text-lg leading-relaxed text-mist-2">{s.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={whatsappLink(`Hello ${site.name}, I run a ${s.name.toLowerCase()} site and would like a site visit.`)} external arrow>
+              <Button href={whatsappLink(`Hello ${site.name}, I run a ${s.name.toLowerCase()} site and would like a site visit.`)} external>
                 <WhatsAppIcon /> Book a site visit
               </Button>
-              <Button href="/quote" variant="ghost" arrow>
+              <Button href="/quote" variant="ghost">
                 Build a quote list
               </Button>
             </div>
