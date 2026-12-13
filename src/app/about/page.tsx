@@ -4,6 +4,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about/" },
   title: "About",
   description: `${site.name} has supplied and installed security systems in Coimbatore since ${site.foundedYear}. Authorised partner for ZKTeco and eSSL.`,
 };
@@ -12,7 +13,7 @@ export default function AboutPage() {
   return (
     <>
       <Section className="pt-28 sm:pt-32">
-        <SectionHeading
+        <SectionHeading as="h1"
           title={`Security systems in Coimbatore since ${site.foundedYear}`}
           lead="Elixir Electronics started as a CCTV installer for factories around Avarampalayam. Twenty years on, we supply and install the full ZKTeco and eSSL ranges for sites across Tamil Nadu, and still answer the phone ourselves."
         />

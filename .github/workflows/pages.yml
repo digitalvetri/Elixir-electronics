@@ -28,6 +28,7 @@ jobs:
       - run: pnpm export
         env:
           NEXT_BASE_PATH: /Elixir-electronics
+          NEXT_PUBLIC_SITE_URL: https://digitalvetri.github.io/Elixir-electronics
       - uses: actions/configure-pages@v5
         with:
           enablement: true

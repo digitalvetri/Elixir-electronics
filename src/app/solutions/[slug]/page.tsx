@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getSolution((await params).slug);
   if (!s) return {};
-  return { title: s.name, description: s.description };
+  return { title: s.name, description: s.description, alternates: { canonical: `/solutions/${s.slug}/` } };
 }
 
 export default async function SolutionPage({ params }: Props) {

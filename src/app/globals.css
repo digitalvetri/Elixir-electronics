@@ -634,7 +634,7 @@ body {
 @media (orientation: landscape) and (max-height: 520px) {
   .hero-cam .hero-copy { max-width: 24rem; }
   .hero-photo { width: 32vw; top: calc(60px + 8svh); }
-  .hero-cam h1 { font-size: 2.6rem; margin-top: 0.5rem; }
+  .hero-cam .hero-headline { font-size: 2.6rem; margin-top: 0.5rem; }
   .hero-cam .hero-lead { margin-top: 0.75rem; font-size: 0.95rem; }
   .hero-cam .hero-stats { display: none; }
   .hero-cam .hero-in.mt-8 { margin-top: 1rem; }
@@ -807,3 +807,11 @@ body {
 @media (max-width: 420px) {
   .th-caption { inset: auto 0.6rem 0.6rem; padding: 0.75rem 0.75rem 0.75rem 0.9rem; }
 }
+
+/* ---------- home: terminal comparison ---------- */
+.compare-table { border-collapse: collapse; }
+.compare-table th,
+.compare-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+.compare-table thead th { font-size: 0.75rem; font-weight: 500; color: var(--color-mist-2); border-bottom-color: color-mix(in srgb, var(--color-mist-2) 35%, transparent); }
+.compare-table tbody th { font-weight: 600; }
+.compare-table td { color: var(--color-mist-2); }

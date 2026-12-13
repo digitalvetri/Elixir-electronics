@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact/" },
   title: "Contact",
   description: `Call, WhatsApp or visit ${site.name} in Coimbatore for biometric attendance, access control and CCTV.`,
 };
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <Section className="pt-28 sm:pt-32">
-      <SectionHeading title="Tell us about your site" lead="A site visit in Coimbatore is free. Elsewhere in Tamil Nadu we start with a call and photos." />
+      <SectionHeading as="h1" title="Tell us about your site" lead="A site visit in Coimbatore is free. Elsewhere in Tamil Nadu we start with a call and photos." />
       <div className="mt-12 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <ContactForm />

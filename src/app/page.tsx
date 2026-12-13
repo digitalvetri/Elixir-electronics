@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CameraHero } from "@/components/hero/CameraHero";
 import { TerminalSection } from "@/components/terminal/TerminalSection";
@@ -8,12 +9,39 @@ import { DeviceGlyph } from "@/components/site/DeviceGlyph";
 import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
 import { categories, getProduct, products, productsIn, solutions } from "@/data/catalog";
+import { answers, faqs, homeMeta, terminalTable } from "@/data/home-answers";
 import { getMedia } from "@/data/media";
 import { site } from "@/lib/site";
 
+export const metadata: Metadata = {
+  title: { absolute: homeMeta.title },
+  description: homeMeta.description,
+  alternates: { canonical: "/" },
+  openGraph: { title: homeMeta.title, description: homeMeta.description, url: "/" },
+};
 
 export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${site.url}/#webpage`,
+        url: `${site.url}/`,
+        name: homeMeta.title,
+        description: homeMeta.description,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${site.url}/#business` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${site.url}/#faq`,
+        mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  };
   return (
     <>
       <CameraHero />
@@ -23,7 +51,7 @@ export default function Home() {
 
       {/* What we install */}
       <Section id="ranges" className="border-t border-line">
-        <SectionHeading title="What we install." lead="Every range is on our shelf in Coimbatore. Pick one to see the models and their specifications." />
+        <SectionHeading title={answers.ranges.q} lead={answers.ranges.a} />
         <ul className="tiles mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c) => (
             <li key={c.slug} className="bg-ink">
@@ -47,7 +75,7 @@ export default function Home() {
       </Section>
 
       <Section id="sites" className="wash border-t border-line">
-        <SectionHeading center title="Built for your kind of site." lead="Start from the place, not the product. Each site type has a usual set of devices, and we size it on a visit." />
+        <SectionHeading center title={answers.sites.q} lead={answers.sites.a} />
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {solutions.map((s, i) => {
             const first = getProduct(s.recommended[0] ?? "");
@@ -80,10 +108,10 @@ export default function Home() {
       {/* Chapter 7: featured models */}
       <Section id="models" className="band border-t border-line">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading title="The models we install most." lead="Every one is on our shelf in Coimbatore, ready to demo. Open a model for the manufacturer's photos and specification." />
+          <SectionHeading title={answers.models.q} lead={answers.models.a} />
           <Reveal delay={200}>
             <Button href="/products" variant="ghost" className="shrink-0">
-              All 30 products
+              All {products.length} products
             </Button>
           </Reveal>
         </div>
@@ -121,11 +149,11 @@ export default function Home() {
         <div className="container-x relative grid gap-12 py-24 lg:grid-cols-12 lg:py-32">
           <div className="lg:col-span-5">
             <Reveal>
-              <Kicker>Why buy from an installer</Kicker>
+              <Kicker>Supplied, installed, supported. One team.</Kicker>
             </Reveal>
-            <RevealText as="h2" text={"Supplied, installed,\nsupported. One team."} className="display h-chapter mt-4 font-semibold" delay={80} />
+            <RevealText as="h2" text={answers.installer.q} className="display h-chapter mt-4 font-semibold" delay={80} />
             <Reveal as="p" delay={240} className="mt-6 max-w-md text-mist-2 sm:text-lg">
-              A fingerprint terminal is only as good as the wiring behind it, the software on the HR desk and the person who answers when it stops punching. We do all three, and have done since {site.foundedYear}.
+              {answers.installer.a}
             </Reveal>
             <Reveal delay={320} className="mt-8">
               <Button href="/about" variant="ghost">
@@ -150,11 +178,11 @@ export default function Home() {
 
       {/* Process */}
       <Section className="wash border-t border-line">
-        <SectionHeading title="From first call to first punch." lead="Most office installations are live within a week of the site visit." />
+        <SectionHeading title={answers.process.q} lead={answers.process.a} />
         <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Site visit", "We walk the site with you, count doors, lanes and people, and check power and network points."],
-            ["Proposal", "A clear bill of materials with models, quantities, installation and AMC, usually within two working days."],
+            ["Proposal", "A clear bill of materials with models, quantities, installation and AMC."],
             ["Installation", "Devices mounted, wired and enrolled. Software configured with your shifts, grace periods and holidays."],
             ["Training and support", "Your HR and security staff trained on the software. Then we stay on call."],
           ].map(([t, d], i) => (
@@ -168,7 +196,90 @@ export default function Home() {
         </ol>
       </Section>
 
+      {/* Attendance terminals side by side */}
+      <Section id="compare" className="border-t border-line">
+        <SectionHeading title={answers.terminals.q} lead={answers.terminals.a} />
+        <Reveal className="mt-12 overflow-x-auto">
+          <table className="compare-table w-full min-w-[640px] text-left text-sm">
+            <caption className="sr-only">Biometric attendance terminals compared by punch method, capacity and record storage</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Punch method</th>
+                <th scope="col">Capacity</th>
+                <th scope="col">Attendance records</th>
+                <th scope="col">Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {terminalTable.map((row) => {
+                const p = getProduct(row.slug);
+                return p ? (
+                  <tr key={row.slug}>
+                    <th scope="row">
+                      <Link href={`/products/${p.category}/${p.slug}`} className="font-semibold underline-offset-4 hover:underline">
+                        {p.brand} {p.name}
+                      </Link>
+                    </th>
+                    <td>{row.punch}</td>
+                    <td>{row.capacity}</td>
+                    <td>{row.records}</td>
+                    <td>{row.fit}</td>
+                  </tr>
+                ) : null;
+              })}
+            </tbody>
+          </table>
+        </Reveal>
+        <p className="mt-4 text-sm text-mist-2">
+          Capacities are the manufacturers&apos; published figures. See every terminal under{" "}
+          <Link href="/products/time-attendance" className="font-medium text-beacon underline-offset-4 hover:underline">
+            time and attendance
+          </Link>
+          , or the usual set for a{" "}
+          <Link href="/solutions/factory" className="font-medium text-beacon underline-offset-4 hover:underline">
+            factory
+          </Link>{" "}
+          and an{" "}
+          <Link href="/solutions/office" className="font-medium text-beacon underline-offset-4 hover:underline">
+            office
+          </Link>
+          .
+        </p>
+      </Section>
+
+      {/* Questions buyers ask */}
+      <Section id="faq" className="wash border-t border-line">
+        <SectionHeading title="Questions buyers ask" />
+        <dl className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} delay={(i % 2) * 90} className="border-t border-line pt-6">
+              <dt>
+                <h3 className="text-lg font-semibold tracking-tight">{f.q}</h3>
+              </dt>
+              <dd className="mt-3 max-w-xl text-[15px] leading-relaxed text-mist-2">{f.a}</dd>
+            </Reveal>
+          ))}
+        </dl>
+        <p className="mt-10 text-sm text-mist-2">
+          More on{" "}
+          <Link href="/services" className="font-medium text-beacon underline-offset-4 hover:underline">
+            installation and annual maintenance
+          </Link>
+          , the{" "}
+          <Link href="/products/video-surveillance" className="font-medium text-beacon underline-offset-4 hover:underline">
+            CCTV cameras
+          </Link>{" "}
+          we fit, and{" "}
+          <Link href="/contact" className="font-medium text-beacon underline-offset-4 hover:underline">
+            how to reach us
+          </Link>
+          .
+        </p>
+      </Section>
+
       <ClosingCall />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

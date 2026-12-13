@@ -6,6 +6,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { categories, productsIn } from "@/data/catalog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/products/" },
   title: "Products",
   description: "ZKTeco and eSSL biometric attendance, access control, turnstiles, boom barriers, CCTV, smart locks, inspection systems and software, supplied and installed in Coimbatore.",
 };
@@ -14,7 +15,7 @@ export default function ProductsPage() {
   return (
     <>
       <div className="container-x pt-28 sm:pt-32">
-        <SectionHeading
+        <SectionHeading as="h1"
           title="Products"
           lead="The ZKTeco and eSSL ranges we stock and install. Specifications are indicative; we confirm the current model at quotation."
         />

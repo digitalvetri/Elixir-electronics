@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCategory((await params).category);
   if (!c) return {};
-  return { title: c.name, description: c.description };
+  return { title: c.name, description: c.description, alternates: { canonical: `/products/${c.slug}/` } };
 }
 
 export default async function CategoryPage({ params }: Props) {

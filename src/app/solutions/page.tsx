@@ -4,6 +4,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { getProduct, solutions } from "@/data/catalog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/solutions/" },
   title: "Solutions by site",
   description: "Attendance, access and CCTV packages for factories, offices, colleges, apartments, shops and hospitals in Coimbatore and Tamil Nadu.",
 };
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function SolutionsPage() {
   return (
     <Section className="pt-28 sm:pt-32">
-      <SectionHeading title="Solutions by site" lead="Each page lists the devices that usually go in, what they solve, and how an installation runs. Use it as a starting point for the conversation." />
+      <SectionHeading as="h1" title="Solutions by site" lead="Each page lists the devices that usually go in, what they solve, and how an installation runs. Use it as a starting point for the conversation." />
       <ul className="mt-12 grid gap-5 md:grid-cols-2">
         {solutions.map((s) => (
           <li key={s.slug}>

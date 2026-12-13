@@ -14,7 +14,7 @@ import {
   relatedProducts,
   solutions,
 } from "@/data/catalog";
-import { assetPath, getMedia, tidySpecs } from "@/data/media";
+import { getMedia, tidySpecs } from "@/data/media";
 import { site, whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
@@ -26,7 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProduct((await params).slug);
   if (!p) return {};
-  return { title: `${p.brand} ${p.name}`, description: p.summary };
+  return { title: `${p.brand} ${p.name}`, description: p.summary, alternates: { canonical: `/products/${p.category}/${p.slug}/` } };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -55,14 +55,8 @@ export default async function ProductPage({ params }: Props) {
     brand: { "@type": "Brand", name: p.brand },
     description: p.summary,
     category: c.name,
-    ...(media?.image ? { image: assetPath(media.image) } : {}),
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "INR",
-      price: "0",
-      description: "Price on request",
-    },
+    url: `${site.url}/products/${p.category}/${p.slug}/`,
+    ...(media?.image ? { image: `${site.url}${media.image}` } : {}),
   };
 
   return (

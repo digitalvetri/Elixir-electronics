@@ -4,6 +4,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/" },
   title: "Installation, integration and AMC",
   description: "Site survey, installation, payroll integration and annual maintenance for ZKTeco and eSSL systems across Tamil Nadu.",
 };
@@ -39,7 +40,7 @@ export default function ServicesPage() {
   return (
     <>
       <Section className="pt-28 sm:pt-32">
-        <SectionHeading title="Installation, integration and maintenance" lead="A device in a box is not a security system. These are the parts of the job that make it work on day one and on day one thousand." />
+        <SectionHeading as="h1" title="Installation, integration and maintenance" lead="A device in a box is not a security system. These are the parts of the job that make it work on day one and on day one thousand." />
         <ul className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <li key={s.t} className="border-t-2 border-line-strong pt-5">

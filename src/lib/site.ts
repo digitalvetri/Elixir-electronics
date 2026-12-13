@@ -7,7 +7,8 @@ export const site = {
   tagline: "Security systems partner, Coimbatore",
   description:
     "Authorised partner for ZKTeco and eSSL in Coimbatore. Biometric attendance, access control, turnstiles, CCTV, smart locks and inspection systems, supplied and installed across Tamil Nadu since 2005.",
-  url: "https://elixirelectronics.in", // TODO confirm domain
+  // Where the site is served. The deploy sets NEXT_PUBLIC_SITE_URL; the fallback is the planned domain (TODO confirm).
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://elixirelectronics.in").replace(/\/$/, ""),
   foundedYear: 2005,
   address: {
     line1: "No. 89-A, Nava India Road",
