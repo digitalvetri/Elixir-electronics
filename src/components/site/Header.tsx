@@ -70,13 +70,13 @@ export function Header() {
 
         <nav
           ref={navRef}
-          className="relative hidden h-full items-center gap-8 md:flex"
+          className="relative hidden h-full items-center gap-8 lg:flex"
           aria-label="Primary"
           onKeyDown={(e) => e.key === "Escape" && setMenu(null)}
           onMouseLeave={() => restBar()}
           onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && restBar()}
         >
-          <span ref={bar} className="pointer-events-none absolute bottom-[15px] left-0 h-px w-[100px] origin-left bg-beacon opacity-0" aria-hidden />
+          <span ref={bar} className="pointer-events-none absolute bottom-[15px] left-0 h-px w-[100px] origin-left bg-[#2ba3b5] opacity-0" aria-hidden />
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
             const link = (
@@ -110,7 +110,7 @@ export function Header() {
         <div className="flex items-center gap-1 justify-self-end">
           <Link
             href="/quote"
-            className="hidden h-9 items-center gap-2 rounded-full px-3 text-[14px] font-medium text-mist-2 transition-colors hover:text-white md:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-full px-3 text-[14px] font-medium text-mist-2 transition-colors hover:text-white lg:inline-flex"
           >
             <QuoteIcon />
             Quote list
@@ -124,14 +124,14 @@ export function Header() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center gap-2 rounded-full bg-beacon px-4 text-[14px] font-medium text-onbeacon transition-colors hover:bg-beacon-deep md:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-full bg-beacon px-4 text-[14px] font-medium text-onbeacon transition-colors hover:bg-beacon-deep lg:inline-flex"
           >
             <WhatsAppIcon className="size-4" />
             Get a quote
           </a>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -146,7 +146,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[60px] flex flex-col bg-ink px-5 pb-8 pt-4 md:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[60px] flex flex-col bg-ink px-5 pb-8 pt-4 lg:hidden" aria-label="Mobile">
           <ul className="flex flex-col overflow-y-auto">
             {nav.map((n) => {
               const active = path === n.href || path.startsWith(n.href + "/");

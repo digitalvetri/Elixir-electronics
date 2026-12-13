@@ -32,7 +32,7 @@ export function makeTerminalScreen(state: ScreenState, w = 512, h = 704): THREE.
   const cx = w / 2;
   const cy = h * 0.42;
   const r = w * 0.27;
-  const accent = state === "granted" ? "#2f8f5b" : state === "scanning" ? "#f3d6cf" : "rgba(255,255,255,0.35)";
+  const accent = state === "granted" ? "#2f8f5b" : state === "scanning" ? "#9ed8e0" : "rgba(255,255,255,0.35)";
   g.strokeStyle = accent;
   g.lineWidth = 6;
   const L = 44;
@@ -63,7 +63,7 @@ export function makeTerminalScreen(state: ScreenState, w = 512, h = 704): THREE.
 
   if (state === "scanning") {
     // mesh dots
-    g.fillStyle = "rgba(243,214,207,0.9)";
+    g.fillStyle = "rgba(158,216,224,0.9)";
     for (let i = 0; i < 60; i++) {
       const a = (i / 60) * Math.PI * 2;
       const rr = r * (0.3 + 0.28 * Math.sin(i * 1.7));
@@ -126,7 +126,7 @@ export function makeDashboardScreen(w = 1024, h = 640): THREE.CanvasTexture {
     roundRect(g, 24, 70 + i * 54, 132, 22, 6);
     g.fill();
   }
-  g.fillStyle = "#d93a2b";
+  g.fillStyle = "#2ba3b5";
   roundRect(g, 24, 70, 132, 22, 6);
   g.fill();
   // title
@@ -164,7 +164,7 @@ export function makeDashboardScreen(w = 1024, h = 640): THREE.CanvasTexture {
   bars.forEach((b, i) => {
     const x = 256 + i * 60;
     const hh = b * 2.6;
-    g.fillStyle = i === bars.length - 1 ? "#d93a2b" : "#3a3230";
+    g.fillStyle = i === bars.length - 1 ? "#2ba3b5" : "#3a3230";
     roundRect(g, x, 560 - hh, 34, hh, 5);
     g.fill();
   });

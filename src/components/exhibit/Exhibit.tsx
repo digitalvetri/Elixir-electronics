@@ -179,7 +179,7 @@ export function Exhibit() {
   }, []);
 
   return (
-    <section ref={root} aria-label={camera.name} className="exhibit relative bg-[#d9d6d0]">
+    <section ref={root} aria-label={camera.name} className="exhibit relative bg-[#d3e6e9]">
       <div data-stage className="sticky top-0 h-[100svh] touch-pan-y overflow-hidden">
         {/* poster: shown while the stage loads, and kept when WebGL is not available */}
         <div
@@ -189,8 +189,8 @@ export function Exhibit() {
         />
         {mounted && webgl && <Stage active={active} mobile={mobile} parallax={fine && !reduced} />}
         {!ready && webgl && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#26241f]/10" aria-hidden>
-            <div className="h-full bg-[#d93a2b] transition-[width] duration-300" style={{ width: `${Math.max(4, progress)}%` }} />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#062a33]/10" aria-hidden>
+            <div className="h-full bg-[#0e5b6b] transition-[width] duration-300" style={{ width: `${Math.max(4, progress)}%` }} />
           </div>
         )}
 
@@ -210,10 +210,10 @@ export function Exhibit() {
           <p className="text-[13px] font-medium opacity-70">{camera.model}</p>
           <h2 className="display mt-1 text-[1.9rem] font-semibold leading-[1.05] sm:text-[2.8rem]">{camera.name}</h2>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={camera.href} className="inline-flex h-11 items-center rounded-full bg-[#d93a2b] px-5 text-[14px] font-medium text-[#ffffff] transition-colors hover:bg-[#b82e21]">
+            <Link href={camera.href} className="inline-flex h-11 items-center rounded-full bg-[#0e5b6b] px-5 text-[14px] font-medium text-[#ffffff] transition-colors hover:bg-[#062a33]">
               See the camera
             </Link>
-            <Link href="/quote" className="inline-flex h-11 items-center rounded-full border border-[#22201c]/25 px-5 text-[14px] font-medium text-[#22201c] transition-colors hover:bg-[#22201c]/5">
+            <Link href="/quote" className="inline-flex h-11 items-center rounded-full border border-[#062a33]/25 px-5 text-[14px] font-medium text-[#062a33] transition-colors hover:bg-[#062a33]/5">
               Get a quote
             </Link>
           </div>

@@ -53,7 +53,7 @@ export function Studio({
           rotation-y={-Math.PI / 3}
           color={warm ? "#ffe0b0" : "#fff1ea"}
         />
-        <Lightformer form="ring" intensity={0.7} position={[0, -3, 4]} scale={5} color="#d93a2b" />
+        <Lightformer form="ring" intensity={0.7} position={[0, -3, 4]} scale={5} color="#2ba3b5" />
         {/* thin strip lights give long highlights on brushed steel */}
         <Lightformer form="rect" intensity={1.2} position={[0, 3, 6]} scale={[12, 0.4, 1]} color="#ffffff" />
       </Environment>

@@ -6,6 +6,7 @@ import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { EnquiryProvider } from "@/components/site/enquiry";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { BorderLight } from "@/components/motion/BorderLight";
+import { ScrollFx } from "@/components/motion/ScrollFx";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans">
         <SmoothScroll />
         <BorderLight />
+        <ScrollFx />
         <EnquiryProvider>
           <Header />
           <main>{children}</main>

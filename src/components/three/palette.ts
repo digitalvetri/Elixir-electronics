@@ -7,9 +7,9 @@ export const P = {
   steelDark: "#8c837e",
   white: "#ece8e4",
   navy: "#3a3230",
-  beacon: "#d93a2b",
+  beacon: "#2ba3b5",
   granted: "#2f8f5b",
-  denied: "#d93a2b",
-  screenBlue: "#5a4a46",
-  glow: "#f3d6cf",
+  denied: "#c94a4a",
+  screenBlue: "#0e5b6b",
+  glow: "#9ed8e0",
 } as const;

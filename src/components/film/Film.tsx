@@ -147,7 +147,7 @@ export function Film() {
 
   return (
     <section ref={root} className="film relative" aria-label="The ZKTeco 4 MP dome camera">
-      <div className="sticky top-0 h-svh overflow-hidden bg-[#d9d6d0] text-[#1d1b18]">
+      <div className="sticky top-0 h-svh overflow-hidden bg-[#d3e6e9] text-[#062a33]">
         <picture>
           <source media={PORTRAIT} srcSet={frameUrl("mob", 0)} />
           <img src={frameUrl("desk", 0)} alt="" className="absolute inset-0 size-full object-cover" fetchPriority="high" />
@@ -176,7 +176,7 @@ export function Film() {
               beats.current[k] = n;
             }}
             className={`film-text absolute inset-x-0 bottom-0 top-[60px] flex flex-col justify-between px-6 pb-10 pt-6 sm:px-10 sm:pb-12 lg:px-16`}
-            style={{ opacity: 0, visibility: "hidden", color: b.light ? "#f4f1ea" : undefined }}
+            style={{ opacity: 0, visibility: "hidden", color: b.light ? "#f5fbfc" : undefined }}
           >
             <div className="flex justify-between gap-6 text-[13px] font-medium leading-snug sm:text-sm">
               <p>{b.small[0]}</p>
@@ -189,7 +189,7 @@ export function Film() {
         {/* close: the product and what to do next */}
         <div
           ref={card}
-          className="absolute inset-x-4 bottom-24 rounded-[20px] bg-[#f4f1ea]/92 p-5 text-[#1d1b18] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-1/2 sm:w-[25rem] sm:-translate-y-1/2 sm:p-7 lg:left-16"
+          className="absolute inset-x-4 bottom-24 rounded-[20px] bg-[#f5fbfc]/92 p-5 text-[#062a33] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-1/2 sm:w-[25rem] sm:-translate-y-1/2 sm:p-7 lg:left-16"
           style={{ opacity: 0, visibility: "hidden" }}
         >
           <p className="text-[13px] font-medium text-[#5a554c]">ZKTeco DL-854N28B-E3</p>
@@ -201,10 +201,10 @@ export function Film() {
             <li>PoE or 12 V DC</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Link href="/quote" className="inline-flex h-11 items-center rounded-full bg-[#d93a2b] px-5 text-[14px] font-semibold text-[#ffffff] transition-colors hover:bg-[#b82e21]">
+            <Link href="/quote" className="inline-flex h-11 items-center rounded-full bg-[#0e5b6b] px-5 text-[14px] font-semibold text-[#ffffff] transition-colors hover:bg-[#062a33]">
               Get a quote
             </Link>
-            <Link href="/products/video-surveillance/zkteco-dome-4mp" className="inline-flex h-11 items-center rounded-full border border-[#1d1b18]/25 px-5 text-[14px] font-semibold transition-colors hover:border-[#1d1b18]">
+            <Link href="/products/video-surveillance/zkteco-dome-4mp" className="inline-flex h-11 items-center rounded-full border border-[#062a33]/25 px-5 text-[14px] font-semibold transition-colors hover:border-[#062a33]">
               See the camera
             </Link>
             <a

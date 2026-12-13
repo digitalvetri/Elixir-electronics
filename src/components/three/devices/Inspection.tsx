@@ -37,7 +37,7 @@ export function MetalDetector({ animate = true, scale = 1 }: { animate?: boolean
       </RoundedBox>
       <mesh position={[0, 2.31, 0.305]}>
         <planeGeometry args={[0.9, 0.12]} />
-        <meshStandardMaterial color="#3a3230" emissive="#d93a2b" emissiveIntensity={0.8} toneMapped={false} />
+        <meshStandardMaterial color="#3a3230" emissive="#2ba3b5" emissiveIntensity={0.8} toneMapped={false} />
       </mesh>
       {/* zone LEDs on left pillar front */}
       <group ref={zones}>
@@ -107,7 +107,7 @@ export function XrayScanner({ animate = true, scale = 1 }: { animate?: boolean; 
         </RoundedBox>
         <mesh position={[0, 0, 0.03]}>
           <planeGeometry args={[0.82, 0.48]} />
-          <meshStandardMaterial color="#3a3230" emissive="#d93a2b" emissiveIntensity={0.6} toneMapped={false} />
+          <meshStandardMaterial color="#3a3230" emissive="#2ba3b5" emissiveIntensity={0.6} toneMapped={false} />
         </mesh>
         <mesh position={[-0.1, 0, 0.035]}>
           <planeGeometry args={[0.3, 0.2]} />

@@ -35,11 +35,11 @@ export function FingerprintTerminal({ animate = true, scale = 1 }: { animate?: b
       {/* screen */}
       <mesh position={[-0.33, 0.14, 0.097]}>
         <planeGeometry args={[0.6, 0.46]} />
-        <meshStandardMaterial color="#3a3230" emissive="#d93a2b" emissiveIntensity={0.7} toneMapped={false} />
+        <meshStandardMaterial color="#3a3230" emissive="#2ba3b5" emissiveIntensity={0.7} toneMapped={false} />
       </mesh>
       <mesh position={[-0.33, 0.24, 0.099]}>
         <planeGeometry args={[0.5, 0.05]} />
-        <meshBasicMaterial color="#f3d6cf" />
+        <meshBasicMaterial color="#9ed8e0" />
       </mesh>
       <mesh position={[-0.4, 0.1, 0.099]}>
         <planeGeometry args={[0.36, 0.03]} />
@@ -61,7 +61,7 @@ export function FingerprintTerminal({ animate = true, scale = 1 }: { animate?: b
       </RoundedBox>
       <mesh position={[-0.33, -0.3, 0.122]}>
         <planeGeometry args={[0.26, 0.19]} />
-        <meshStandardMaterial ref={sensor} color="#3a3530" emissive="#d93a2b" emissiveIntensity={0.9} toneMapped={false} />
+        <meshStandardMaterial ref={sensor} color="#3a3530" emissive="#2ba3b5" emissiveIntensity={0.9} toneMapped={false} />
       </mesh>
       {/* LED */}
       <mesh position={[0.6, -0.4, 0.097]}>

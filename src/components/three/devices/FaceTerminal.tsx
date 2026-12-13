@@ -104,11 +104,11 @@ export function FaceTerminal({ animate = true, scale = 1 }: { animate?: boolean;
         {/* lens glints */}
         <mesh position={[-0.145, 0.015, 0.012]}>
           <sphereGeometry args={[0.012, 12, 12]} />
-          <meshBasicMaterial color="#f3d6cf" />
+          <meshBasicMaterial color="#9ed8e0" />
         </mesh>
         <mesh position={[0.175, 0.015, 0.012]}>
           <sphereGeometry args={[0.012, 12, 12]} />
-          <meshBasicMaterial color="#f3d6cf" />
+          <meshBasicMaterial color="#9ed8e0" />
         </mesh>
         {/* IR array */}
         {[-0.05, -0.017, 0.017, 0.05].map((x) => (
@@ -129,7 +129,7 @@ export function FaceTerminal({ animate = true, scale = 1 }: { animate?: boolean;
       </RoundedBox>
       <mesh position={[0, -0.78, 0.087]}>
         <planeGeometry args={[0.22, 0.13]} />
-        <meshStandardMaterial color="#3a3530" emissive="#d93a2b" emissiveIntensity={0.5} toneMapped={false} />
+        <meshStandardMaterial color="#3a3530" emissive="#2ba3b5" emissiveIntensity={0.5} toneMapped={false} />
       </mesh>
       {/* card reader mark */}
       <mesh position={[0, -0.6, 0.082]}>

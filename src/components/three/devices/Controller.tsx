@@ -57,7 +57,7 @@ export function Controller({ animate = true, scale = 1 }: { animate?: boolean; s
       {[0, 1, 2, 3].map((i) => (
         <mesh key={i} position={[0.1 + i * 0.16, -0.12, 0.3]}>
           <boxGeometry args={[0.12, 0.14, 0.1]} />
-          <meshStandardMaterial color="#d93a2b" roughness={0.5} />
+          <meshStandardMaterial color="#2ba3b5" roughness={0.5} />
         </mesh>
       ))}
       {/* LEDs */}

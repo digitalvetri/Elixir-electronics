@@ -17,7 +17,7 @@ const BACKDROP = new THREE.Color(camera.backdrop);
 
 /** Seamless studio cove: floor curving up into the back wall. */
 function Cove() {
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d9d6d0", roughness: 0.96, metalness: 0 }), []);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d3e6e9", roughness: 0.96, metalness: 0 }), []);
   const geo = useMemo(() => {
     const prof: [number, number][] = [];
     prof.push([14, FLOOR], [4, FLOOR], [-2, FLOOR]);
@@ -41,7 +41,7 @@ function Cove() {
     return g;
   }, []);
   const col = useMemo(() => new THREE.Color(), []);
-  const dark = useMemo(() => new THREE.Color("#0c0c0d"), []);
+  const dark = useMemo(() => new THREE.Color("#06181d"), []);
   const scene = useThree((s) => s.scene);
   useFrame(() => {
     col.copy(BACKDROP);
@@ -71,7 +71,7 @@ function Lighting() {
       <directionalLight ref={key} position={[3.5, 5, 4]} intensity={1.7} color="#fff4e6" />
       <directionalLight position={[-4, 2, -3]} intensity={0.5} color="#e9eef5" />
       <Environment resolution={256} frames={1}>
-        <color attach="background" args={["#6e6a64"]} />
+        <color attach="background" args={["#5f7378"]} />
         <Lightformer form="rect" intensity={3.2} color="#fff7ec" position={[0, 6, 1.5]} rotation-x={Math.PI / 2} scale={[7, 4, 1]} />
         <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[-6, 1.5, 1]} rotation-y={Math.PI / 2} scale={[3, 7, 1]} />
         <Lightformer form="rect" intensity={1.3} color="#f3e2c9" position={[6, 1, -1]} rotation-y={-Math.PI / 2} scale={[2, 7, 1]} />
@@ -164,8 +164,8 @@ export default function Stage({ active, mobile, parallax }: { active: boolean; m
       camera={{ fov: 30, near: 0.05, far: 80, position: [0, 0.5, 6] }}
       style={{ position: "absolute", inset: 0 }}
     >
-      <color attach="background" args={["#d9d6d0"]} />
-      <fog attach="fog" args={["#d9d6d0", 12, 30]} />
+      <color attach="background" args={["#d3e6e9"]} />
+      <fog attach="fog" args={["#d3e6e9", 12, 30]} />
       <Lighting />
       <CameraRig parallax={parallax} />
       <Cove />
