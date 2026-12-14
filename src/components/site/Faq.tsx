@@ -59,7 +59,7 @@ export function FaqList({ faqs, title = "Questions buyers ask", children }: { fa
             <dt>
               <h3 className="text-lg font-semibold tracking-tight">{f.q}</h3>
             </dt>
-            <dd className="mt-2.5 max-w-xl text-[15px] leading-relaxed text-mist-2">{f.a}</dd>
+            <dd className="mt-2.5 max-w-xl text-[0.9375rem] leading-relaxed text-mist-2">{f.a}</dd>
           </Reveal>
         ))}
       </dl>

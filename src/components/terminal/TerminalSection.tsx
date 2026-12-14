@@ -61,9 +61,9 @@ export function TerminalSection() {
 
   return (
     <section className="terminal-hero relative overflow-hidden border-t border-[rgba(15,76,84,0.08)]" aria-labelledby="terminal-title">
-      <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[46fr_54fr] lg:gap-14 lg:py-28">
+      <div className="container-x grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[46fr_54fr] lg:gap-14 lg:py-28">
         <div>
-          <p className="text-[13.5px] font-medium text-[#4b6164]">Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}</p>
+          <p className="text-[0.84375rem] font-medium text-[#4b6164]">Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}</p>
           <h2 id="terminal-title" className="mt-5 text-[2.6rem] font-bold leading-[1.07] tracking-[-0.025em] text-[#0b2528] sm:text-[3rem] xl:text-[3.625rem]">
             Security systems, supplied and installed by one team.
           </h2>
@@ -104,8 +104,8 @@ export function TerminalSection() {
 
           <div className="th-caption">
             <div className="min-w-0">
-              <p className="text-[15px] font-semibold text-[#0b2528]">See the factory terminal in 3D</p>
-              <p className="mt-0.5 text-[13px] leading-snug text-[#3e5659]">
+              <p className="text-[0.9375rem] font-semibold text-[#0b2528]">See the factory terminal in 3D</p>
+              <p className="mt-0.5 text-[0.8125rem] leading-snug text-[#3e5659]">
                 The eSSL iClock 990 fingerprint terminal, taken apart and put back together. Sound optional.
               </p>
             </div>

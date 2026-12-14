@@ -79,7 +79,7 @@ export default async function CategoryPage({ params }: Props) {
               </Button>
             </div>
           </div>
-          <ScrollScene className="relative h-[60vw] min-h-[300px] overflow-hidden rounded-2xl border border-line bg-ink-2 lg:col-span-6 lg:h-[520px]">
+          <ScrollScene className="relative h-[60vw] min-h-[18.75rem] overflow-hidden rounded-2xl border border-line bg-ink-2 lg:col-span-6 lg:h-[32.5rem]">
             {lead ? (
               <ProductStage slug={lead.slug} alt={`${lead.brand} ${lead.name}`} turn={false} priority />
             ) : (
@@ -103,7 +103,7 @@ export default async function CategoryPage({ params }: Props) {
       <Section className="wash border-t border-line">
         <Answer q={seo.q} a={seo.a} />
         <div className="mt-10 overflow-x-auto">
-          <table className="compare-table w-full min-w-[640px] text-left text-sm">
+          <table className="compare-table w-full min-w-[40rem] text-left text-sm">
             <caption className="sr-only">{c.name} models compared</caption>
             <thead>
               <tr>

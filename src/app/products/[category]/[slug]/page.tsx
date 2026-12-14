@@ -119,7 +119,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="mt-5 text-lg leading-relaxed text-mist-2">{p.summary}</p>
           <ul className="mt-6 space-y-2.5">
             {p.highlights.map((h) => (
-              <li key={h} className="flex gap-3 text-[15px]">
+              <li key={h} className="flex gap-3 text-[0.9375rem]">
                 <span
                   className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-beacon"
                   aria-hidden
@@ -175,7 +175,7 @@ export default async function ProductPage({ params }: Props) {
               <h2 className="mt-10 text-xl font-semibold">
                 Manufacturer highlights
               </h2>
-              <ul className="mt-3 space-y-2 text-[15px]">
+              <ul className="mt-3 space-y-2 text-[0.9375rem]">
                 {features.map((f) => (
                   <li key={f} className="flex gap-3">
                     <span

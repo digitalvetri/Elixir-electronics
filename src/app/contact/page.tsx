@@ -64,7 +64,7 @@ export default function ContactPage() {
             <li key={t} className="border-t border-line pt-5">
               <span className="text-sm font-semibold text-beacon">Step {i + 1}</span>
               <h3 className="mt-2 text-lg font-semibold">{t}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-mist-2">{d}</p>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-mist-2">{d}</p>
             </li>
           ))}
         </ol>

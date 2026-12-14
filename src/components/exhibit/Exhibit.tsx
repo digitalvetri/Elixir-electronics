@@ -48,7 +48,7 @@ function SoundToggle() {
       type="button"
       onClick={() => void sound.set(!on)}
       aria-pressed={on}
-      className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-current/15 px-4 text-[13px] font-medium backdrop-blur-md transition-colors"
+      className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-current/15 px-4 text-[0.8125rem] font-medium backdrop-blur-md transition-colors"
     >
       <svg viewBox="0 0 20 20" className="size-4" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 8v4h3l4 3V5L6 8H3Z" />
@@ -196,7 +196,7 @@ export function Exhibit() {
 
         {/* opening: the name, then scroll takes over */}
         <div ref={intro} className="ink pointer-events-none absolute inset-x-0 bottom-36 flex flex-col items-center px-6 text-center sm:bottom-16">
-          <p className="text-[13px] font-medium opacity-70">{camera.model}</p>
+          <p className="text-[0.8125rem] font-medium opacity-70">{camera.model}</p>
           <h1 className="display mt-1 text-balance text-[1.6rem] font-semibold leading-tight sm:text-[2.4rem]">{camera.name}</h1>
           <span className="scroll-cue mt-6 block h-10 w-px bg-current opacity-50" aria-hidden />
         </div>
@@ -207,13 +207,13 @@ export function Exhibit() {
           className="ink absolute inset-x-6 bottom-32 sm:bottom-auto sm:left-12 sm:right-auto sm:top-1/2 sm:max-w-sm sm:-translate-y-1/2 lg:left-20"
           style={{ opacity: 0, visibility: "hidden" }}
         >
-          <p className="text-[13px] font-medium opacity-70">{camera.model}</p>
+          <p className="text-[0.8125rem] font-medium opacity-70">{camera.model}</p>
           <h2 className="display mt-1 text-[1.9rem] font-semibold leading-[1.05] sm:text-[2.8rem]">{camera.name}</h2>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={camera.href} className="inline-flex h-11 items-center rounded-full bg-[#0e5b6b] px-5 text-[14px] font-medium text-[#ffffff] transition-colors hover:bg-[#062a33]">
+            <Link href={camera.href} className="inline-flex h-11 items-center rounded-full bg-[#0e5b6b] px-5 text-[0.875rem] font-medium text-[#ffffff] transition-colors hover:bg-[#062a33]">
               See the camera
             </Link>
-            <Link href="/quote" className="inline-flex h-11 items-center rounded-full border border-[#062a33]/25 px-5 text-[14px] font-medium text-[#062a33] transition-colors hover:bg-[#062a33]/5">
+            <Link href="/quote" className="inline-flex h-11 items-center rounded-full border border-[#062a33]/25 px-5 text-[0.875rem] font-medium text-[#062a33] transition-colors hover:bg-[#062a33]/5">
               Get a quote
             </Link>
           </div>

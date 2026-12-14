@@ -227,7 +227,7 @@ export function CameraHero() {
         </span>
       </div>
 
-      <div className="container-x relative flex flex-col justify-end pb-14 pt-[calc(60px+34svh)] sm:pb-20 landscape:justify-center landscape:pt-[60px]">
+      <div className="container-x relative flex flex-col justify-end pb-14 pt-[calc(3.75rem+34svh)] sm:pb-20 landscape:justify-center landscape:pt-[3.75rem]">
         <div className="hero-copy max-w-xl">
           <h1 className="hero-in hero-headline display h-hero font-semibold" style={{ ["--i" as string]: 1 }}>
             Every corner, covered.

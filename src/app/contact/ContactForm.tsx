@@ -58,7 +58,7 @@ export function ContactForm() {
   );
 }
 
-const input = "h-11 w-full rounded-md border border-line bg-ink-2 px-3.5 text-[15px] outline-none focus:border-beacon [&[rows]]:h-auto [&[rows]]:py-3";
+const input = "h-11 w-full rounded-md border border-line bg-ink-2 px-3.5 text-[0.9375rem] outline-none focus:border-beacon [&[rows]]:h-auto [&[rows]]:py-3";
 
 function Field({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
   return (

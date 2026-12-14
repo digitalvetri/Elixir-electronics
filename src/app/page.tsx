@@ -170,7 +170,7 @@ export default function Home() {
             ].map(([t, d], i) => (
               <Reveal key={t} delay={120 + i * 120} className="border-l-2 border-beacon pl-5">
                 <dt className="text-xl font-semibold">{t}</dt>
-                <dd className="mt-2 max-w-lg text-[15px] leading-relaxed text-mist-2">{d}</dd>
+                <dd className="mt-2 max-w-lg text-[0.9375rem] leading-relaxed text-mist-2">{d}</dd>
               </Reveal>
             ))}
           </dl>
@@ -196,7 +196,7 @@ export default function Home() {
       <Section id="compare" className="border-t border-line">
         <SectionHeading title={answers.terminals.q} lead={answers.terminals.a} />
         <Reveal className="mt-12 overflow-x-auto">
-          <table className="compare-table w-full min-w-[640px] text-left text-sm">
+          <table className="compare-table w-full min-w-[40rem] text-left text-sm">
             <caption className="sr-only">Biometric attendance terminals compared by punch method, capacity and record storage</caption>
             <thead>
               <tr>
@@ -253,7 +253,7 @@ export default function Home() {
               <dt>
                 <h3 className="text-lg font-semibold tracking-tight">{f.q}</h3>
               </dt>
-              <dd className="mt-3 max-w-xl text-[15px] leading-relaxed text-mist-2">{f.a}</dd>
+              <dd className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-mist-2">{f.a}</dd>
             </Reveal>
           ))}
         </dl>

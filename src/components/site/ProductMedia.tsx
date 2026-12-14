@@ -21,7 +21,7 @@ export function ProductMediaGallery({ media, model, name }: { media?: Media; mod
 
   return (
     <div className="lg:sticky lg:top-24">
-      <div className={`relative h-[70vw] min-h-[320px] overflow-hidden rounded-xl border border-line lg:h-[560px] ${current.id === "3d" ? "bg-ink-2" : "bg-photo"}`}>
+      <div className={`relative h-[70vw] min-h-[20rem] overflow-hidden rounded-xl border border-line lg:h-[35rem] ${current.id === "3d" ? "bg-ink-2" : "bg-photo"}`}>
         {current.id === "3d" ? (
           <>
             <LazyProductViewer model={model} className="absolute inset-0" />
@@ -41,7 +41,7 @@ export function ProductMediaGallery({ media, model, name }: { media?: Media; mod
               role="tab"
               aria-selected={v.id === active}
               onClick={() => setActive(v.id)}
-              className={`relative size-16 overflow-hidden rounded-lg border text-[11px] font-medium transition-colors ${v.src ? "bg-photo" : "bg-ink-2"} ${
+              className={`relative size-16 overflow-hidden rounded-lg border text-[0.6875rem] font-medium transition-colors ${v.src ? "bg-photo" : "bg-ink-2"} ${
                 v.id === active ? "border-beacon" : "border-line hover:border-line-strong"
               }`}
             >
