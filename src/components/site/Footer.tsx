@@ -9,7 +9,7 @@ export function Footer() {
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="flex items-center gap-2.5">
-            <Logo className="h-9 w-auto text-[#0a3a44]" />
+            <Logo className="h-9 w-auto text-mist" />
             <span className="display text-lg font-semibold">Elixir Electronics</span>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist-2">

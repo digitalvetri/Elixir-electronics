@@ -816,3 +816,667 @@ body {
 .compare-table thead th { font-size: 0.75rem; font-weight: 500; color: var(--color-mist-2); border-bottom-color: color-mix(in srgb, var(--color-mist-2) 35%, transparent); }
 .compare-table tbody th { font-weight: 600; }
 .compare-table td { color: var(--color-mist-2); }
+
+/* =====================================================================
+   Night theme and the chapter system
+   The site is dark: deep teal-black, pale text, a cyan glow. These values
+   override the light tokens above; product photos keep their pale panel.
+   ===================================================================== */
+:root {
+  color-scheme: dark;
+  --color-ink: #061117;
+  --color-ink-2: #0b1c23;
+  --color-ink-3: #10272f;
+  --color-ink-4: #16343e;
+  --color-mist: #e9f7f9;
+  --color-mist-2: #a5c0c6;
+  --color-paper: #061117;
+  --color-paper-2: #0b1c23;
+  --color-graphite: #e9f7f9;
+  --color-steel: #a5c0c6;
+  --color-line: rgb(214 240 245 / 0.13);
+  --color-line-strong: rgb(214 240 245 / 0.3);
+  --color-line-dark: rgb(214 240 245 / 0.13);
+  --color-navy: #10272f;
+  --color-navy-deep: #16343e;
+  --color-navy-soft: #10272f;
+  --color-photo: #eef6f7;
+  --color-beacon: #3dd2e8;
+  --color-beacon-deep: #8be6f3;
+  --color-white: #f5fdfe;
+  --color-onbeacon: #04242c;
+  --color-logo-accent: #3dd2e8;
+  --g1: #ffffff;
+  --g2: #c9f1f7;
+  --g3: #58d8ea;
+  --hi: #3dd2e8;
+  --deep: #0f8fa6;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.text-beacon {
+  color: var(--color-beacon);
+}
+::selection {
+  background: rgb(61 210 232 / 0.3);
+}
+.wash,
+.band {
+  background: linear-gradient(180deg, rgb(61 210 232 / 0.045), transparent 70%);
+}
+.blueprint {
+  background-image:
+    linear-gradient(rgb(214 240 245 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(214 240 245 / 0.045) 1px, transparent 1px);
+}
+.card {
+  box-shadow: none;
+}
+.card:hover {
+  box-shadow: 0 0 0 1px rgb(61 210 232 / 0.35), 0 1.5rem 3rem -1.5rem rgb(61 210 232 / 0.35);
+}
+.glass {
+  background: rgb(6 17 23 / 0.78);
+}
+.compare-table thead th {
+  border-bottom-color: var(--color-line-strong);
+}
+
+/* ---------- chapters: one idea per screen, its subject on a glowing disc ---------- */
+.chapter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(3.75rem + 1rem) 3rem;
+  overflow-x: clip;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 6rem);
+}
+.flip .slot {
+  order: -1;
+}
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+.slot {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 64svh);
+  aspect-ratio: 1;
+  user-select: none;
+}
+.aura {
+  position: absolute;
+  inset: -62%;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle closest-side,
+    #f4fdff 0,
+    #e3f9fc 15%,
+    #b4eef6 28%,
+    #93e6f1 34.5%,
+    #58d8ea 39.5%,
+    #22bfd8 43.2%,
+    rgb(15 143 166 / 0.8) 43.45%,
+    rgb(15 143 166 / 0.52) 47.6%,
+    rgb(15 143 166 / 0.35) 52%,
+    rgb(15 143 166 / 0.2) 58.5%,
+    rgb(15 143 166 / 0.12) 65%,
+    rgb(15 143 166 / 0.055) 78%,
+    rgb(15 143 166 / 0.02) 90%,
+    transparent 100%
+  );
+}
+/* A dark disc with a bright rim, for pale subjects that would vanish on the bright one */
+[data-aura="ember"] .aura {
+  background: radial-gradient(
+    circle closest-side,
+    rgb(34 191 216 / 0.07) 0,
+    rgb(34 191 216 / 0.08) 20%,
+    rgb(34 191 216 / 0.16) 33%,
+    rgb(34 191 216 / 0.36) 39.6%,
+    #a9edf6 40.6%,
+    #dffafd 40.9%,
+    #7fe1ef 41.4%,
+    rgb(34 191 216 / 0.62) 42.2%,
+    rgb(34 191 216 / 0.4) 46%,
+    rgb(34 191 216 / 0.2) 54%,
+    rgb(34 191 216 / 0.09) 66%,
+    rgb(34 191 216 / 0.03) 84%,
+    transparent 100%
+  );
+  -webkit-mask-image: conic-gradient(from -42deg, #000, rgb(0 0 0 / 0.62) 17%, rgb(0 0 0 / 0.22) 36%, rgb(0 0 0 / 0.16) 50%, rgb(0 0 0 / 0.22) 64%, rgb(0 0 0 / 0.62) 83%, #000);
+  mask-image: conic-gradient(from -42deg, #000, rgb(0 0 0 / 0.62) 17%, rgb(0 0 0 / 0.22) 36%, rgb(0 0 0 / 0.16) 50%, rgb(0 0 0 / 0.22) 64%, rgb(0 0 0 / 0.62) 83%, #000);
+}
+.art {
+  position: absolute;
+  inset: 4%;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  pointer-events: none;
+}
+.art > img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 1.75rem 2rem rgb(0 0 0 / 0.5));
+}
+.h-sec {
+  max-width: 17ch;
+  font-size: clamp(2.3rem, 1.3rem + 3.2vw, 4.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+.lead {
+  max-width: 50ch;
+  color: var(--color-mist-2);
+  font-size: clamp(1.06rem, 0.98rem + 0.36vw, 1.3rem);
+  line-height: 1.62;
+}
+.points {
+  display: grid;
+  gap: 0.625rem;
+}
+.points li {
+  position: relative;
+  padding-left: 1.625rem;
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0.125rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e3f9fc, var(--hi) 55%, var(--deep));
+}
+.more {
+  color: var(--color-beacon);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(61 210 232 / 0.5);
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 0.3s;
+}
+.more:hover {
+  text-decoration-color: currentColor;
+}
+.plain {
+  display: block;
+  min-height: 0;
+  padding-block: calc(3.75rem + 5vh) 9vh;
+}
+
+/* Scroll does the animating: each chapter is its own timeline, and the disc, the subject
+   and the words arrive and leave with it. Without support, or with reduced motion, all is still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter {
+      view-timeline: --day block;
+    }
+    .slot .aura,
+    .slot .art,
+    .split > .copy {
+      animation: none linear both;
+      animation-timeline: --day;
+    }
+    .slot .aura {
+      animation-name: sun;
+    }
+    .slot .art {
+      animation-name: subject;
+    }
+    .flip .slot .art {
+      animation-name: subject-flip;
+    }
+    .split > .copy {
+      animation-name: words;
+    }
+    .chapter.first .slot .aura {
+      animation-name: sunset;
+    }
+    .chapter.first .slot .art {
+      animation-name: subject-away;
+    }
+    .chapter.first > .split > .copy {
+      animation: none;
+    }
+    .rv {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry cover 24%;
+    }
+    .rooms,
+    .site-panel {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry entry 75%;
+    }
+  }
+}
+@keyframes sun {
+  entry 0% { opacity: 0; transform: translateY(46%) scale(0.42); }
+  entry 100% { opacity: 1; transform: none; }
+  exit 0% { opacity: 1; transform: none; }
+  exit 100% { opacity: 0; transform: translateY(-16%) scale(0.6); }
+}
+@keyframes sunset {
+  exit 0% { opacity: 1; transform: none; }
+  exit 100% { opacity: 0; transform: translateY(30%) scale(0.6); }
+}
+@keyframes subject {
+  entry 0% { transform: perspective(1400px) translateY(34%) rotateX(24deg) rotateY(-46deg) scale(0.66); }
+  entry 100% { transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+  exit 0% { transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+  exit 100% { transform: perspective(1400px) translateY(-22%) rotateX(-14deg) rotateY(34deg) scale(0.8); }
+}
+@keyframes subject-flip {
+  entry 0% { transform: perspective(1400px) translateY(34%) rotateX(24deg) rotateY(46deg) scale(0.66); }
+  entry 100% { transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+  exit 0% { transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+  exit 100% { transform: perspective(1400px) translateY(-22%) rotateX(-14deg) rotateY(-34deg) scale(0.8); }
+}
+@keyframes subject-away {
+  exit 0% { transform: perspective(1400px) rotateX(0) rotateY(0) scale(1); }
+  exit 100% { transform: perspective(1400px) translateY(-14%) rotateX(-16deg) rotateY(38deg) scale(0.78); }
+}
+@keyframes words {
+  entry 0% { transform: translateY(13vh); }
+  entry 100% { transform: none; }
+  exit 0% { transform: none; }
+  exit 100% { transform: translateY(-9vh); }
+}
+@keyframes lift {
+  0% { opacity: 0; transform: translateY(2.375rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  0% { opacity: 0.2; transform: translateY(5rem) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- the hero camera on its disc ---------- */
+.orb-cam {
+  position: relative;
+  width: 118%;
+  aspect-ratio: 1160 / 590;
+  margin-left: -9%;
+  filter: drop-shadow(0 1.75rem 2rem rgb(0 0 0 / 0.55));
+}
+.orb-cam img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  filter: none;
+}
+.orb-cam-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 77.1% 39.29%;
+  will-change: transform;
+}
+
+/* ---------- chapter dots down the right edge ---------- */
+.dots {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.5rem, 1.4vw, 1.5rem);
+  z-index: 40;
+  display: grid;
+  gap: 0.25rem;
+  translate: 0 -50%;
+}
+.dots a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.125rem;
+}
+.dots a::before {
+  content: "";
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--color-mist-2);
+  opacity: 0.55;
+  transition: all 0.35s var(--ease);
+}
+.dots a[aria-current="true"]::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--hi);
+  opacity: 1;
+  box-shadow: 0 0 0.75rem rgb(61 210 232 / 0.8);
+}
+.dots a span {
+  position: absolute;
+  right: 1.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--color-ink-3);
+  color: var(--color-mist);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0.375rem 0;
+  pointer-events: none;
+  transition: all 0.25s var(--ease);
+}
+.dots a:hover span,
+.dots a:focus-visible span {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (max-width: 860px) {
+  .dots { display: none; }
+}
+
+/* ---------- site tabs ---------- */
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+.who button {
+  min-height: 2.75rem;
+  padding: 0 1.375rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font-size: 0.9375rem;
+  transition: all 0.3s;
+}
+.who button:hover {
+  box-shadow: inset 0 0 0 1px var(--hi);
+}
+.who button[aria-selected="true"] {
+  background: var(--hi);
+  color: var(--color-onbeacon);
+  box-shadow: none;
+  font-weight: 500;
+}
+.headline {
+  color: var(--hi);
+  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 2rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- rooms: steps that open sideways ---------- */
+.rooms {
+  display: flex;
+  gap: 0.625rem;
+  height: clamp(21rem, 52vh, 32.5rem);
+  margin-top: clamp(1.875rem, 6vh, 4rem);
+}
+.room {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: var(--color-ink-2);
+  transition: flex-grow 0.8s var(--ease), background 0.5s;
+}
+.room:last-child {
+  border-top-right-radius: 5.625rem;
+}
+.room button {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+}
+.room.on {
+  flex-grow: 3.4;
+  background: linear-gradient(160deg, #7fe1ef, var(--hi) 45%, var(--deep));
+  color: #04242c;
+}
+.room-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+}
+.room-num {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.room h3 {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.room p {
+  max-width: 32ch;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  transition: max-height 0.8s var(--ease), opacity 0.5s, margin 0.8s var(--ease);
+}
+.room.on p {
+  max-height: 10rem;
+  margin-top: 0.75rem;
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  .rooms { flex-direction: column; height: auto; }
+  .room { flex: none; height: 4.5rem; transition: height 0.8s var(--ease), background 0.5s; }
+  .room.on { height: 13rem; }
+  .room:last-child { border-top-right-radius: 0.25rem; border-bottom-right-radius: 3.5rem; }
+  .room-num { top: 1.625rem; left: auto; right: 1.5rem; }
+}
+
+/* ---------- questions ---------- */
+.faq details {
+  border-bottom: 1px solid var(--color-line);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq h3 {
+  font-size: 1.14rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.faq details p {
+  max-width: 66ch;
+  padding: 0 3rem 1.5rem 0;
+  color: var(--color-mist-2);
+  line-height: 1.65;
+}
+.faq i {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  background:
+    linear-gradient(var(--hi), var(--hi)) center / 100% 2px no-repeat,
+    linear-gradient(var(--hi), var(--hi)) center / 2px 100% no-repeat;
+  transition: transform 0.4s var(--ease);
+}
+.faq details[open] i {
+  transform: rotate(45deg);
+}
+
+/* ---------- the closing sunrise ---------- */
+.sunrise {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  margin-top: -1px;
+  padding-block: clamp(9.5rem, 26vh, 15.5rem) clamp(3.5rem, 9vh, 6.25rem);
+  overflow: clip;
+  isolation: isolate;
+  color: #04242c;
+  --color-mist: #04242c;
+  --color-mist-2: #0c4a55;
+  --color-white: #021a20;
+  --color-ink-2: rgb(255 255 255 / 0.5);
+  --color-line: rgb(4 36 44 / 0.28);
+  --color-line-strong: rgb(4 36 44 / 0.45);
+  --color-beacon: #04242c;
+  --color-beacon-deep: #0b3a44;
+  --color-onbeacon: #e9fbfe;
+}
+.sunrise::before {
+  content: "";
+  position: absolute;
+  top: clamp(4.75rem, 11vh, 6.875rem);
+  left: 50%;
+  z-index: -1;
+  width: max(170vw, 93.75rem);
+  height: max(170vw, 93.75rem);
+  border-radius: 50%;
+  translate: -50%;
+  background: radial-gradient(circle, var(--hi) 45%, #2bc1d9 60%, #1aa9c2 68%, #b4eef6 70.5%);
+  box-shadow: 0 0 6.875rem 1rem rgb(34 191 216 / 0.7);
+}
+.sunrise-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2.25rem, 7vw, 7.5rem);
+}
+.sunrise + footer,
+.sunrise ~ footer {
+  margin-top: 0;
+}
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 1.375rem; }
+  .split .slot,
+  .flip .slot { order: -1; width: min(78vw, 38svh); }
+  .chapter { padding-block: calc(3.75rem + 0.25rem) 2.5rem; }
+  .copy { gap: 1.125rem; }
+  .sunrise-in { grid-template-columns: 1fr; }
+}
+
+/* ---------- opening: the mark draws itself on a pale sky, then night falls ---------- */
+.intro {
+  display: none;
+}
+.intro-on .intro {
+  display: block;
+}
+.intro-on,
+.intro-on body {
+  overflow: hidden;
+}
+.intro-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: radial-gradient(circle at 50% 46%, #ffffff 0, #eefafc 34%, #c4ecf3 100%);
+  transition: opacity 0.9s ease 0.15s;
+}
+.intro-mark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 85;
+  width: min(30vw, 34svh);
+  color: #062a33;
+  translate: -50% -50%;
+  animation:
+    intro-draw 1.45s cubic-bezier(0.6, 0, 0.15, 1) 0.15s both,
+    intro-glow 0.9s ease 1.55s both;
+  transition: transform 1s var(--ease), opacity 0.7s ease;
+}
+.intro-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@keyframes intro-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 -20% 0 0); }
+}
+@keyframes intro-glow {
+  from { filter: drop-shadow(0 0 0 rgb(34 191 216 / 0)); }
+  to { filter: drop-shadow(0 0 1.75rem rgb(34 191 216 / 0.7)); }
+}
+.intro-exit .intro-sky {
+  opacity: 0;
+}
+.intro-exit .intro-mark {
+  opacity: 0;
+  transform: scale(1.4);
+}
+.intro-skip {
+  position: fixed;
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
+  z-index: 90;
+  color: #062a33;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  transition: opacity 0.4s;
+}
+.intro-exit .intro-skip {
+  opacity: 0;
+}
+
+/* The 3D terminal section sits on the night page; its card keeps its own pale studio. */
+.terminal-hero {
+  background-color: transparent;
+  background-image:
+    linear-gradient(rgb(214 240 245 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(214 240 245 / 0.04) 1px, transparent 1px);
+  border-color: var(--color-line);
+}
+
+/* The footer is the darkest band on the night page. */
+.dark-island {
+  --color-ink: #03090c;
+  --color-ink-2: #03090c;
+  --color-ink-3: #0b1c23;
+  --color-ink-4: #10272f;
+  --color-line: rgb(214 240 245 / 0.13);
+  --color-line-strong: rgb(214 240 245 / 0.3);
+}
+.dark-island .card {
+  background-color: var(--color-ink-3);
+}
+main:has(> .page-in > .sunrise) + footer {
+  margin-top: 0;
+  border-top: 0;
+}
+.h-sec,
+.h-hero {
+  text-wrap: balance;
+}

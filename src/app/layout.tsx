@@ -9,6 +9,8 @@ import { BorderLight } from "@/components/motion/BorderLight";
 import { ScrollFx } from "@/components/motion/ScrollFx";
 import { categories } from "@/data/catalog";
 import { site, ogImages } from "@/lib/site";
+import { ChapterDots } from "@/components/home/ChapterDots";
+import { Intro } from "@/components/home/Intro";
 import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -73,6 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans">
+        <Intro />
+        <ChapterDots />
         <SmoothScroll />
         <BorderLight />
         <ScrollFx />

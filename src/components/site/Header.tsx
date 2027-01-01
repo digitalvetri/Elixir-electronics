@@ -66,7 +66,7 @@ export function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${shell}`}>
       <div className="container-x grid h-[3.75rem] grid-cols-[1fr_auto_1fr] items-center text-mist">
         <Link href="/" className="flex items-center gap-2.5 justify-self-start" aria-label="Elixir Electronics home">
-          <Logo className="h-8 w-auto text-[#0a3a44]" />
+          <Logo className="h-8 w-auto text-mist" />
           <span className="whitespace-nowrap text-[0.9375rem] font-semibold tracking-[-0.01em] text-white">Elixir Electronics</span>
         </Link>
 

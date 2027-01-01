@@ -63,22 +63,22 @@ export function TerminalSection() {
     <section className="terminal-hero relative overflow-hidden border-t border-[rgba(15,76,84,0.08)]" aria-labelledby="terminal-title">
       <div className="container-x grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[46fr_54fr] lg:gap-14 lg:py-28">
         <div>
-          <p className="text-[0.84375rem] font-medium text-[#4b6164]">Security systems partner, Coimbatore, since {site.foundedYear}</p>
-          <h2 id="terminal-title" className="mt-5 text-[2.6rem] font-bold leading-[1.07] tracking-[-0.025em] text-[#0b2528] sm:text-[3rem] xl:text-[3.625rem]">
+          <p className="text-[0.84375rem] font-medium text-mist-2">Security systems partner, Coimbatore, since {site.foundedYear}</p>
+          <h2 id="terminal-title" className="mt-5 text-[2.6rem] font-bold leading-[1.07] tracking-[-0.025em] text-mist sm:text-[3rem] xl:text-[3.625rem]">
             Security systems, supplied and installed by one team.
           </h2>
-          <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-[#3e5659]">
+          <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-mist-2">
             CCTV cameras, biometric attendance, access control, turnstiles, boom barriers and smart locks, for offices, factories, campuses and apartments in Coimbatore.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <button type="button" onClick={showcase} className="th-btn bg-[#0e4f58] text-[#fff] hover:bg-[#0b3f46]">
+            <button type="button" onClick={showcase} className="th-btn bg-beacon text-onbeacon hover:bg-beacon-deep">
               Turn it yourself in 3D
             </button>
             <a
               href={whatsappLink(`Hello ${site.name}, I would like to discuss a security system for my site.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="th-btn border border-[rgba(15,76,84,0.22)] bg-[#fff] text-[#0b2528] hover:border-[#0e4f58]"
+              className="th-btn border border-line-strong text-mist hover:border-beacon"
             >
               <WhatsAppIcon /> Talk to us on WhatsApp
             </a>
