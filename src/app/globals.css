@@ -1435,8 +1435,12 @@ body {
 @media (max-width: 860px) {
   .split { grid-template-columns: minmax(0, 1fr); gap: 1.375rem; }
   .split .slot,
-  .flip .slot { order: -1; width: min(78vw, 38svh); }
-  .chapter { padding-block: calc(3.75rem + 0.25rem) 2.5rem; }
+  .flip .slot { order: -1; width: min(78vw, 38svh, 22rem); }
+  /* On phones and tablets a chapter is as tall as its content: forcing a full screen
+     leaves an empty gap under short chapters on tall screens. */
+  .chapter { min-height: 0; padding-block: 2.25rem 2.5rem; }
+  .chapter.first { padding-top: calc(3.75rem + 1.25rem); }
+  .chapter.plain { padding-block: 3rem; }
   .copy { gap: 1.125rem; }
   .sunrise-in { grid-template-columns: 1fr; }
 }
@@ -1558,4 +1562,52 @@ main:has(> .page-in > .sunrise) + footer {
 }
 [data-theme="dark"] .theme-toggle .to-light {
   display: block;
+}
+
+/* Smaller screens: the same scroll motion with shorter travel, so chapters do not pull apart mid-scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+    .slot .art {
+      animation-name: subject-near;
+    }
+    .flip .slot .art {
+      animation-name: subject-near-flip;
+    }
+    .chapter.first .slot .art {
+      animation-name: subject-away;
+    }
+    .split > .copy {
+      animation-name: words-near;
+    }
+    .slot .aura {
+      animation-name: sun-near;
+    }
+    .chapter.first .slot .aura {
+      animation-name: sunset;
+    }
+  }
+}
+@keyframes subject-near {
+  entry 0% { transform: perspective(1400px) translateY(12%) rotateX(14deg) rotateY(-30deg) scale(0.8); }
+  entry 100% { transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+  exit 0% { transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+  exit 100% { transform: perspective(1400px) translateY(-8%) rotateX(-10deg) rotateY(24deg) scale(0.88); }
+}
+@keyframes subject-near-flip {
+  entry 0% { transform: perspective(1400px) translateY(12%) rotateX(14deg) rotateY(30deg) scale(0.8); }
+  entry 100% { transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+  exit 0% { transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+  exit 100% { transform: perspective(1400px) translateY(-8%) rotateX(-10deg) rotateY(-24deg) scale(0.88); }
+}
+@keyframes words-near {
+  entry 0% { transform: translateY(4vh); }
+  entry 100% { transform: none; }
+  exit 0% { transform: none; }
+  exit 100% { transform: translateY(-3vh); }
+}
+@keyframes sun-near {
+  entry 0% { opacity: 0; transform: translateY(16%) scale(0.7); }
+  entry 100% { opacity: 1; transform: none; }
+  exit 0% { opacity: 1; transform: none; }
+  exit 100% { opacity: 0; transform: translateY(-8%) scale(0.8); }
 }
