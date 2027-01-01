@@ -177,13 +177,6 @@ export default function Home() {
             See all {products.length} products
           </Button>
         </div>
-        <p className="text-sm text-mist-2">
-          On the disc:{" "}
-          <Link href="/products/video-surveillance/bl-52t28l" className="more">
-            BL-52T28L bullet camera
-          </Link>
-          , 2 MP, 2.8 to 12 mm zoom, IP67. Move your pointer and it follows.
-        </p>
       </Chapter>
 
       {chapters.map((c, i) => (
