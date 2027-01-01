@@ -49,6 +49,12 @@
   --g1: #021a20;
   --g2: #083f4a;
   --g3: #0e5b6b;
+  /* Glow colours for discs, bullets and the closing sunrise */
+  --hi: #1fb4cc;
+  --deep: #0e7f93;
+  --glow: 22 165 189;
+  --cast: rgb(6 42 51 / 0.26);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Accent text uses the deep teal so it stays readable on porcelain */
 .text-beacon {
@@ -819,10 +825,11 @@ body {
 
 /* =====================================================================
    Night theme and the chapter system
-   The site is dark: deep teal-black, pale text, a cyan glow. These values
-   override the light tokens above; product photos keep their pale panel.
+   The site has two themes. Light is the set of tokens at the top of this
+   file; dark (deep teal-black, pale text, a cyan glow) overrides them here
+   when <html data-theme="dark">. Product photos keep a pale panel in both.
    ===================================================================== */
-:root {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --color-ink: #061117;
   --color-ink-2: #0b1c23;
@@ -851,33 +858,34 @@ body {
   --g3: #58d8ea;
   --hi: #3dd2e8;
   --deep: #0f8fa6;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glow: 61 210 232;
+  --cast: rgb(0 0 0 / 0.5);
 }
 .text-beacon {
   color: var(--color-beacon);
 }
-::selection {
+[data-theme="dark"] ::selection {
   background: rgb(61 210 232 / 0.3);
 }
-.wash,
-.band {
+[data-theme="dark"] .wash,
+[data-theme="dark"] .band {
   background: linear-gradient(180deg, rgb(61 210 232 / 0.045), transparent 70%);
 }
-.blueprint {
+[data-theme="dark"] .blueprint {
   background-image:
     linear-gradient(rgb(214 240 245 / 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgb(214 240 245 / 0.045) 1px, transparent 1px);
 }
-.card {
+[data-theme="dark"] .card {
   box-shadow: none;
 }
-.card:hover {
+[data-theme="dark"] .card:hover {
   box-shadow: 0 0 0 1px rgb(61 210 232 / 0.35), 0 1.5rem 3rem -1.5rem rgb(61 210 232 / 0.35);
 }
-.glass {
+[data-theme="dark"] .glass {
   background: rgb(6 17 23 / 0.78);
 }
-.compare-table thead th {
+[data-theme="dark"] .compare-table thead th {
   border-bottom-color: var(--color-line-strong);
 }
 
@@ -917,6 +925,46 @@ body {
   z-index: -1;
   border-radius: 50%;
   pointer-events: none;
+  /* Day: a cyan disc, paler at the heart, with a soft halo */
+  background: radial-gradient(
+    circle closest-side,
+    #e6fafd 0,
+    #c5f0f7 12%,
+    #8fe1ee 25%,
+    #5cd1e3 34.5%,
+    #33bfd5 39.5%,
+    #17a7bf 43.2%,
+    rgb(22 165 189 / 0.5) 43.45%,
+    rgb(22 165 189 / 0.32) 47.6%,
+    rgb(22 165 189 / 0.21) 52%,
+    rgb(22 165 189 / 0.13) 58.5%,
+    rgb(22 165 189 / 0.08) 65%,
+    rgb(22 165 189 / 0.04) 78%,
+    rgb(22 165 189 / 0.015) 90%,
+    transparent 100%
+  );
+}
+/* A quieter disc with a drawn rim, for pale subjects that would vanish on the bright one */
+[data-aura="ember"] .aura {
+  background: radial-gradient(
+    circle closest-side,
+    rgb(22 165 189 / 0.3) 0,
+    rgb(22 165 189 / 0.34) 24%,
+    rgb(22 165 189 / 0.46) 39.6%,
+    #17a7bf 40.4%,
+    #0e7f93 40.9%,
+    #17a7bf 41.5%,
+    rgb(22 165 189 / 0.34) 42.4%,
+    rgb(22 165 189 / 0.2) 48%,
+    rgb(22 165 189 / 0.1) 58%,
+    rgb(22 165 189 / 0.035) 74%,
+    transparent 90%
+  );
+  -webkit-mask-image: conic-gradient(from -42deg, #000, rgb(0 0 0 / 0.78) 20%, rgb(0 0 0 / 0.55) 50%, rgb(0 0 0 / 0.78) 80%, #000);
+  mask-image: conic-gradient(from -42deg, #000, rgb(0 0 0 / 0.78) 20%, rgb(0 0 0 / 0.55) 50%, rgb(0 0 0 / 0.78) 80%, #000);
+}
+/* Night: the disc glows white-hot at the heart */
+[data-theme="dark"] .aura {
   background: radial-gradient(
     circle closest-side,
     #f4fdff 0,
@@ -935,8 +983,8 @@ body {
     transparent 100%
   );
 }
-/* A dark disc with a bright rim, for pale subjects that would vanish on the bright one */
-[data-aura="ember"] .aura {
+/* Night: a dark disc with a bright rim */
+[data-theme="dark"] [data-aura="ember"] .aura {
   background: radial-gradient(
     circle closest-side,
     rgb(34 191 216 / 0.07) 0,
@@ -970,7 +1018,7 @@ body {
   min-width: 0;
   min-height: 0;
   object-fit: contain;
-  filter: drop-shadow(0 1.75rem 2rem rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 1.75rem 2rem var(--cast));
 }
 .h-sec {
   max-width: 17ch;
@@ -1007,7 +1055,7 @@ body {
   color: var(--color-beacon);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgb(61 210 232 / 0.5);
+  text-decoration-color: rgb(var(--glow) / 0.5);
   text-underline-offset: 0.4em;
   transition: text-decoration-color 0.3s;
 }
@@ -1114,7 +1162,7 @@ body {
   width: 118%;
   aspect-ratio: 1160 / 590;
   margin-left: -9%;
-  filter: drop-shadow(0 1.75rem 2rem rgb(0 0 0 / 0.55));
+  filter: drop-shadow(0 1.75rem 2rem var(--cast));
 }
 .orb-cam img {
   position: absolute;
@@ -1163,7 +1211,7 @@ body {
   height: 0.5rem;
   background: var(--hi);
   opacity: 1;
-  box-shadow: 0 0 0.75rem rgb(61 210 232 / 0.8);
+  box-shadow: 0 0 0.75rem rgb(var(--glow) / 0.8);
 }
 .dots a span {
   position: absolute;
@@ -1203,16 +1251,16 @@ body {
   transition: all 0.3s;
 }
 .who button:hover {
-  box-shadow: inset 0 0 0 1px var(--hi);
+  box-shadow: inset 0 0 0 1px var(--color-beacon);
 }
 .who button[aria-selected="true"] {
-  background: var(--hi);
+  background: var(--color-beacon);
   color: var(--color-onbeacon);
   box-shadow: none;
   font-weight: 500;
 }
 .headline {
-  color: var(--hi);
+  color: var(--color-beacon);
   font-size: clamp(1.35rem, 1.15rem + 0.9vw, 2rem);
   font-weight: 500;
   line-height: 1.35;
@@ -1231,7 +1279,7 @@ body {
   min-width: 0;
   overflow: hidden;
   border-radius: 0.25rem;
-  background: var(--color-ink-2);
+  background: var(--color-ink-3);
   transition: flex-grow 0.8s var(--ease), background 0.5s;
 }
 .room:last-child {
@@ -1324,8 +1372,8 @@ body {
   width: 0.875rem;
   height: 0.875rem;
   background:
-    linear-gradient(var(--hi), var(--hi)) center / 100% 2px no-repeat,
-    linear-gradient(var(--hi), var(--hi)) center / 2px 100% no-repeat;
+    linear-gradient(var(--color-beacon), var(--color-beacon)) center / 100% 2px no-repeat,
+    linear-gradient(var(--color-beacon), var(--color-beacon)) center / 2px 100% no-repeat;
   transition: transform 0.4s var(--ease);
 }
 .faq details[open] i {
@@ -1451,8 +1499,8 @@ body {
   opacity: 0;
 }
 
-/* The 3D terminal section sits on the night page; its card keeps its own pale studio. */
-.terminal-hero {
+/* On the night page the 3D terminal section goes dark; its card keeps its own pale studio. */
+[data-theme="dark"] .terminal-hero {
   background-color: transparent;
   background-image:
     linear-gradient(rgb(214 240 245 / 0.04) 1px, transparent 1px),
@@ -1461,7 +1509,7 @@ body {
 }
 
 /* The footer is the darkest band on the night page. */
-.dark-island {
+[data-theme="dark"] .dark-island {
   --color-ink: #03090c;
   --color-ink-2: #03090c;
   --color-ink-3: #0b1c23;
@@ -1469,7 +1517,7 @@ body {
   --color-line: rgb(214 240 245 / 0.13);
   --color-line-strong: rgb(214 240 245 / 0.3);
 }
-.dark-island .card {
+[data-theme="dark"] .dark-island .card {
   background-color: var(--color-ink-3);
 }
 main:has(> .page-in > .sunrise) + footer {
@@ -1479,4 +1527,27 @@ main:has(> .page-in > .sunrise) + footer {
 .h-sec,
 .h-hero {
   text-wrap: balance;
+}
+
+/* ---------- theme switch in the header ---------- */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: var(--color-mist-2);
+  transition: color 0.2s, background 0.2s;
+}
+.theme-toggle:hover {
+  color: var(--color-white);
+  background: var(--color-ink-3);
+}
+/* Light shows the moon (go dark); dark shows the sun (go light). */
+.theme-toggle .to-light,
+[data-theme="dark"] .theme-toggle .to-dark {
+  display: none;
+}
+[data-theme="dark"] .theme-toggle .to-light {
+  display: block;
 }

@@ -4,8 +4,10 @@ import { useSyncExternalStore } from "react";
 import { THEME_KEY } from "./theme-script";
 
 export type Theme = "light" | "dark";
+
+/** The theme lives on <html data-theme>; the head script sets it before first paint. */
 function read(): Theme {
-  return "light";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 function subscribe(cb: () => void) {
@@ -15,7 +17,7 @@ function subscribe(cb: () => void) {
 }
 
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, read, () => "light");
+  return useSyncExternalStore(subscribe, read, () => "dark");
 }
 
 export function setTheme(t: Theme) {

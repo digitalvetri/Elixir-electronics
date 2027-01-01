@@ -38,7 +38,7 @@ export function Chapter({
             {art ??
               (image && (
                 // eslint-disable-next-line @next/next/no-img-element -- static export; base path handled by assetPath
-                <img src={assetPath(image)} width={imageSize?.[0]} height={imageSize?.[1]} alt="" loading={first ? "eager" : "lazy"} decoding="async" draggable={false} />
+                <img src={assetPath(image)} width={imageSize?.[0]} height={imageSize?.[1]} alt="" loading={first ? "eager" : "lazy"} draggable={false} />
               ))}
           </div>
         </div>

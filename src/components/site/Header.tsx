@@ -1,6 +1,7 @@
 "use client";
 
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
@@ -110,6 +111,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 justify-self-end">
+          <ThemeToggle />
           <Link
             href="/quote"
             className="hidden h-9 items-center gap-2 rounded-full px-3 text-[0.875rem] font-medium text-mist-2 transition-colors hover:text-white lg:inline-flex"
