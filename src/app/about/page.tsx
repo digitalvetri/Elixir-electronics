@@ -7,11 +7,11 @@ import { breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/compo
 import { site, ogImages } from "@/lib/site";
 
 const title = `About ${site.name} | Security Systems, Coimbatore`;
-const description = `${site.name} has supplied and installed security systems in Coimbatore since ${site.foundedYear}. Authorised partner for ZKTeco and eSSL.`;
-const who = `${site.name} is a security systems supplier and installer in Coimbatore, Tamil Nadu. In business since ${site.foundedYear}, it is an authorised partner for ZKTeco and eSSL and supplies and installs biometric attendance, access control, turnstiles, boom barriers, CCTV, smart locks and inspection systems as one team.`;
+const description = `${site.name} has supplied and installed security systems in Coimbatore since ${site.foundedYear}: attendance, access control, CCTV, barriers and locks.`;
+const who = `${site.name} is a security systems supplier and installer in Coimbatore, Tamil Nadu. In business since ${site.foundedYear}, it supplies and installs biometric attendance, access control, turnstiles, boom barriers, CCTV, smart locks and inspection systems as one team.`;
 const faqs = [
   { q: `Since when has ${site.name} been in business?`, a: `${site.name} has supplied and installed security systems in Coimbatore since ${site.foundedYear}.` },
-  { q: `Which brands does ${site.name} work with?`, a: `ZKTeco and eSSL. ${site.name} is an authorised partner for both, and every product on this site is a current model from one of the two.` },
+  { q: `What does ${site.name} supply?`, a: `${products.length} security products in ${categories.length} ranges: attendance terminals, access control, turnstiles and barriers, CCTV cameras, smart and hotel locks, metal detectors, X-ray scanners and software.` },
   installFaq,
   locationFaq,
 ];
@@ -36,8 +36,8 @@ export default function AboutPage() {
             </dd>
           </div>
           <div className="rounded-lg border border-line bg-ink-2 p-5">
-            <dt className="text-sm text-mist-2">Brands</dt>
-            <dd className="mt-1 font-semibold">Authorised partner for ZKTeco and eSSL</dd>
+            <dt className="text-sm text-mist-2">In business since</dt>
+            <dd className="mt-1 font-semibold">{site.foundedYear}</dd>
           </div>
           <div className="rounded-lg border border-line bg-ink-2 p-5">
             <dt className="text-sm text-mist-2">What we do</dt>

@@ -1,5 +1,5 @@
 import type { ProductMedia } from "@/data/media";
-import { assetPath } from "@/data/media";
+import { assetPath } from "@/lib/asset";
 
 /**
  * Official manufacturer photo on a white card. The photos are small cutouts

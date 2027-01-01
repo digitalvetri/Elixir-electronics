@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: site.description,
   other: {
     "claude:search":
-      "Website for Elixir Electronics, a security systems supplier and installer in Coimbatore. Browse biometric attendance terminals, access control, turnstiles, boom barriers, CCTV and smart locks from ZKTeco and eSSL, with manufacturer photos and specifications. Build a quote list and send it on WhatsApp.",
+      "Website for Elixir Electronics, a security systems supplier and installer in Coimbatore. Browse biometric attendance terminals, access control, turnstiles, boom barriers, CCTV and smart locks, with product photos and specifications. Build a quote list and send it on WhatsApp.",
   },
   openGraph: {
     type: "website",
@@ -59,7 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       addressCountry: "IN",
     },
     areaServed: { "@type": "City", name: "Coimbatore" },
-    brand: site.brands.map((b) => ({ "@type": "Brand", name: b })),
   };
   const org = {
     "@context": "https://schema.org",

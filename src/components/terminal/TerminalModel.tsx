@@ -5,10 +5,10 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { brushedSteelTexture, makeGrainTexture } from "@/components/three/textures";
-import { bellLegend, createScreen, esslMark, fKeyLegend, keyLegend, navRingLegend, okLegend, type Punch } from "./textures";
+import { bellLegend, createScreen, fKeyLegend, keyLegend, navRingLegend, okLegend, type Punch } from "./textures";
 
 /*
- * eSSL iClock 990, modelled from eSSL's product photo and datasheet:
+ * iClock 990, modelled from the manufacturer's product photo and datasheet:
  * 210 × 157 × 40 mm (1 unit = 100 mm), black gloss upper panel with a 3.5"
  * colour screen, F1–F8 keys and an optical fingerprint sensor; brushed
  * silver lower plate with a 4 × 4 keypad and a navigation ring.
@@ -115,7 +115,6 @@ export function TerminalModel({ exploded, punchAt, spinAt, reduced }: TerminalSt
       steel: brushedSteelTexture(),
       zinc: makeGrainTexture({ key: "zinc", base: "#b9bfc3", speckle: ["rgba(0,0,0,0.08)", "rgba(255,255,255,0.22)"], density: 0.5, repeat: [2, 2] }),
       braid: makeGrainTexture({ key: "braid", base: "#1c1f22", speckle: ["rgba(0,0,0,0.5)", "rgba(255,255,255,0.12)"], density: 0.9, streaks: 300, repeat: [1, 8] }),
-      essl: esslMark(),
       ring: navRingLegend(),
       ok: okLegend(),
       bell: bellLegend(),
@@ -366,17 +365,13 @@ export function TerminalModel({ exploded, punchAt, spinAt, reduced }: TerminalSt
         </mesh>
       </group>
 
-      {/* faceplate: black gloss panel, silver keypad plate, status light, camera eye and the eSSL mark */}
+      {/* faceplate: black gloss panel, silver keypad plate, status light, camera eye */}
       <group ref={face}>
         <mesh geometry={geo.panel} castShadow receiveShadow>
           <meshPhysicalMaterial color="#0e1113" roughness={0.16} metalness={0.15} clearcoat={1} clearcoatRoughness={0.06} />
         </mesh>
         <mesh geometry={geo.plate} position={[0, 0, 0.06]} castShadow receiveShadow>
           <meshPhysicalMaterial color="#f4f7f9" map={tex.steel} metalness={0.5} roughness={0.3} anisotropy={0.6} />
-        </mesh>
-        <mesh position={[0.58, -0.215, 0.0875]}>
-          <planeGeometry args={[0.42, 0.164]} />
-          <meshBasicMaterial map={tex.essl} transparent toneMapped={false} />
         </mesh>
         <mesh position={[0.58, 0.625, 0.061]}>
           <planeGeometry args={[0.26, 0.022]} />

@@ -3,14 +3,14 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { lathe, materials, rbox, wordmark } from "../kit";
+import { lathe, materials, rbox } from "../kit";
 import { beamMaterial, crossed, fx } from "../rig";
 import { sound } from "../sound";
 import { Follow, ex, manual } from "../state";
 import { partOut, smooth } from "../timeline";
 
 /**
- * ZKTeco DL-854N28B-E3, Ø102 × 93.3 mm, modelled ceiling-side up as in the
+ * DL-854N28B-E3, Ø102 × 93.3 mm, modelled ceiling-side up as in the
  * maker's photograph: white shroud, smoked dome, and inside a lens ball with a
  * motorised lens and four IR LEDs. 1 unit = 100 mm. Everything it does is a
  * function of scroll progress (see timeline.ts).
@@ -97,7 +97,6 @@ export function DomeCamera() {
     () => IR_ANGLES.map(() => new THREE.MeshStandardMaterial({ color: "#2a0c0a", roughness: 0.15, emissive: new THREE.Color("#ff3a22"), emissiveIntensity: 0 })),
     [],
   );
-  const logo = useMemo(() => wordmark("zkteco", "ZKTeco", "italic 700 84px Arial, Helvetica, sans-serif", "#202326", 512, 128), []);
 
   useFrame((_, dt) => {
     const t = ex.p;
@@ -191,13 +190,10 @@ export function DomeCamera() {
         ))}
       </group>
 
-      {/* shroud with printed logo and black trim */}
+      {/* shroud with black trim */}
       <group ref={shroud}>
         <mesh geometry={geo.shroudG} material={m.whiteCoat} castShadow />
         <mesh geometry={geo.trimG} material={m.satinBlack} />
-        <mesh geometry={geo.logoG} position={[0, 0.3, 0]}>
-          <meshStandardMaterial map={logo} transparent roughness={0.4} depthWrite={false} />
-        </mesh>
       </group>
 
       {/* lens ball: motorised lens, IR LEDs, image sensor board */}

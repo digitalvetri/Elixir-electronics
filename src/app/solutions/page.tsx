@@ -8,10 +8,10 @@ import { site, ogImages } from "@/lib/site";
 
 const title = `Security Solutions by Site Type | ${site.name}`;
 const description = "Attendance, access control and CCTV sets for factories, offices, colleges, apartments, shops and hospitals in Coimbatore. See what usually goes in.";
-const lead = `${site.name} plans security systems around six kinds of site in Coimbatore: factories and warehouses, offices and IT parks, colleges and schools, apartments and gated communities, shops and showrooms, and hospitals and clinics. Each page lists the ZKTeco and eSSL devices that usually go in and the problems they solve.`;
+const lead = `${site.name} plans security systems around six kinds of site in Coimbatore: factories and warehouses, offices and IT parks, colleges and schools, apartments and gated communities, shops and showrooms, and hospitals and clinics. Each page lists the devices that usually go in and the problems they solve.`;
 const faqs = [
   { q: "What decides which devices a site needs?", a: "The number of doors, lanes, vehicles and people, and how people will identify themselves: face, fingerprint, palm or card. Each solution page starts from the usual set for that kind of site." },
-  { q: "Which brands do the solutions use?", a: `Every device comes from ZKTeco or eSSL. ${site.name} is an authorised partner for both in Coimbatore.` },
+  { q: "Are the devices on each page the only choice?", a: "No. Each page shows a usual set as a starting point. Every range has more models, and the quote follows the doors, lanes and headcount of your site." },
   priceFaq,
   locationFaq,
 ];

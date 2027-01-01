@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FocusEvent } from "react";
-import { categories, productsIn, solutions } from "@/data/catalog";
+import { categories, solutions } from "@/data/ranges";
+import { countIn } from "@/data/product-index";
 import { useEnquiry } from "./enquiry";
 import { WhatsAppIcon } from "./Buttons";
 
@@ -206,37 +207,17 @@ export function Header() {
   );
 }
 
-/** Every range with the models in it. */
+/** Every range, with how many models it holds. */
 function ProductsMenu() {
   return (
     <div>
-      <div className="grid grid-cols-2 gap-x-8 gap-y-7 lg:grid-cols-4">
-        {categories.map((c) => {
-          const list = productsIn(c.slug);
-          return (
-            <div key={c.slug}>
-              <Link href={`/products/${c.slug}`} className="text-[0.9375rem] font-semibold text-white hover:underline">
-                {c.name}
-              </Link>
-              <ul className="mt-2.5 space-y-1.5">
-                {list.slice(0, 5).map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/products/${c.slug}/${p.slug}`} className="text-[0.84375rem] text-mist-2 transition-colors hover:text-white">
-                      {p.name}
-                    </Link>
-                  </li>
-                ))}
-                {list.length > 5 && (
-                  <li>
-                    <Link href={`/products/${c.slug}`} className="text-[0.84375rem] font-medium text-beacon hover:underline">
-                      All {list.length}
-                    </Link>
-                  </li>
-                )}
-              </ul>
-            </div>
-          );
-        })}
+      <div className="grid grid-cols-2 gap-x-8 gap-y-4 lg:grid-cols-3">
+        {categories.map((c) => (
+          <Link key={c.slug} href={`/products/${c.slug}`} className="group flex items-baseline justify-between gap-3 border-b border-line pb-2.5">
+            <span className="text-[0.9375rem] font-semibold text-white group-hover:underline">{c.name}</span>
+            <span className="shrink-0 text-xs text-mist-2">{countIn(c.slug)}</span>
+          </Link>
+        ))}
       </div>
       <Link href="/products" className="mt-8 inline-block text-[0.875rem] font-medium text-white hover:underline">
         See all products

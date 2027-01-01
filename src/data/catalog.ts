@@ -1,47 +1,23 @@
 /**
- * Product catalogue. Every product is a current model listed on zkteco.in or
- * esslsecurity.com; names, summaries, highlights and specs are taken from
- * those official product pages. No prices are shown on the site; every
- * product leads to a quote request.
+ * Product catalogue. Every product is a current model from our suppliers'
+ * published ranges; names, summaries, highlights and specifications follow
+ * the manufacturers' own product pages. Manufacturer names are not shown
+ * anywhere on the site. No prices are shown; every product leads to a quote
+ * request.
+ *
+ * The first block below is hand-written. The rest of the range is generated
+ * from the same published pages into catalog.generated.json.
  */
+import generated from "./catalog.generated.json";
 
-export type Brand = "ZKTeco" | "eSSL";
+import { categories, getCategory, getSolution, solutions, type Category, type CategorySlug, type DeviceModel, type Solution } from "./ranges";
 
-export type CategorySlug =
-  | "time-attendance"
-  | "access-control"
-  | "entrance-control"
-  | "video-surveillance"
-  | "smart-locks"
-  | "security-inspection"
-  | "software";
-
-export type DeviceModel =
-  | "face-terminal"
-  | "fingerprint-terminal"
-  | "controller"
-  | "flap-barrier"
-  | "tripod-turnstile"
-  | "boom-barrier"
-  | "dome-camera"
-  | "bullet-camera"
-  | "smart-lock"
-  | "metal-detector"
-  | "xray-scanner"
-  | "software";
-
-export interface Category {
-  slug: CategorySlug;
-  name: string;
-  short: string;
-  description: string;
-  model: DeviceModel;
-}
+export { categories, getCategory, getSolution, solutions };
+export type { Category, CategorySlug, DeviceModel, Solution };
 
 export interface Product {
   slug: string;
   name: string;
-  brand: Brand;
   category: CategorySlug;
   model: DeviceModel;
   summary: string;
@@ -49,74 +25,17 @@ export interface Product {
   specs: Record<string, string>;
   useCases: string[];
   featured?: boolean;
+  /** Hand-written entry, with an illustrative 3D view on its page. */
+  curated?: boolean;
 }
 
-export const categories: Category[] = [
-  {
-    slug: "time-attendance",
-    name: "Time & attendance",
-    short: "Attendance",
-    description:
-      "Face, fingerprint and palm terminals that record who came in and when, and send it to your attendance software.",
-    model: "face-terminal",
-  },
-  {
-    slug: "access-control",
-    name: "Access control",
-    short: "Access",
-    description:
-      "Door terminals and multi-door controllers that decide who opens which door, and when.",
-    model: "controller",
-  },
-  {
-    slug: "entrance-control",
-    name: "Entrance control",
-    short: "Entrances",
-    description:
-      "Flap barriers and tripod turnstiles for people, boom barriers and number-plate cameras for vehicles.",
-    model: "flap-barrier",
-  },
-  {
-    slug: "video-surveillance",
-    name: "Video surveillance",
-    short: "CCTV",
-    description:
-      "IP dome and bullet cameras from ZKTeco, for indoor ceilings and outdoor walls.",
-    model: "dome-camera",
-  },
-  {
-    slug: "smart-locks",
-    name: "Smart locks",
-    short: "Locks",
-    description:
-      "Fingerprint, password, card and app-controlled locks for homes, offices and hotel rooms.",
-    model: "smart-lock",
-  },
-  {
-    slug: "security-inspection",
-    name: "Security inspection",
-    short: "Inspection",
-    description:
-      "Walk-through and hand-held metal detectors and X-ray baggage scanners for high-footfall entrances.",
-    model: "metal-detector",
-  },
-  {
-    slug: "software",
-    name: "Software",
-    short: "Software",
-    description:
-      "Attendance and security-management software that turns device logs into reports.",
-    model: "software",
-  },
-];
-
-export const products: Product[] = [
+const curated: Product[] = [
   // ---------- Time & attendance ----------
   {
-    slug: "zkteco-speedface-v5l",
+    slug: "speedface-v5l",
     name: "SpeedFace-V5L",
-    brand: "ZKTeco",
-    category: "time-attendance",
+    category: "face-recognition",
+    curated: true,
     model: "face-terminal",
     featured: true,
     summary:
@@ -142,10 +61,10 @@ export const products: Product[] = [
     useCases: ["office", "factory", "hospital"],
   },
   {
-    slug: "zkteco-speedface-m4",
+    slug: "speedface-m4",
     name: "SpeedFace M4",
-    brand: "ZKTeco",
-    category: "time-attendance",
+    category: "face-recognition",
+    curated: true,
     model: "face-terminal",
     summary:
       "IP66-rated visible-light face terminal for doors and gates, with card and password as alternatives.",
@@ -170,10 +89,10 @@ export const products: Product[] = [
     useCases: ["office", "hospital", "retail"],
   },
   {
-    slug: "zkteco-mb360",
+    slug: "mb360",
     name: "MB360",
-    brand: "ZKTeco",
-    category: "time-attendance",
+    category: "face-recognition",
+    curated: true,
     model: "face-terminal",
     summary:
       "Attendance terminal with face and fingerprint recognition, card and password, and basic access control. Verifies in under a second.",
@@ -196,10 +115,10 @@ export const products: Product[] = [
     useCases: ["retail", "office"],
   },
   {
-    slug: "essl-aiface-neptune",
+    slug: "aiface-neptune",
     name: "AiFace Neptune",
-    brand: "eSSL",
-    category: "time-attendance",
+    category: "face-recognition",
+    curated: true,
     model: "face-terminal",
     featured: true,
     summary:
@@ -224,10 +143,10 @@ export const products: Product[] = [
     useCases: ["factory", "campus", "office"],
   },
   {
-    slug: "essl-aiface-uranus",
+    slug: "aiface-uranus",
     name: "AiFace Uranus",
-    brand: "eSSL",
-    category: "time-attendance",
+    category: "face-recognition",
+    curated: true,
     model: "face-terminal",
     summary:
       "Compact attendance terminal that accepts fingerprint, face, RFID card or password, and controls one door.",
@@ -252,10 +171,10 @@ export const products: Product[] = [
     useCases: ["factory", "campus"],
   },
   {
-    slug: "essl-x990",
+    slug: "x990",
     name: "X990",
-    brand: "eSSL",
-    category: "time-attendance",
+    category: "fingerprint-attendance",
+    curated: true,
     model: "fingerprint-terminal",
     featured: true,
     summary:
@@ -281,10 +200,10 @@ export const products: Product[] = [
     useCases: ["factory", "office", "retail"],
   },
   {
-    slug: "essl-k90-pro",
+    slug: "k90-pro",
     name: "K90 Pro",
-    brand: "eSSL",
-    category: "time-attendance",
+    category: "fingerprint-attendance",
+    curated: true,
     model: "fingerprint-terminal",
     summary:
       "Fingerprint attendance terminal with access control, a card reader and a built-in backup battery.",
@@ -308,10 +227,10 @@ export const products: Product[] = [
     useCases: ["retail", "office"],
   },
   {
-    slug: "essl-iclock-990",
+    slug: "iclock-990",
     name: "iClock 990",
-    brand: "eSSL",
-    category: "time-attendance",
+    category: "fingerprint-attendance",
+    curated: true,
     model: "fingerprint-terminal",
     summary:
       "Fingerprint attendance and access-control terminal that holds 40,000 users, fingerprints and cards on one device.",
@@ -336,10 +255,10 @@ export const products: Product[] = [
     useCases: ["factory"],
   },
   {
-    slug: "essl-p160",
+    slug: "p160",
     name: "P160",
-    brand: "eSSL",
-    category: "time-attendance",
+    category: "fingerprint-attendance",
+    curated: true,
     model: "fingerprint-terminal",
     summary:
       "Palm and fingerprint attendance terminal with card support and optional access-control modules.",
@@ -365,14 +284,14 @@ export const products: Product[] = [
 
   // ---------- Access control ----------
   {
-    slug: "zkteco-inbio-460-pro-plus",
+    slug: "inbio-460-pro-plus",
     name: "InBio 460 Pro Plus",
-    brand: "ZKTeco",
     category: "access-control",
+    curated: true,
     model: "controller",
     featured: true,
     summary:
-      "Four-door controller from ZKTeco's InBio Pro Plus series, with embedded face and fingerprint authentication and TCP/IP management over LAN or WAN.",
+      "Four-door controller from the InBio Pro Plus series, with embedded face and fingerprint authentication and TCP/IP management over LAN or WAN.",
     highlights: [
       "Card, password, fingerprint, face or QR code",
       "100,000 users and cards, 500,000 transactions",
@@ -393,17 +312,17 @@ export const products: Product[] = [
     useCases: ["office", "campus", "hospital"],
   },
   {
-    slug: "zkteco-c3-200-plus",
+    slug: "c3-200-plus",
     name: "C3-200 Plus",
-    brand: "ZKTeco",
     category: "access-control",
+    curated: true,
     model: "controller",
     summary:
-      "Two-door IP controller from ZKTeco's C3 Plus series, with RFID card and dynamic QR code authentication.",
+      "Two-door IP controller from the C3 Plus series, with RFID card and dynamic QR code authentication.",
     highlights: [
       "2 access points",
       "100,000 card users and 500,000 transactions",
-      "RS-485 (ZKTeco and OSDP) and Wiegand readers",
+      "RS-485 (OSDP) and Wiegand readers",
       "AES-encrypted storage and reader communication",
     ],
     specs: {
@@ -419,10 +338,10 @@ export const products: Product[] = [
     useCases: ["office", "retail"],
   },
   {
-    slug: "zkteco-probio-plus",
+    slug: "probio-plus",
     name: "ProBio Plus",
-    brand: "ZKTeco",
-    category: "access-control",
+    category: "standalone-access",
+    curated: true,
     model: "face-terminal",
     summary:
       "Access-control terminal with visible-light face recognition and an in-glass fingerprint sensor. QR code, card and password also supported.",
@@ -447,10 +366,10 @@ export const products: Product[] = [
     useCases: ["office", "campus", "hospital"],
   },
   {
-    slug: "essl-inbio-260",
+    slug: "inbio-260",
     name: "InBio 260",
-    brand: "eSSL",
     category: "access-control",
+    curated: true,
     model: "controller",
     summary:
       "Two-door access controller with embedded fingerprint verification, connected over TCP/IP or RS-485.",
@@ -476,10 +395,10 @@ export const products: Product[] = [
 
   // ---------- Entrance control ----------
   {
-    slug: "zkteco-fbl500",
+    slug: "fbl500",
     name: "FBL500 flap barrier",
-    brand: "ZKTeco",
-    category: "entrance-control",
+    category: "speed-gates",
+    curated: true,
     model: "flap-barrier",
     featured: true,
     summary:
@@ -503,10 +422,10 @@ export const products: Product[] = [
     useCases: ["campus", "office"],
   },
   {
-    slug: "zkteco-ts1000-plus",
+    slug: "ts1000-plus",
     name: "TS1000 Plus tripod turnstile",
-    brand: "ZKTeco",
-    category: "entrance-control",
+    category: "turnstiles",
+    curated: true,
     model: "tripod-turnstile",
     summary:
       "Compact vertical tripod turnstile with an SUS304 stainless-steel cabinet and a small footprint.",
@@ -529,10 +448,10 @@ export const products: Product[] = [
     useCases: ["factory", "campus"],
   },
   {
-    slug: "zkteco-bg300",
+    slug: "bg300",
     name: "BG300 boom barrier",
-    brand: "ZKTeco",
-    category: "entrance-control",
+    category: "boom-barriers",
+    curated: true,
     model: "boom-barrier",
     featured: true,
     summary:
@@ -556,10 +475,10 @@ export const products: Product[] = [
     useCases: ["apartment", "factory"],
   },
   {
-    slug: "zkteco-lrm300",
+    slug: "lrm300",
     name: "LRM300 licence plate camera",
-    brand: "ZKTeco",
-    category: "entrance-control",
+    category: "boom-barriers",
+    curated: true,
     model: "bullet-camera",
     summary:
       "Licence plate recognition camera with an embedded deep-learning algorithm. With an allowlist loaded it can run a gate on its own, offline.",
@@ -582,10 +501,10 @@ export const products: Product[] = [
     useCases: ["apartment", "factory", "retail"],
   },
   {
-    slug: "essl-fb-e-1000",
+    slug: "fb-e-1000",
     name: "FB-E-1000 flap barrier",
-    brand: "eSSL",
-    category: "entrance-control",
+    category: "speed-gates",
+    curated: true,
     model: "flap-barrier",
     summary:
       "Flap barrier in 2 mm SUS304 that opens by itself on power failure, so the lane doubles as a fire exit.",
@@ -610,10 +529,10 @@ export const products: Product[] = [
 
   // ---------- Video surveillance ----------
   {
-    slug: "zkteco-dl-854n28b-e3",
+    slug: "dl-854n28b-e3",
     name: "DL-854N28B-E3 4 MP dome camera",
-    brand: "ZKTeco",
     category: "video-surveillance",
+    curated: true,
     model: "dome-camera",
     featured: true,
     summary:
@@ -637,10 +556,10 @@ export const products: Product[] = [
     useCases: ["retail", "office", "hospital", "campus"],
   },
   {
-    slug: "zkteco-bl-52t28l",
+    slug: "bl-52t28l",
     name: "BL-52T28L 2 MP bullet camera",
-    brand: "ZKTeco",
     category: "video-surveillance",
+    curated: true,
     model: "bullet-camera",
     summary:
       "2 MP IP bullet camera with a Sony Starlight sensor, H.265+ compression, a motorised 2.8 to 12 mm lens and built-in cloud viewing.",
@@ -665,10 +584,10 @@ export const products: Product[] = [
 
   // ---------- Smart locks ----------
   {
-    slug: "zkteco-tl300z",
+    slug: "tl300z",
     name: "TL300Z smart lock",
-    brand: "ZKTeco",
     category: "smart-locks",
+    curated: true,
     model: "smart-lock",
     featured: true,
     summary:
@@ -692,10 +611,10 @@ export const products: Product[] = [
     useCases: ["apartment", "office"],
   },
   {
-    slug: "essl-tl400b",
+    slug: "tl400b",
     name: "TL400B smart lock",
-    brand: "eSSL",
     category: "smart-locks",
+    curated: true,
     model: "smart-lock",
     summary:
       "Zinc-alloy door lock that opens by fingerprint, password, card, key or smartphone, with a self-locking European mortise.",
@@ -719,10 +638,10 @@ export const products: Product[] = [
     useCases: ["apartment"],
   },
   {
-    slug: "zkteco-lh6000-hotel-lock",
+    slug: "lh6000-hotel-lock",
     name: "LH6000 hotel lock",
-    brand: "ZKTeco",
-    category: "smart-locks",
+    category: "hotel-locks",
+    curated: true,
     model: "smart-lock",
     summary:
       "Hotel room lock that opens with 13.56 MHz Mifare cards, on an American-standard mortise.",
@@ -744,10 +663,10 @@ export const products: Product[] = [
 
   // ---------- Security inspection ----------
   {
-    slug: "zkteco-zk-d3180v",
+    slug: "zk-d3180v",
     name: "ZK-D3180V walk-through metal detector",
-    brand: "ZKTeco",
-    category: "security-inspection",
+    category: "metal-detectors",
+    curated: true,
     model: "metal-detector",
     featured: true,
     summary:
@@ -771,10 +690,10 @@ export const products: Product[] = [
     useCases: ["campus", "retail"],
   },
   {
-    slug: "zkteco-zk-d100s",
+    slug: "zk-d100s",
     name: "ZK-D100S hand-held metal detector",
-    brand: "ZKTeco",
-    category: "security-inspection",
+    category: "metal-detectors",
+    curated: true,
     model: "metal-detector",
     summary:
       "Hand-held metal detector for screening at entrances, at factory exits and in exam halls.",
@@ -795,10 +714,10 @@ export const products: Product[] = [
     useCases: ["campus", "factory"],
   },
   {
-    slug: "zkteco-zkx5030c",
+    slug: "zkx5030c",
     name: "ZKX5030C X-ray baggage scanner",
-    brand: "ZKTeco",
-    category: "security-inspection",
+    category: "baggage-scanners",
+    curated: true,
     model: "xray-scanner",
     summary:
       "Dual-energy X-ray scanner for briefcases, carry-on bags and small parcels, with biometric operator login.",
@@ -823,14 +742,14 @@ export const products: Product[] = [
 
   // ---------- Software ----------
   {
-    slug: "essl-etimetracklite",
+    slug: "etimetracklite",
     name: "eTimeTrackLite",
-    brand: "eSSL",
     category: "software",
+    curated: true,
     model: "software",
     featured: true,
     summary:
-      "eSSL's centralised time and attendance software, in desktop and web editions.",
+      "Centralised time and attendance software, in desktop and web editions.",
     highlights: [
       "Desktop and web editions",
       "Talks to devices through BIO-Server",
@@ -840,15 +759,15 @@ export const products: Product[] = [
       Editions: "eTimeTrackLite Desktop 12.2, eTimeTrackLite Web 12.2",
       "Device service": "BIO-Server 3.0",
       SDK: "eTimeTrackLite 32-bit / 64-bit DLL",
-      "Compatible devices": "eSSL attendance terminals, including X990, iClock 990, K90 Pro, AiFace Neptune and AiFace Uranus",
+      "Compatible devices": "Attendance terminals including the X990, iClock 990, K90 Pro, AiFace Neptune and AiFace Uranus",
     },
     useCases: ["factory", "office", "campus", "hospital", "retail"],
   },
   {
-    slug: "zkteco-zkbio-time-cloud",
+    slug: "zkbio-time-cloud",
     name: "ZKBio Time Cloud",
-    brand: "ZKTeco",
     category: "software",
+    curated: true,
     model: "software",
     summary:
       "Cloud-based time and attendance on AWS, used from a PC or the ZKBio Time Cloud app.",
@@ -866,13 +785,13 @@ export const products: Product[] = [
     useCases: ["office", "retail"],
   },
   {
-    slug: "zkteco-zkbio-cvsecurity",
+    slug: "zkbio-cvsecurity",
     name: "ZKBio CVSecurity",
-    brand: "ZKTeco",
     category: "software",
+    curated: true,
     model: "software",
     summary:
-      "ZKTeco's web-based security platform for attendance, access control, visitors, parking and video in one system.",
+      "Web-based security platform for attendance, access control, visitors, parking and video in one system.",
     highlights: [
       "Personnel, attendance, access, visitor, parking and elevator modules",
       "Up to 300,000 people and 5,000 controlled doors",
@@ -891,91 +810,16 @@ export const products: Product[] = [
   },
 ];
 
-export interface Solution {
-  slug: string;
-  name: string;
-  headline: string;
-  description: string;
-  problems: string[];
-  recommended: string[]; // product slugs
-  zone: "gate" | "lobby" | "office" | "server" | "perimeter";
-}
 
-export const solutions: Solution[] = [
-  {
-    slug: "factory",
-    name: "Factories and warehouses",
-    headline: "Shift attendance for a full factory gate",
-    description:
-      "Tripod turnstiles with fingerprint or face terminals at the gate, boom barriers for trucks, bullet cameras on the perimeter and eTimeTrackLite for the attendance records.",
-    problems: ["Buddy punching", "Gate crowding at shift change", "Overtime disputes", "Vehicle entry logs"],
-    recommended: ["zkteco-ts1000-plus", "essl-iclock-990", "zkteco-bg300", "zkteco-bl-52t28l", "essl-etimetracklite"],
-    zone: "gate",
-  },
-  {
-    slug: "office",
-    name: "Offices and IT parks",
-    headline: "Walk in, get recognised, door opens",
-    description:
-      "Face terminals at reception, flap barriers in the lobby, a multi-door controller for cabins and server room, and dome cameras in corridors.",
-    problems: ["Visitor control", "Unlocked server rooms", "Manual attendance registers", "Lost access cards"],
-    recommended: ["zkteco-speedface-v5l", "zkteco-fbl500", "zkteco-inbio-460-pro-plus", "zkteco-dl-854n28b-e3", "zkteco-zkbio-time-cloud"],
-    zone: "lobby",
-  },
-  {
-    slug: "campus",
-    name: "Colleges and schools",
-    headline: "Know who is on campus, every hour of the day",
-    description:
-      "Flap barriers with face recognition at the main gate, walk-through detectors for events, cameras across the campus and attendance software.",
-    problems: ["Proxy attendance", "Outsiders on campus", "Hostel entry at night", "Exam-hall security"],
-    recommended: ["essl-fb-e-1000", "essl-aiface-neptune", "zkteco-zk-d3180v", "zkteco-dl-854n28b-e3", "essl-etimetracklite"],
-    zone: "lobby",
-  },
-  {
-    slug: "apartment",
-    name: "Apartments and gated communities",
-    headline: "Residents drive in, the gate reads the plate",
-    description:
-      "Boom barriers with number-plate cameras for residents, smart locks on flat doors, and cameras on every block and lift lobby.",
-    problems: ["Gate congestion", "Unknown vehicles", "Delivery and domestic help entry", "Lost keys"],
-    recommended: ["zkteco-bg300", "zkteco-lrm300", "zkteco-tl300z", "zkteco-bl-52t28l"],
-    zone: "gate",
-  },
-  {
-    slug: "retail",
-    name: "Shops and showrooms",
-    headline: "Staff attendance and cameras for the shop floor",
-    description:
-      "A compact face or fingerprint terminal for staff, dome cameras over the shop floor, and a smart lock on the stock room.",
-    problems: ["Staff timing", "Shrinkage", "Owner away from the shop", "Stock-room access"],
-    recommended: ["zkteco-mb360", "essl-k90-pro", "zkteco-dl-854n28b-e3", "zkteco-tl300z"],
-    zone: "perimeter",
-  },
-  {
-    slug: "hospital",
-    name: "Hospitals and clinics",
-    headline: "Face and palm recognition for staff, controlled doors for wards",
-    description:
-      "Palm and face terminals for staff, access controllers for wards, pharmacies and records rooms, and cameras in waiting areas.",
-    problems: ["Hygiene at touch sensors", "Restricted wards", "Night-shift attendance", "Pharmacy access"],
-    recommended: ["essl-p160", "zkteco-speedface-m4", "zkteco-inbio-460-pro-plus", "zkteco-dl-854n28b-e3"],
-    zone: "office",
-  },
-];
+/** The hand-written entries first, then the rest of the published range. */
+export const products: Product[] = [...curated, ...(generated as Omit<Product, "useCases">[]).map((p) => ({ ...p, useCases: [] }))];
 
 // ---------- helpers ----------
-export function getCategory(slug: string) {
-  return categories.find((c) => c.slug === slug);
-}
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
 }
 export function productsIn(category: CategorySlug) {
   return products.filter((p) => p.category === category);
-}
-export function getSolution(slug: string) {
-  return solutions.find((s) => s.slug === slug);
 }
 export function relatedProducts(p: Product, n = 3) {
   return products
@@ -986,7 +830,7 @@ export function relatedProducts(p: Product, n = 3) {
 function score(a: Product, p: Product) {
   let s = 0;
   if (a.category === p.category) s += 3;
-  if (a.brand === p.brand) s += 1;
+  if (a.curated) s += 1;
   s += a.useCases.filter((u) => p.useCases.includes(u)).length;
   return s;
 }

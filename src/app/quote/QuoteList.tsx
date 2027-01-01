@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useEnquiry } from "@/components/site/enquiry";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
-import { getProduct } from "@/data/catalog";
+import { findProduct } from "@/data/product-index";
+import { getCategory } from "@/data/ranges";
 
 export function QuoteList() {
   const { items, remove, clear, whatsappUrl, ready } = useEnquiry();
-  const list = items.map(getProduct).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const list = items.map(findProduct).filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   if (!ready) return <p className="text-mist-2">Loading your list.</p>;
 
@@ -32,13 +33,13 @@ export function QuoteList() {
         {list.map((p) => (
           <li key={p.slug} className="flex items-center gap-4 py-4">
             <span className="text-mist">
-              <DeviceGlyph model={p.model} className="size-10" />
+              <DeviceGlyph model={getCategory(p.category)?.model ?? "controller"} className="size-10" />
             </span>
             <div className="flex-1">
               <Link href={`/products/${p.category}/${p.slug}`} className="font-semibold hover:text-beacon">
                 {p.name}
               </Link>
-              <p className="text-sm text-mist-2">{p.brand}</p>
+              <p className="text-sm text-mist-2">{getCategory(p.category)?.name}</p>
             </div>
             <button type="button" onClick={() => remove(p.slug)} className="text-sm text-mist-2 underline-offset-4 hover:text-denied hover:text-beacon">
               Remove

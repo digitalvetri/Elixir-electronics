@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-/** Canvas textures for the iClock 990: its screen, key legends and the eSSL mark. Browser only. */
+/** Canvas textures for the iClock 990: its screen and key legends. Browser only. */
 
 const cache = new Map<string, THREE.CanvasTexture>();
 
@@ -102,21 +102,6 @@ export function okLegend() {
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillText("OK", 64, 66);
-  });
-}
-
-/** The eSSL mark and strap line as printed on the silver plate. */
-export function esslMark() {
-  return canvasTexture("essl", 512, 200, (g) => {
-    g.fillStyle = "#15191c";
-    g.font = `italic 800 118px ${SANS}`;
-    g.textBaseline = "alphabetic";
-    g.fillText("eSSL", 40, 112);
-    g.font = `700 26px ${SANS}`;
-    g.fillText("®", 330, 46);
-    g.fillRect(40, 132, 330, 5);
-    g.font = `600 34px ${SANS}`;
-    g.fillText("Security at Fingertips", 40, 180);
   });
 }
 

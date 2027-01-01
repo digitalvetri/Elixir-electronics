@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Product } from "@/data/catalog";
+import { getCategory, type Product } from "@/data/catalog";
 import { getMedia } from "@/data/media";
 import { DeviceGlyph } from "./DeviceGlyph";
 import { ProductPhoto } from "./ProductPhoto";
@@ -14,7 +14,7 @@ export function ProductCard({ p }: { p: Product }) {
       {media ? (
         <ProductPhoto
           media={media}
-          alt={`${p.brand} ${p.name}`}
+          alt={p.name}
           className="h-52 rounded-t-lg"
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
         />
@@ -24,7 +24,7 @@ export function ProductCard({ p }: { p: Product }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <span className="text-xs text-mist-2">{p.brand}</span>
+        <span className="text-xs text-mist-2">{getCategory(p.category)?.short}</span>
         <h3 className="mt-2 text-lg font-semibold tracking-tight">{p.name}</h3>
         {/* Three lines for every summary and two points below, so cards in a row line up */}
         <p className="mt-2 line-clamp-3 min-h-[4.875em] text-sm leading-relaxed text-mist-2">{p.summary}</p>

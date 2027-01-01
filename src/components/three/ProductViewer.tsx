@@ -6,7 +6,7 @@ import { PresentationControls } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
-import type { DeviceModel } from "@/data/catalog";
+import type { DeviceModel } from "@/data/ranges";
 import { Device } from "./Device";
 import { SceneCanvas, useReducedMotion } from "./SceneCanvas";
 import { Shadowed } from "./Shadowed";

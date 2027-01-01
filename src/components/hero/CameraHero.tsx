@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
-import { assetPath } from "@/data/media";
+import { assetPath } from "@/lib/asset";
 import { site, whatsappLink } from "@/lib/site";
 
 /** Spots the camera checks by itself when nobody is moving the pointer (section-relative). */
@@ -29,7 +29,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 
 /**
- * Home page opening, built on ZKTeco's own photo of the BL-52T28L bullet camera
+ * Home page opening, built on the manufacturer's photo of the BL-52T28L bullet camera
  * (upscaled, then cut into the wall flange and the body with its ball joint).
  * The photo slides in, its lens focuses, a beam sweeps the page and the headline
  * appears. Afterwards the body turns a full circle on its ball joint towards the
@@ -40,7 +40,6 @@ export function CameraHero() {
   const root = useRef<HTMLElement>(null);
   const photo = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
-  const logo = useRef<HTMLImageElement>(null);
   const lens = useRef<HTMLSpanElement>(null);
   const beam = useRef<HTMLDivElement>(null);
   const sweep = useRef<HTMLDivElement>(null);
@@ -163,7 +162,6 @@ export function CameraHero() {
       turn.roll += (turn.side - turn.roll) * (reduced ? 1 : 0.16);
       if (photo.current) photo.current.style.transform = `translate3d(${(1 - enter) * 70}vw, ${reduced ? 0 : Math.sin(t * 1.2) * 3}px, 0)`;
       if (body.current) body.current.style.transform = `rotate(${turn.a}rad) scaleY(${turn.roll}) rotate(${-REST}rad)`;
-      if (logo.current) logo.current.style.transform = turn.roll < 0 ? "scaleX(-1)" : "";
 
       const lr = lens.current?.getBoundingClientRect();
       const lx = lr ? lr.left + lr.width / 2 - r.left : W * 0.6;
@@ -204,14 +202,12 @@ export function CameraHero() {
       <div className="hero-cam-glow absolute inset-0 -z-10" aria-hidden />
 
       <div ref={beam} className="hero-beam" aria-hidden />
-      <div ref={photo} className="hero-photo" role="img" aria-label="ZKTeco BL-52T28L outdoor bullet camera">
-        {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco's own photo, wall mount */}
+      <div ref={photo} className="hero-photo" role="img" aria-label="BL-52T28L outdoor bullet camera">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export; the manufacturer's photo, wall mount */}
         <img src={assetPath("/hero/bl-mount.webp")} srcSet={`${assetPath("/hero/bl-mount-640.webp")} 640w, ${assetPath("/hero/bl-mount.webp")} 1160w`} sizes="(orientation: portrait) 62vw, 37vw" width={1160} height={590} alt="" draggable={false} />
         <div ref={body} className="hero-body">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco's own photo, camera body */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export; the manufacturer's photo, camera body */}
           <img src={assetPath("/hero/bl-body.webp")} srcSet={`${assetPath("/hero/bl-body-640.webp")} 640w, ${assetPath("/hero/bl-body.webp")} 1160w`} sizes="(orientation: portrait) 62vw, 37vw" width={1160} height={590} alt="" fetchPriority="high" draggable={false} />
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export; ZKTeco wordmark, set where the photo prints it */}
-          <img ref={logo} src={assetPath("/hero/bl-logo.webp")} className="hero-logo" width={124} height={64} alt="" draggable={false} />
           <span ref={lens} className="hero-lens" aria-hidden />
         </div>
       </div>
@@ -233,7 +229,7 @@ export function CameraHero() {
             Every corner, covered.
           </h1>
           <p className="hero-in hero-lead mt-6 max-w-md text-base leading-relaxed text-mist-2 sm:text-lg" style={{ ["--i" as string]: 2 }}>
-            CCTV, biometric access and attendance systems from ZKTeco and eSSL, supplied and installed by one team in Coimbatore.
+            CCTV, biometric access and attendance systems, supplied and installed by one team in Coimbatore.
           </p>
           <div className="hero-in mt-8 flex flex-wrap gap-3" style={{ ["--i" as string]: 3 }}>
             <Button href={whatsappLink(`Hello ${site.name}, I would like a quote for CCTV cameras.`)} external>
@@ -260,7 +256,7 @@ export function CameraHero() {
               <span className="block text-xs text-mist-2">Night vision</span>
               <span className="mt-0.5 block font-semibold text-white">20–30 m IR</span>
             </span>
-            <span className="col-span-3 text-xs text-mist-2">ZKTeco BL-52T28L bullet camera, IP67. See all our cameras</span>
+            <span className="col-span-3 text-xs text-mist-2">BL-52T28L bullet camera, IP67. See all our cameras</span>
           </Link>
         </div>
       </div>

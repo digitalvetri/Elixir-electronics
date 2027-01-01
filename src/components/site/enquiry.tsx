@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { getProduct } from "@/data/catalog";
+import { findProduct } from "@/data/product-index";
 import { site, whatsappLink } from "@/lib/site";
 
 const KEY = "elixir-enquiry";
@@ -71,9 +71,9 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
 
   const whatsappUrl = useMemo(() => {
     const names = items
-      .map((s) => getProduct(s))
+      .map((s) => findProduct(s))
       .filter((p): p is NonNullable<typeof p> => Boolean(p))
-      .map((p) => `• ${p.brand} ${p.name}`);
+      .map((p) => `• ${p.name}`);
     const msg = names.length
       ? `Hello ${site.name}, I would like a quote for:\n${names.join("\n")}\n\nSite type: \nNumber of users/doors: \nLocation: `
       : `Hello ${site.name}, I would like to discuss a security system for my site.`;

@@ -2,29 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
 import { Section, SectionHeading } from "@/components/site/Section";
-import { categories, productsIn } from "@/data/catalog";
+import { categories, products, productsIn } from "@/data/catalog";
 import { installFaq, locationFaq, priceFaq, quoteSteps } from "@/data/seo";
 import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd, pageGraph } from "@/components/site/Faq";
 import { site, whatsappLink, ogImages } from "@/lib/site";
 
 const title = `Security System Installation Coimbatore | ${site.name}`;
-const description = "Supply and installation of ZKTeco and eSSL attendance, access control, turnstile, boom barrier, CCTV and smart lock systems in Coimbatore.";
-const lead = `${site.name} supplies and installs ZKTeco and eSSL security systems in Coimbatore, and has done so since ${site.foundedYear}. One team handles both, across seven ranges: time and attendance, access control, entrance control, video surveillance, smart locks, security inspection and the software that runs them.`;
-
-/** What gets installed in each range, described from the products themselves. */
-const installs: Record<string, string> = {
-  "time-attendance": "Face, fingerprint and palm terminals at the points where staff punch in, connected over the network to the attendance software.",
-  "access-control": "Door controllers and door terminals wired to readers, electric locks, door sensors and exit buttons.",
-  "entrance-control": "Flap barriers and tripod turnstiles for people, and boom barriers with licence plate cameras for vehicles.",
-  "video-surveillance": "IP dome cameras indoors and bullet cameras outdoors.",
-  "smart-locks": "Fingerprint, card and smartphone locks for house, office and hotel room doors.",
-  "security-inspection": "Walk-through and hand-held metal detectors, and an X-ray baggage scanner.",
-  software: "eTimeTrackLite for eSSL terminals, and ZKBio Time Cloud and ZKBio CVSecurity for ZKTeco devices.",
-};
+const description = "Supply and installation of attendance, access control, turnstile, boom barrier, CCTV, smart lock and inspection systems in Coimbatore.";
+const lead = `${site.name} supplies and installs security systems in Coimbatore, and has done so since ${site.foundedYear}. One team handles both, across ${categories.length} ranges: attendance terminals, access control, turnstiles and barriers, CCTV cameras, locks, inspection equipment and the software that runs them.`;
 
 const faqs = [
   installFaq,
-  { q: `Which brands does ${site.name} install?`, a: `ZKTeco and eSSL. ${site.name} is an authorised partner for both in Coimbatore, and every product on this site is a current model from one of the two.` },
+  { q: "What can you supply and install?", a: `${products.length} products in ${categories.length} ranges, from attendance terminals and access control to turnstiles, boom barriers, CCTV cameras, locks and inspection equipment. Every product on this site can be quoted with installation.` },
   priceFaq,
   locationFaq,
 ];
@@ -50,7 +39,7 @@ export default function ServicesPage() {
                   {c.name}
                 </Link>
               </h3>
-              <p className="mt-3 leading-relaxed text-mist-2">{installs[c.slug]}</p>
+              <p className="mt-3 leading-relaxed text-mist-2">{c.description}</p>
               <p className="mt-3 text-sm text-mist-2">
                 {productsIn(c.slug).length} {productsIn(c.slug).length === 1 ? "model" : "models"}
               </p>

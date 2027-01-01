@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { ArrowRight, Fingerprint, Layers, Move3d, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/site/Buttons";
-import { assetPath } from "@/data/media";
+import { assetPath } from "@/lib/asset";
 import { site, whatsappLink } from "@/lib/site";
 import { playChime, playRelay, unlockAudio } from "./sound";
 
@@ -15,7 +15,7 @@ const PUNCH_VERIFIED = 1300;
 const PUNCH_LENGTH = 4600;
 
 /**
- * Who we are, next to a hands-on 3D model of the eSSL iClock 990 factory
+ * Who we are, next to a hands-on 3D model of the iClock 990 factory
  * attendance terminal: drag it round, run a fingerprint punch, or take it apart.
  */
 export function TerminalSection() {
@@ -55,20 +55,20 @@ export function TerminalSection() {
   };
 
   const poster = (
-    // eslint-disable-next-line @next/next/no-img-element -- static export; eSSL's own product photo until the 3D model loads
-    <img src={assetPath("/products/essl-iclock-990.webp")} alt="" className="absolute left-1/2 top-[40%] w-[58%] -translate-x-1/2 -translate-y-1/2 mix-blend-multiply" />
+    // eslint-disable-next-line @next/next/no-img-element -- static export; the manufacturer's product photo until the 3D model loads
+    <img src={assetPath("/products/iclock-990.webp")} alt="" className="absolute left-1/2 top-[40%] w-[58%] -translate-x-1/2 -translate-y-1/2 mix-blend-multiply" />
   );
 
   return (
     <section className="terminal-hero relative overflow-hidden border-t border-[rgba(15,76,84,0.08)]" aria-labelledby="terminal-title">
       <div className="container-x grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[46fr_54fr] lg:gap-14 lg:py-28">
         <div>
-          <p className="text-[0.84375rem] font-medium text-[#4b6164]">Authorised ZKTeco and eSSL partner, Coimbatore, since {site.foundedYear}</p>
+          <p className="text-[0.84375rem] font-medium text-[#4b6164]">Security systems partner, Coimbatore, since {site.foundedYear}</p>
           <h2 id="terminal-title" className="mt-5 text-[2.6rem] font-bold leading-[1.07] tracking-[-0.025em] text-[#0b2528] sm:text-[3rem] xl:text-[3.625rem]">
             Security systems, supplied and installed by one team.
           </h2>
           <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-[#3e5659]">
-            CCTV cameras, biometric attendance, access control, turnstiles, boom barriers and smart locks from ZKTeco and eSSL, for offices, factories, campuses and apartments in Coimbatore.
+            CCTV cameras, biometric attendance, access control, turnstiles, boom barriers and smart locks, for offices, factories, campuses and apartments in Coimbatore.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <button type="button" onClick={showcase} className="th-btn bg-[#0e4f58] text-[#fff] hover:bg-[#0b3f46]">
@@ -106,7 +106,7 @@ export function TerminalSection() {
             <div className="min-w-0">
               <p className="text-[0.9375rem] font-semibold text-[#0b2528]">See the factory terminal in 3D</p>
               <p className="mt-0.5 text-[0.8125rem] leading-snug text-[#3e5659]">
-                The eSSL iClock 990 fingerprint terminal, taken apart and put back together. Sound optional.
+                The iClock 990 fingerprint terminal, taken apart and put back together. Sound optional.
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">

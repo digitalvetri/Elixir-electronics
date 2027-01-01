@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { assetPath } from "@/data/media";
+import { assetPath } from "@/lib/asset";
 import { camera } from "./data";
 import { sound } from "./sound";
 import { drag, ex, manual, resetManual } from "./state";

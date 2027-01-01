@@ -44,7 +44,7 @@ export default async function SolutionPage({ params }: Props) {
     {
       "@type": "ItemList",
       name: `Usual devices for ${s.name.toLowerCase()}`,
-      itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${p.brand} ${p.name}`, url: `${site.url}/products/${p.category}/${p.slug}/` })),
+      itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${site.url}/products/${p.category}/${p.slug}/` })),
     },
     faqSchema(faqs),
   ]);

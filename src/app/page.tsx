@@ -8,7 +8,7 @@ import { Button, PlusDot } from "@/components/site/Buttons";
 import { DeviceGlyph } from "@/components/site/DeviceGlyph";
 import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Kicker, Section, SectionHeading } from "@/components/site/Section";
-import { categories, getProduct, products, productsIn, solutions } from "@/data/catalog";
+import { categories, getCategory, getProduct, products, productsIn, solutions } from "@/data/catalog";
 import { answers, faqs, homeMeta, terminalTable } from "@/data/home-answers";
 import { quoteSteps } from "@/data/seo";
 import { getMedia } from "@/data/media";
@@ -66,7 +66,7 @@ export default function Home() {
               </Link>
             </li>
           ))}
-          <li className="bg-ink">
+          <li className="bg-ink sm:col-span-2">
             <Link href="/products" className="group flex h-full flex-col justify-end gap-2 p-6 transition-colors hover:bg-ink-2">
               <h3 className="text-lg font-semibold tracking-tight">All {products.length} products</h3>
               <p className="text-sm leading-relaxed text-mist-2">The full catalogue with photos, specifications and a quote list.</p>
@@ -124,7 +124,7 @@ export default function Home() {
                 <Link href={`/products/${p.category}/${p.slug}`} className="card group flex h-full flex-col overflow-hidden">
                   <div className="relative h-64 overflow-hidden rounded-t-lg">
                     {media ? (
-                      <ProductPhoto media={media} alt={`${p.brand} ${p.name}`} className="absolute inset-0" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                      <ProductPhoto media={media} alt={p.name} className="absolute inset-0" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
                     ) : (
                       <div className="absolute inset-0 grid place-items-center bg-ink-3 text-mist-2">
                         <DeviceGlyph model={p.model} className="size-24" />
@@ -132,7 +132,7 @@ export default function Home() {
                     )}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <span className="text-xs text-mist-2">{p.brand}</span>
+                    <span className="text-xs text-mist-2">{getCategory(p.category)?.short}</span>
                     <h3 className="mt-1 text-lg font-semibold tracking-tight">{p.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-2">{p.highlights[0]}</p>
                     <span className="mt-4 text-sm font-medium text-beacon">View and request a quote</span>
@@ -164,7 +164,7 @@ export default function Home() {
           </div>
           <dl className="grid gap-8 self-center sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1 lg:gap-7">
             {[
-              ["Supply", "Current ZKTeco and eSSL models, with the manufacturers' own photos and specifications on every product page."],
+              ["Supply", "Current models, with the manufacturer's photo and published specifications on every product page."],
               ["Install", "We install what we supply: terminals, controllers and locks, turnstiles and barriers, cameras and the software that runs them."],
               ["One team", "Supply and installation come from the same team, so there is one point of contact for the whole system."],
             ].map(([t, d], i) => (
@@ -214,7 +214,7 @@ export default function Home() {
                   <tr key={row.slug}>
                     <th scope="row">
                       <Link href={`/products/${p.category}/${p.slug}`} className="font-semibold underline-offset-4 hover:underline">
-                        {p.brand} {p.name}
+                        {p.name}
                       </Link>
                     </th>
                     <td>{row.punch}</td>

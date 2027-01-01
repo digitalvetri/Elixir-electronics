@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/data/catalog";
+import { categories, products } from "@/data/catalog";
 import { site } from "@/lib/site";
 import { Logo } from "./Logo";
 
@@ -13,8 +13,8 @@ export function Footer() {
             <span className="display text-lg font-semibold">Elixir Electronics</span>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist-2">
-            Authorised partner for ZKTeco and eSSL. We supply and install attendance, access control, entrance control
-            and CCTV systems in Coimbatore, and have done since {site.foundedYear}.
+            We supply and install attendance, access control, entrance control, CCTV and lock systems in Coimbatore,
+            and have done since {site.foundedYear}.
           </p>
           <address className="mt-6 text-sm not-italic leading-relaxed text-mist-2">
             {site.address.line1}
@@ -65,21 +65,19 @@ export function Footer() {
           </ul>
         </div>
         <div className="md:col-span-3">
-          <h2 className="text-sm font-semibold">Brands</h2>
-          <ul className="mt-4 flex flex-wrap gap-2 text-sm text-mist-2">
-            {site.brands.map((b) => (
-              <li key={b} className="rounded-full border border-line-strong px-3 py-1">
-                {b}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm text-mist-2">Every product on this site is a current model listed by its manufacturer.</p>
+          <h2 className="text-sm font-semibold">Catalogue</h2>
+          <p className="mt-4 text-sm leading-relaxed text-mist-2">
+            {products.length} products in {categories.length} ranges, each with its photo and published specifications.
+          </p>
+          <Link href="/products" className="mt-4 inline-block text-sm font-medium text-beacon underline-offset-4 hover:underline">
+            Browse all products
+          </Link>
         </div>
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-3 py-6 text-xs text-mist-2/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}. ZKTeco and eSSL are trademarks of their respective owners.
+            © {new Date().getFullYear()} {site.name}. Product names are trademarks of their respective owners.
           </p>
           <p>Specifications are the manufacturers&apos; published figures. Confirm the exact model with us before ordering.</p>
           <p className="shrink-0 font-medium text-mist-2">Made by DigitalVetri</p>

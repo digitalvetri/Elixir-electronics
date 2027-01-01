@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCategory((await params).category);
   if (!c) return {};
-  const seo = categorySeo[c.slug];
+  const seo = categorySeo(c.slug);
   const path = `/products/${c.slug}/`;
   return {
     title: { absolute: seo.title },
@@ -37,10 +37,9 @@ export default async function CategoryPage({ params }: Props) {
   const c = getCategory(category);
   if (!c) notFound();
   const list = productsIn(c.slug as CategorySlug);
-  const brands = Array.from(new Set(list.map((p) => p.brand)));
 
   const lead = list.find((p) => hasStage(p.slug));
-  const seo = categorySeo[c.slug as CategorySlug];
+  const seo = categorySeo(c.slug as CategorySlug);
   const table = categoryTable(c.slug as CategorySlug);
   const path = `/products/${c.slug}/`;
   const jsonLd = pageGraph("CollectionPage", path, seo.title, seo.description, [
@@ -50,7 +49,7 @@ export default async function CategoryPage({ params }: Props) {
     ]),
     {
       "@type": "ItemList",
-      itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${p.brand} ${p.name}`, url: `${site.url}/products/${p.category}/${p.slug}/` })),
+      itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${site.url}/products/${p.category}/${p.slug}/` })),
     },
     faqSchema(seo.faqs),
   ]);
@@ -71,7 +70,7 @@ export default async function CategoryPage({ params }: Props) {
             <RevealText as="h1" text={seo.h1} className="display h-chapter mt-4 font-semibold text-white text-balance" />
             <p className="mt-5 max-w-lg text-mist-2 sm:text-lg">{c.description}</p>
             <p className="mt-4 text-sm text-mist-2">
-              {list.length} {list.length === 1 ? "model" : "models"} from {brands.join(" and ")}
+              {list.length} {list.length === 1 ? "model" : "models"}
             </p>
             <div className="mt-8">
               <Button href={whatsappLink(`Hello ${site.name}, I need help choosing a ${c.name.toLowerCase()} system for my site.`)} external>
@@ -81,7 +80,7 @@ export default async function CategoryPage({ params }: Props) {
           </div>
           <ScrollScene className="relative h-[60vw] min-h-[18.75rem] overflow-hidden rounded-2xl border border-line bg-ink-2 lg:col-span-6 lg:h-[32.5rem]">
             {lead ? (
-              <ProductStage slug={lead.slug} alt={`${lead.brand} ${lead.name}`} turn={false} priority />
+              <ProductStage slug={lead.slug} alt={lead.name} turn={false} priority />
             ) : (
               <div className="absolute inset-0 grid place-items-center text-white/15">
                 <DeviceGlyph model={c.model} className="size-48" />
@@ -102,6 +101,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <Section className="wash border-t border-line">
         <Answer q={seo.q} a={seo.a} />
+        {table.columns.length > 0 && (
         <div className="mt-10 overflow-x-auto">
           <table className="compare-table w-full min-w-[40rem] text-left text-sm">
             <caption className="sr-only">{c.name} models compared</caption>
@@ -120,7 +120,7 @@ export default async function CategoryPage({ params }: Props) {
                 <tr key={row.product.slug}>
                   <th scope="row">
                     <Link href={`/products/${row.product.category}/${row.product.slug}`} className="font-semibold underline-offset-4 hover:underline">
-                      {row.product.brand} {row.product.name}
+                      {row.product.name}
                     </Link>
                   </th>
                   {row.cells.map((cell, i) => (
@@ -131,8 +131,9 @@ export default async function CategoryPage({ params }: Props) {
             </tbody>
           </table>
         </div>
+        )}
         <p className="mt-4 text-sm text-mist-2">
-          Figures are the manufacturers&apos; published specifications. A dash means the maker does not list that figure. See what we{" "}
+          {table.rows.length < table.total ? `The table shows ${table.rows.length} of the ${table.total} models; every model is listed above. ` : ""}Figures are the manufacturers&apos; published specifications. A dash means the maker does not list that figure. See what we{" "}
           <Link href="/services" className="font-medium text-beacon underline-offset-4 hover:underline">
             supply and install
           </Link>{" "}

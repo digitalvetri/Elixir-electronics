@@ -1,5 +1,5 @@
 import stage from "@/data/stage.json";
-import { assetPath } from "@/data/media";
+import { assetPath } from "@/lib/asset";
 
 interface Shot {
   src: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import type { DeviceModel } from "@/data/catalog";
+import type { DeviceModel } from "@/data/ranges";
 import { BoomBarrier } from "./devices/BoomBarrier";
 import { BulletCamera, DomeCamera } from "./devices/Cameras";
 import { Controller } from "./devices/Controller";

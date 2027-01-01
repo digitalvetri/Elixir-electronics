@@ -15,7 +15,7 @@ import {
   solutions,
 } from "@/data/catalog";
 import { getMedia, tidySpecs } from "@/data/media";
-import { productAnswers, productFaqs, productMeta } from "@/data/seo";
+import { productAnswer, productFaqs, productMeta } from "@/data/seo";
 import { Answer, breadcrumbSchema, FaqList, faqSchema, JsonLd } from "@/components/site/Faq";
 import { site, whatsappLink, ogImages } from "@/lib/site";
 
@@ -54,12 +54,12 @@ export default async function ProductPage({ params }: Props) {
     .filter((f) => f.length <= 140)
     .slice(0, 6);
   const wa = whatsappLink(
-    `Hello ${site.name}, I would like a quote for the ${p.brand} ${p.name}.\nSite type: \nQuantity: \nLocation: `,
+    `Hello ${site.name}, I would like a quote for the ${p.name}.\nSite type: \nQuantity: \nLocation: `,
   );
 
-  const fullName = `${p.brand} ${p.name}`;
+  const fullName = p.name;
   const path = `/products/${p.category}/${p.slug}/`;
-  const answer = productAnswers[p.slug];
+  const answer = productAnswer(p);
   const faqs = productFaqs(p);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -68,8 +68,7 @@ export default async function ProductPage({ params }: Props) {
         "@type": "Product",
         "@id": `${site.url}${path}#product`,
         name: fullName,
-        brand: { "@type": "Brand", name: p.brand },
-        description: answer ?? p.summary,
+        description: answer,
         category: c.name,
         url: `${site.url}${path}`,
         ...(media?.image ? { image: `${site.url}${media.image}` } : {}),
@@ -105,17 +104,13 @@ export default async function ProductPage({ params }: Props) {
           <ProductMediaGallery
             media={media}
             model={p.model}
-            name={`${p.brand} ${p.name}`}
+            name={p.name}
+            show3d={Boolean(p.curated)}
           />
         </div>
         <div className="lg:col-span-5">
           <p className="text-sm text-mist-2">{c.name}</p>
           <RevealText as="h1" text={fullName} className="display mt-2 text-4xl font-semibold text-white sm:text-5xl" />
-          {media?.officialName && media.substitute && (
-            <p className="mt-3 inline-block rounded-full bg-beacon/15 px-2.5 py-1 text-sm text-beacon">
-              Current model supplied: {media.officialName}
-            </p>
-          )}
           <p className="mt-5 text-lg leading-relaxed text-mist-2">{p.summary}</p>
           <ul className="mt-6 space-y-2.5">
             {p.highlights.map((h) => (
@@ -151,30 +146,13 @@ export default async function ProductPage({ params }: Props) {
               ))}
             </tbody>
           </table>
-          {official && media?.sourcePage ? (
-            <p className="mt-3 text-xs text-mist-2">
-              Specification and photo from the manufacturer&apos;s{" "}
-              <a
-                href={media.sourcePage}
-                className="underline hover:text-white"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                product page
-              </a>
-              . Ask us to confirm the exact variant when you request a quote.
-            </p>
-          ) : (
-            <p className="mt-3 text-xs text-mist-2">
-              Specification from public manufacturer material. Ask us to confirm the exact variant when you request a quote.
-            </p>
-          )}
+          <p className="mt-3 text-xs text-mist-2">
+            {official ? "Specification as published by the manufacturer." : "Specification from published manufacturer material."} Ask us to confirm the exact variant when you request a quote.
+          </p>
 
           {features.length > 0 && (
             <>
-              <h2 className="mt-10 text-xl font-semibold">
-                Manufacturer highlights
-              </h2>
+              <h2 className="mt-10 text-xl font-semibold">More about the {p.name}</h2>
               <ul className="mt-3 space-y-2 text-[0.9375rem]">
                 {features.map((f) => (
                   <li key={f} className="flex gap-3">
@@ -209,7 +187,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
-      {answer && (
+      {(
         <Section className="!pb-0">
           <Answer q={`What is the ${fullName}?`} a={answer} />
           <p className="mt-4 text-sm text-mist-2">

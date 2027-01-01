@@ -6,7 +6,7 @@ export const site = {
   name: "Elixir Electronics",
   tagline: "Security systems partner, Coimbatore",
   description:
-    "Authorised partner for ZKTeco and eSSL in Coimbatore. Biometric attendance, access control, turnstiles, boom barriers, CCTV, smart locks and inspection systems, supplied and installed since 2005.",
+    "Biometric attendance, access control, turnstiles, boom barriers, CCTV, smart locks and inspection systems, supplied and installed in Coimbatore since 2005.",
   // Where the site is served. The deploy sets NEXT_PUBLIC_SITE_URL; the fallback is the planned domain (TODO confirm).
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://elixirelectronics.in").replace(/\/$/, ""),
   foundedYear: 2005,
@@ -19,7 +19,6 @@ export const site = {
   // TODO the business WhatsApp number in international format, digits only (for example 919876543210).
   // While this is empty, WhatsApp buttons open WhatsApp with the message filled in and let the visitor pick the chat.
   whatsapp: "",
-  brands: ["ZKTeco", "eSSL"],
 } as const;
 
 export function whatsappLink(message: string) {

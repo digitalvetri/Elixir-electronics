@@ -1,7 +1,7 @@
 "use client";
 
 import type { Howl } from "howler";
-import { assetPath } from "@/data/media";
+import { assetPath } from "@/lib/asset";
 
 /**
  * Sound is off until the visitor turns it on, and never starts before a user

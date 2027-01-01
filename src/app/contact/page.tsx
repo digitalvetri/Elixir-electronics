@@ -11,7 +11,7 @@ const faqs = [
   locationFaq,
   priceFaq,
   { q: "What should I include in my message?", a: "Tell us the type of site, where it is, and roughly how many people, doors, lanes or cameras it has. If you already know the models you want, add them to the quote list and send that." },
-  { q: `Which brands does ${site.name} supply?`, a: `ZKTeco and eSSL. ${site.name} is an authorised partner for both in Coimbatore.` },
+  { q: "Can I visit the office?", a: `The office is at ${site.address.line1}, ${site.address.line2}. Message us first so we know what you would like to see.` },
 ];
 
 export const metadata: Metadata = {
@@ -42,10 +42,6 @@ export default function ContactPage() {
                 <br />
                 {site.address.line2}
               </dd>
-            </div>
-            <div className="py-4">
-              <dt className="text-sm text-mist-2">Brands</dt>
-              <dd className="mt-1 font-semibold">Authorised partner for ZKTeco and eSSL</dd>
             </div>
             <div className="py-4">
               <dt className="text-sm text-mist-2">In business since</dt>

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import type { DeviceModel } from "@/data/catalog";
+import type { DeviceModel } from "@/data/ranges";
 import type { ProductMedia as Media } from "@/data/media";
-import { assetPath } from "@/data/media";
+import { assetPath } from "@/lib/asset";
 import { LazyProductViewer } from "@/components/three/lazy";
 import { ProductPhoto } from "./ProductPhoto";
 
@@ -11,11 +11,11 @@ import { ProductPhoto } from "./ProductPhoto";
  * Product hero media: the official photo first, the interactive 3D model as a
  * second view. Thumbnails switch between photo angles and the model.
  */
-export function ProductMediaGallery({ media, model, name }: { media?: Media; model: DeviceModel; name: string }) {
+export function ProductMediaGallery({ media, model, name, show3d = true }: { media?: Media; model: DeviceModel; name: string; show3d?: boolean }) {
   const views: { id: string; label: string; src?: string }[] = [];
   if (media?.image) views.push({ id: "photo", label: "Photo", src: media.image });
   if (media?.image2) views.push({ id: "photo2", label: "Second angle", src: media.image2 });
-  views.push({ id: "3d", label: "3D view" });
+  if (show3d || views.length === 0) views.push({ id: "3d", label: "3D view" });
   const [active, setActive] = useState(views[0]!.id);
   const current = views.find((v) => v.id === active) ?? views[0]!;
 
@@ -30,7 +30,7 @@ export function ProductMediaGallery({ media, model, name }: { media?: Media; mod
             </p>
           </>
         ) : (
-          <ProductPhoto media={{ ...media!, image: current.src ?? media!.image }} alt={`${name}, manufacturer photo`} className="absolute inset-0" sizes="(min-width: 1024px) 58vw, 100vw" priority />
+          <ProductPhoto media={{ ...media!, image: current.src ?? media!.image }} alt={`${name}, product photo`} className="absolute inset-0" sizes="(min-width: 1024px) 58vw, 100vw" priority />
         )}
       </div>
       {views.length > 1 && (

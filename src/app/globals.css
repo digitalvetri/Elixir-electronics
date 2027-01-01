@@ -536,14 +536,6 @@ body {
   display: block;
   user-select: none;
 }
-/* Brand mark, flipped back when the body is shown from its other side so it stays readable */
-.hero-photo .hero-logo {
-  inset: auto;
-  left: 29.48%;
-  top: 51.53%;
-  width: 10.69%;
-  height: 10.85%;
-}
 /* Glint over the lens while it focuses */
 .hero-lens {
   position: absolute;
