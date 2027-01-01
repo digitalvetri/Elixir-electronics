@@ -1266,12 +1266,12 @@ body {
   line-height: 1.35;
 }
 
-/* ---------- rooms: steps that open sideways ---------- */
+/* ---------- rooms: the quote steps, side by side; the one in focus widens ---------- */
 .rooms {
   display: flex;
   gap: 0.625rem;
-  height: clamp(21rem, 52vh, 32.5rem);
-  margin-top: clamp(1.875rem, 6vh, 4rem);
+  height: clamp(17.5rem, 34vh, 19rem);
+  margin-top: clamp(1.875rem, 5vh, 3.5rem);
 }
 .room {
   position: relative;
@@ -1280,10 +1280,11 @@ body {
   overflow: hidden;
   border-radius: 0.25rem;
   background: var(--color-ink-3);
-  transition: flex-grow 0.8s var(--ease), background 0.5s;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  transition: flex-grow 0.8s var(--ease), background 0.5s, color 0.5s;
 }
 .room:last-child {
-  border-top-right-radius: 5.625rem;
+  border-top-right-radius: 4rem;
 }
 .room button {
   position: absolute;
@@ -1292,8 +1293,9 @@ body {
   width: 100%;
 }
 .room.on {
-  flex-grow: 3.4;
+  flex-grow: 1.7;
   background: linear-gradient(160deg, #7fe1ef, var(--hi) 45%, var(--deep));
+  box-shadow: none;
   color: #04242c;
 }
 .room-in {
@@ -1301,43 +1303,49 @@ body {
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.5rem;
+  /* Content starts at the same height in every card, under the number */
+  padding: calc(clamp(3.25rem, 2rem + 3.4vw, 5rem) + 2.5rem) 1.5rem 1.5rem;
 }
+/* The step number, large: these are a sequence */
 .room-num {
   position: absolute;
-  top: 1.5rem;
+  top: 1.125rem;
   left: 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  opacity: 0.7;
+  font-size: clamp(3.25rem, 2rem + 3.4vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-beacon);
+  opacity: 0.32;
+  transition: opacity 0.5s, color 0.5s;
+}
+.room.on .room-num {
+  color: inherit;
+  opacity: 0.5;
 }
 .room h3 {
-  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 .room p {
-  max-width: 32ch;
-  max-height: 0;
-  margin-top: 0;
-  overflow: hidden;
-  opacity: 0;
+  max-width: 34ch;
+  margin-top: 0.5rem;
+  color: var(--color-mist-2);
   font-size: 0.9375rem;
-  line-height: 1.55;
-  transition: max-height 0.8s var(--ease), opacity 0.5s, margin 0.8s var(--ease);
+  line-height: 1.5;
+  transition: color 0.5s;
 }
 .room.on p {
-  max-height: 10rem;
-  margin-top: 0.75rem;
-  opacity: 1;
+  color: inherit;
 }
-@media (max-width: 700px) {
+@media (max-width: 860px) {
   .rooms { flex-direction: column; height: auto; }
-  .room { flex: none; height: 4.5rem; transition: height 0.8s var(--ease), background 0.5s; }
-  .room.on { height: 13rem; }
-  .room:last-child { border-top-right-radius: 0.25rem; border-bottom-right-radius: 3.5rem; }
-  .room-num { top: 1.625rem; left: auto; right: 1.5rem; }
+  .room,
+  .room.on { flex: none; }
+  .room:last-child { border-top-right-radius: 0.25rem; border-bottom-right-radius: 3rem; }
+  .room-in { position: relative; inset: auto; padding: 1.25rem 1.25rem 1.375rem 4.5rem; }
+  .room-num { top: 1rem; left: 1.25rem; font-size: 3rem; }
 }
 
 /* ---------- questions ---------- */
