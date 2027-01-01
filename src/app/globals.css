@@ -1611,3 +1611,14 @@ main:has(> .page-in > .sunrise) + footer {
   exit 0% { opacity: 1; transform: none; }
   exit 100% { opacity: 0; transform: translateY(-8%) scale(0.8); }
 }
+
+/* ---------- the hero subject: a live model of a protected site ---------- */
+.site-scene {
+  display: block;
+  width: 132%;
+  max-width: none;
+  aspect-ratio: 1 / 0.76;
+}
+@media (max-width: 860px) {
+  .site-scene { width: 118%; }
+}

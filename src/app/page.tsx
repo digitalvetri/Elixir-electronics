@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/app/contact/ContactForm";
 import { Chapter } from "@/components/home/Chapter";
-import { OrbCamera } from "@/components/home/OrbCamera";
 import { Rooms } from "@/components/home/Rooms";
+import { SiteScene } from "@/components/home/SiteScene";
 import { SiteTabs } from "@/components/home/SiteTabs";
 import { TerminalSection } from "@/components/terminal/TerminalSection";
 import { Button, WhatsAppIcon } from "@/components/site/Buttons";
@@ -166,7 +166,7 @@ export default function Home() {
 
   return (
     <>
-      <Chapter id="welcome" label="Welcome" first aura="ember" art={<OrbCamera />}>
+      <Chapter id="welcome" label="Welcome" first aura="ember" art={<SiteScene />}>
         <h1 className="display h-hero font-semibold">Every corner, covered.</h1>
         <p className="lead">CCTV, biometric access and attendance systems, supplied and installed by one team in Coimbatore.</p>
         <div className="flex flex-wrap gap-3">
